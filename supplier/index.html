@@ -3295,7 +3295,7 @@ function prodModalStores(name,s,cityLock,sabcVal,supSt,supSel,isPartial){
   const _avgRow=(label,q,am,sts)=>{ const sn=(sts||[]).length;
     return '<tr class="pd-avgrow" style="color:#98a2b3;font-style:italic;font-size:10px"><td>'+label+'</td><td></td>'
       +'<td>'+(sn?fmt(q/sn,0):'')+'</td><td>'+(sn?'¥'+fmt(Math.round(am/sn),0):'')+'</td><td></td><td></td><td></td><td></td><td></td>'
-      +'<td>'+((sn&&_winDays)?_winDays:'')+'</td><td>'+((sn&&_winDays)?fmt(q/_winDays/sn,1):'')+'</td><td>'+((sn&&_winDays)?'¥'+fmt(Math.round(am/_winDays/sn),0):'')+'</td><td></td><td></td></tr>'; };
+      +'<td></td><td>'+((sn&&_winDays)?fmt(q/_winDays/sn,1):'')+'</td><td>'+((sn&&_winDays)?'¥'+fmt(Math.round(am/_winDays/sn),0):'')+'</td><td></td><td></td></tr>'; };   /* 12-04 卷卷：天数全表同值合计行已示，（平均）行留空去重 */
 
   const _bothCity=!!(_szSt.length&&_shSt.length);
   const _totLabel=_bothCity?(isPartial?'两地在售店合计':'两地合计'):(isPartial?'在售店合计':'合计');   // 12-03 卷卷定案：有未上架店时标「在售店合计 / 两地在售店合计」
