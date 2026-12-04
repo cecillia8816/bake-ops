@@ -2318,7 +2318,7 @@ function renderSearchDropdown(){
 // ---- 10-28 英文版补齐：多品/供应SKU 两弹窗文案双语（表头/小计/说明一致；周看板无 EN 模式不涉同步） ----
 const SS={prod:['产品','Product'],qty:['销量','Qty'],avg:['平均单价','Avg Price'],amt:['金额','Sales'],
   bak:['占烘焙销售','of bakery sales'],all:['占总销售','of total sales'],sabc:['SABC','SABC'],
-  stores:['在售门店','Stores'],days:['销售天数','Days'],dsq:['单店日均销量','Daily Qty/Store'],dsd:['单店日均销售','Daily Sales/Store'],
+  stores:['在售门店','Stores'],days:['天数','Days'],unsold:['未售天数','Days w/o Sales'],dsq:['单店日均销量','Daily Qty/Store'],dsd:['单店日均销售','Daily Sales/Store'],
   first:['首销日','First Sale'],last:['最后销售日','Last Sale'],sharp:['#','#'],
   szSub:['深圳小计','SZ Subtotal'],shSub:['上海小计','SH Subtotal'],tot:['合计','Total'],tot2:['两地合计','Two-city Total'],
   multi:['多品明细','Multi-product Detail'],skuDetail:['出品SKU明细','Output SKU Detail'],avg:['（平均）','(Avg)'],avgP:['平均单价','Avg Price'],
@@ -2331,7 +2331,7 @@ const ssCityNm=()=>{ const cn=selCityCN(); return state.lang==='en'?({'深圳':'
 const ssPeriodNm=()=>state.mode==='month'?(state.lang==='en'?(MON_EN[+state.ym.split('-')[1]]+' '+state.ym.split('-')[0]):(state.ym.split('-')[0]+'年'+Number(state.ym.split('-')[1])+'月'))
   : state.mode==='range'?(Number(state.rangeStart.slice(5,7))+'.'+Number(state.rangeStart.slice(8,10))+'~'+Number(state.rangeEnd.slice(5,7))+'.'+Number(state.rangeEnd.slice(8,10)))
   : ss('ytd');
-const ssHeadRow=()=>'<tr><th>'+ss('sharp')+'</th><th style="text-align:left">'+ss('prod')+'</th><th>'+ss('qty')+'</th><th>'+ss('avgP')+'</th><th>'+ss('amt')+'</th><th>'+ss('bak')+'</th><th>'+ss('all')+'</th><th>'+ss('sabc')+'</th><th>'+ss('stores')+'</th><th>'+ss('days')+'</th><th>'+ss('dsq')+'</th><th>'+ss('dsd')+'</th><th>'+ss('first')+'</th><th>'+ss('last')+'</th></tr>';   /* 11-23 卷卷:SABC 跟左侧窗口累计数字（分级依据累计额），右侧=日均组 */
+const ssHeadRow=()=>'<tr><th>'+ss('sharp')+'</th><th style="text-align:left">'+ss('prod')+'</th><th>'+ss('qty')+'</th><th>'+ss('avgP')+'</th><th>'+ss('amt')+'</th><th>'+ss('bak')+'</th><th>'+ss('all')+'</th><th>'+ss('sabc')+'</th><th>'+ss('stores')+'</th><th>'+ss('days')+'</th><th>'+ss('dsq')+'</th><th>'+ss('dsd')+'</th><th>'+ss('first')+'</th><th>'+ss('last')+'</th><th>'+ss('unsold')+'</th></tr>';   /* 11-23 卷卷:SABC 跟左侧窗口累计数字（分级依据累计额），右侧=日均组 */
 // ---- 10-12 卷卷：搜索多选「一个系列一起看」——一行＝单位（产品×城市），列与出品SKU明细一致（单店日均口径） ----
 function openMultiProds(units){
   const modal=document.getElementById('prodDetailModal');
@@ -2393,19 +2393,19 @@ function openMultiProds(units){
     rs.forEach(r=>{ q+=r.qty; a+=r.amt; r.sts_days.forEach(x=>sts.add(x)); r.dys_all.forEach(x=>dys.add(x)); if(r.first&&(!f||r.first<f))f=r.first; if(r.last>l)l=r.last; });
     const n=sts.size, nd=dys.size;
     return '<tr class="'+cls+'"><td></td><td style="text-align:left">'+label+'</td><td>'+FMT(Math.round(q))+'</td><td>'+(q?'¥'+FMT(Math.round(a/q)):'-')+'</td><td>¥'+FMT(Math.round(a))+'</td>'
-      +'<td>'+PCT(a/(totB||1))+'</td><td>'+PCT(a/(totA||1))+'</td><td></td><td>'+(n||'-')+'</td><td>'+(nd||'-')+'</td>'
-      +'<td>'+((n&&_wdays)?fmt1(q/n/_wdays):'-')+'</td><td>'+((n&&_wdays)?'¥'+FMT(Math.round(a/n/_wdays)):'-')+'</td><td></td><td></td></tr>'; };
+      +'<td>'+PCT(a/(totB||1))+'</td><td>'+PCT(a/(totA||1))+'</td><td></td><td>'+(n||'-')+'</td><td>'+(_wdays||'-')+'</td>'
+      +'<td>'+((n&&_wdays)?fmt1(q/n/_wdays):'-')+'</td><td>'+((n&&_wdays)?'¥'+FMT(Math.round(a/n/_wdays)):'-')+'</td><td></td><td></td><td></td></tr>'; };
   const avgRow=(label,rs,cls)=>{ const k=rs.length||1; let q=0,a=0,dq=0,dd=0;   /* 10-28 卷卷:参照单品明细表加（平均）行＝小计/合计÷产品行数;在售门店/销售天数无平均值概念,留空(mergeAvgRows 后合计行该两格保持并集单值,上下居中) */
     rs.forEach(r=>{ q+=r.qty; a+=r.amt; dq+=(r.dsq||0); dd+=(r.dsd||0); });
     return '<tr class="'+cls+'" style="color:#98a2b3;font-style:italic;font-size:10px"><td></td><td style="text-align:left">'+label+'</td><td>'+FMT(Math.round(q/k))+'</td><td></td><td>¥'+FMT(Math.round(a/k))+'</td><td></td><td></td><td></td>'
-      +'<td></td><td></td><td>'+(dq?fmt1(dq/k):'')+'</td><td>'+(dd?'¥'+FMT(Math.round(dd/k)):'')+'</td><td></td><td></td></tr>'; };
+      +'<td></td><td></td><td>'+(dq?fmt1(dq/k):'')+'</td><td>'+(dd?'¥'+FMT(Math.round(dd/k)):'')+'</td><td></td><td></td><td></td></tr>'; };
   const _szR=rows.filter(r=>r.cty==='SZ'), _shR=rows.filter(r=>r.cty==='SH');
   const _rowHtml=rows.map((r,i)=>{
     return '<tr><td>'+(i+1)+'</td><td style="text-align:left"><span class="mp-link" data-name="'+_escA(r.name)+'" data-city="'+_escA(r.city)+'" style="cursor:pointer;border-bottom:1px dotted #A7BEE0" title="'+ss('drillTip')+'">'+esc(unitLabel(r))+'</span></td>'
       +'<td>'+FMT(Math.round(r.qty))+'</td><td>'+(r.qty?'¥'+FMT(Math.round(r.amt/r.qty)):'-')+'</td><td>¥'+FMT(Math.round(r.amt))+'</td>'
       +'<td>'+PCT(r.amt/(totB||1))+'</td><td>'+PCT(r.amt/(totA||1))+'</td><td class="ctr">'+sabcBadge(r.cty?(_scOf(r.cty)[r.name]||_sabc[r.name]||'-'):(_sabc[r.name]||'-'))+'</td>'
-      +'<td>'+(r.stores||'-')+'</td><td>'+(r.days||'-')+'</td><td>'+(r.dsq?fmt1(r.dsq):'-')+'</td><td>'+(r.dsd?'¥'+FMT(Math.round(r.dsd)):'-')+'</td>'
-      +'<td>'+(r.first?Number(r.first.slice(4,6))+'/'+Number(r.first.slice(6,8)):'-')+'</td><td>'+(r.last?Number(r.last.slice(4,6))+'/'+Number(r.last.slice(6,8)):'-')+'</td></tr>'; }).join('');
+      +'<td>'+(r.stores||'-')+'</td><td>'+(_wdays||'-')+'</td><td>'+(r.dsq?fmt1(r.dsq):'-')+'</td><td>'+(r.dsd?'¥'+FMT(Math.round(r.dsd)):'-')+'</td>'
+      +'<td>'+(r.first?Number(r.first.slice(4,6))+'/'+Number(r.first.slice(6,8)):'-')+'</td><td>'+(r.last?Number(r.last.slice(4,6))+'/'+Number(r.last.slice(6,8)):'-')+'</td><td>'+((_wdays&&r.days!=null)?(_wdays-r.days):'-')+'</td></tr>'; }).join('');
   const _szSub=!!_both&&_szR.length>1, _shSub=!!_both&&_shR.length>1;   /* 10-28 卷卷:所选全是单城产品时小计与合计逐字重复→不出小计只留一行合计;两地混合时≥2行才出城小计(与周看板同规则) */
   const _sub=(_szSub?sumRow(ss('szSub'),_szR,'pd-subtot pd-subtop')+avgRow(ss('avg'),_szR,'pd-avgrow'):'')+(_shSub?sumRow(ss('shSub'),_shR,'pd-subtot'+(_szSub?'':' pd-subtop'))+avgRow(ss('avg'),_shR,'pd-avgrow'):'');
   const _tot=sumRow(_both?ss('tot2'):ss('tot'),rows,'pd-tot'+(_both?'':' pd-totsolo'))+avgRow(ss('avg'),rows,'pd-avgrow');
@@ -2420,16 +2420,18 @@ function openMultiProds(units){
     +_rowHtml+_sub+_tot+'</table></div>'
     +pdNote(state.lang==='en'?[
       'One row = one product; dual-city products split into -SZ/-SH rows',
-      'Daily/store = qty & sales ÷ stores ÷ calendar days of the window (same for subtotals; same denominator as the product popup)',
+      'Daily/store = qty & sales ÷ stores ÷ days (calendar days of window; same for subtotals, same denominator as the product popup)',
+      'Days w/o sales = days − the product's days with sales (blank in subtotal/total rows)',
       'Share = row sales ÷ total sales of selected stores in the same period',
       'SABC = rank of the product among all products of that city (subtotal/total rows unranked)',
-      '(Avg) = subtotal/total ÷ product rows (qty, sales, daily/store averaged; Stores & Days not averaged)',
+      '(Avg) = subtotal/total ÷ product rows (qty, sales, daily/store averaged; Stores & Days w/o Sales not averaged)',
       'Click a product name to open its detail']:
     ['一行＝一个产品；两地都卖的拆成 -SZ/-SH 两行',
-      '单店日均＝销量/金额÷在售门店÷窗口日历天数（小计、合计同口径；与单品弹窗日均同分母）',
+      '单店日均＝销量/金额÷在售门店÷天数（窗口日历天；小计、合计同口径，与单品弹窗同分母）',
+      '未售天数＝天数−该品有售天数（合计/小计不填）',
       '占比＝该行金额÷所选门店同口径周期总额',
       'SABC＝该产品在该城所选门店全部产品中的分级（小计/合计行不评级）',
-      '（平均）＝小计/合计÷产品行数（销量/金额/单店日均取均值；在售门店/销售天数不平均）',
+      '（平均）＝小计/合计÷产品行数（销量/金额/单店日均取均值；在售门店/未售天数不平均）',
       '点产品名可下钻单品详情'])+'</div>';   /* 10-13 修正:pdNote 自带闭合,只需关一层外层容器 */
   window.PDModal.mergeAvgRows(body);   /* 10-28 卷卷:参照单品明细表——（平均）并入合计行作第二行小字后删行;无平均值的格(门店/天数)保持并集单值,行内上下居中 */
   // 10-12 修复：顶层调不到弹窗内部函数，一律走全局接口 PDModal.open（本次自审发现的漏测 bug）
