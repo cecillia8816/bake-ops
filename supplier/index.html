@@ -2635,7 +2635,7 @@ const PD_EN_EXACT={'产品信息':'Product Info','销售概况':'Sales Overview'
   '大类':'Category','小类':'Sub-category','累计金额':'Total Sales','当年首销日':'First Sale (2026)','年度SABC':'2026 SABC',
   '年度大类排名':'2026 Category Rank','大类排名':'Category Rank','在售':'On sale','断':'OUT','原名':'Former Name',
   '门店':'Store','平均单价':'Avg Price','销量':'Qty','销售额':'Sales','占该产品':'of product','占总销售':'of total sales',
-  'O2O%':'O2O%','SABC':'SABC','销售天数':'Days','有售天数':'Selling Days','日均销量':'Daily Qty','日均销售':'Daily Sales','最后销售日':'Last Sale',
+  'O2O%':'O2O%','SABC':'SABC','销售天数':'Days','天数':'Days','未售天数':'Days w/o Sales','日均销量':'Daily Qty','日均销售':'Daily Sales','最后销售日':'Last Sale',
   '在售门店':'Stores','首销日':'First Sale','占烘焙销售':'of bakery sales','占所属大类':'of category','占OEM销售':'of OEM sales','占饮品销售':'of drinks sales',
   '占比':'Share','金额':'Sales','时段':'Daypart','渠道':'Channel','其他':'Other','O2O合计':'O2O Total','外卖':'Delivery','团购':'Group orders',
   '早餐':'Breakfast','午餐':'Lunch','下午茶':'Afternoon Tea','晚餐':'Dinner','晚上':'Evening',
@@ -3200,6 +3200,7 @@ function prodModalStores(name,s,cityLock,sabcVal,supSt,supSel,isPartial){
   else if(state.mode==='range'){ _w0=state.rangeStart; _w1=(_dataEnd&&state.rangeEnd>_dataEnd)?_dataEnd:state.rangeEnd; }
   else if(state.mode==='year'){ _w0='2026-01-01'; _w1=_dataEnd; }
   const _winDays=(_w0&&_w1)?Math.max(0, Math.round((new Date(_w1)-new Date(_w0))/86400000)+1):0;
+  const _winTip=_winDays?('日均分母＝窗口 '+dtMD(_w0)+'~'+dtMD(_w1)+' 共 '+_winDays+' 天（自然日，含未售日）'):'';   /* 12-04 上移定义：天数/日均列 title 在行构建时就要用（原在表注前，TDZ 报错） */
   const _normP=x=>String(x||'').replace(/（/g,'(').replace(/）/g,')').trim();
   const _nameN=_normP(name);
   const seqs=periodSeqs();
@@ -3280,7 +3281,7 @@ function prodModalStores(name,s,cityLock,sabcVal,supSt,supSel,isPartial){
       +'<td>'+(_denOf(o.store)?pct(o.amt/_denOf(o.store),1):'-')+'</td>'   /* 10-12 与周看板统一:占烘焙销售=该店该产品金额÷该店对应口径总额 */
       +'<td>'+(_allB[o.store]?pct(o.amt/_allB[o.store],1):'-')+'</td>'
       +'<td'+((_chO2O[o.store]&&_allB[o.store])?' title="该店整体 O2O（外卖+团购，渠道口径，含全价单）：'+pct(_chO2O[o.store]/_allB[o.store],1)+'　¥'+fmt(Math.round(_chO2O[o.store]),0)+'"':'')+'>'+(o.amt?pct((_o2oB[o.store]||0)/o.amt,1):'-')+'</td>'
-      +'<td>'+_sgOf(o.store)+'</td>'+(_isDay?'':'<td>'+(_winDays?fmt(o.qty/_winDays,1):'-')+'</td><td>'+(_winDays?'¥'+fmt(Math.round(o.amt/_winDays),0):'-')+'</td>')+lastCell(o.store)+(_isDay?'':'<td>'+(days||'-')+'</td>')+'</tr>';   /* 12-04 卷卷：销售天数挪到表尾改名「实际销售天数」，与周看板同步 */
+      +'<td>'+_sgOf(o.store)+'</td>'+(_isDay?'':'<td>'+(_winDays||'-')+'</td><td>'+(_winDays?fmt(o.qty/_winDays,1):'-')+'</td><td>'+(_winDays?'¥'+fmt(Math.round(o.amt/_winDays),0):'-')+'</td>')+lastCell(o.store)+(_isDay?'':'<td>'+(_winDays?(_winDays-days):'-')+'</td>')+'</tr>';   /* 12-04 卷卷二稿：日均左加「天数」列，表尾改「未售天数」，与周看板同步 */
   }).join('');
   // 合计行：销量/金额/占该产品=本表加总；11-17 口径：日均=合计÷窗口日历天数（与周看板同款）
   const _uDays=new Set();
@@ -3294,13 +3295,13 @@ function prodModalStores(name,s,cityLock,sabcVal,supSt,supSel,isPartial){
   const _avgRow=(label,q,am,sts)=>{ const sn=(sts||[]).length;
     return '<tr class="pd-avgrow" style="color:#98a2b3;font-style:italic;font-size:10px"><td>'+label+'</td><td></td>'
       +'<td>'+(sn?fmt(q/sn,0):'')+'</td><td>'+(sn?'¥'+fmt(Math.round(am/sn),0):'')+'</td><td></td><td></td><td></td><td></td><td></td>'
-      +'<td>'+((sn&&_winDays)?fmt(q/_winDays/sn,1):'')+'</td><td>'+((sn&&_winDays)?'¥'+fmt(Math.round(am/_winDays/sn),0):'')+'</td><td></td><td></td></tr>'; };
+      +'<td>'+((sn&&_winDays)?_winDays:'')+'</td><td>'+((sn&&_winDays)?fmt(q/_winDays/sn,1):'')+'</td><td>'+((sn&&_winDays)?'¥'+fmt(Math.round(am/_winDays/sn),0):'')+'</td><td></td><td></td></tr>'; };
 
   const _bothCity=!!(_szSt.length&&_shSt.length);
   const _totLabel=_bothCity?(isPartial?'两地在售店合计':'两地合计'):(isPartial?'在售店合计':'合计');   // 12-03 卷卷定案：有未上架店时标「在售店合计 / 两地在售店合计」
   const totRow='<tr class="pd-tot'+(_bothCity?'':' pd-totsolo')+'"><td>'+_totLabel+'</td><td>'+(_tq?'¥'+fmt(Math.round(_ta/_tq),0):'-')+'</td><td>'+fmt(_tq,0)+'</td><td>¥'+fmt(Math.round(_ta),0)+'</td><td>'+pct(_ta/(s.amt||1),1)+'</td>'
     +'<td>'+(_denSell?pct(_ta/_denSell,1):'-')+'</td><td>'+(_allSell?pct(_ta/_allSell,1):'-')+'</td><td>'+(_ta?pct(_o2oAll/_ta,1):'-')+'</td>'
-    +'<td title="SABC＝仅本表在售门店合并盘子的相对分级（不含未上架门店；上方销售概况按全部所选门店）">'+_sgTot+'</td>'+(_isDay?'':'<td title="日均＝合计÷窗口日历天数（'+(_w0||'')+'~'+(_w1||'')+' 共 '+_winDays+' 天）；全表同一分母，各店日均相加＝合计">'+(_winDays?fmt(_tq/_winDays,1):'-')+'</td><td title="日均＝合计金额÷窗口日历天数（共 '+_winDays+' 天）">'+(_winDays?'¥'+fmt(Math.round(_ta/_winDays),0):'-')+'</td>')+(_lastAll?'<td'+(_idle(_lastAll)>14?' class="pd-warn"':'')+'>'+dtMD(_lastAll)+'</td>':'<td>-</td>')+(_isDay?'':'<td title="各店销售日并集去重，不等于各店天数相加">'+(_ud||'-')+'</td>')+'</tr>';
+    +'<td title="SABC＝仅本表在售门店合并盘子的相对分级（不含未上架门店；上方销售概况按全部所选门店）">'+_sgTot+'</td>'+(_isDay?'':'<td title="'+_winTip+'">'+(_winDays||'-')+'</td><td title="日均＝合计÷天数（'+(_w0||'')+'~'+(_w1||'')+' 共 '+_winDays+' 天）；全表同一分母，各店日均相加＝合计">'+(_winDays?fmt(_tq/_winDays,1):'-')+'</td><td title="日均＝合计金额÷天数（共 '+_winDays+' 天）">'+(_winDays?'¥'+fmt(Math.round(_ta/_winDays),0):'-')+'</td>')+(_lastAll?'<td'+(_idle(_lastAll)>14?' class="pd-warn"':'')+'>'+dtMD(_lastAll)+'</td>':'<td>-</td>')+(_isDay?'':'<td title="合计＝窗口内全部门店均无销售的天数（各店相加≠合计）">'+(_winDays?(_winDays-_ud):'-')+'</td>')+'</tr>';
   const _totAvg=_avgRow(ss('avg'),_tq,_ta,arr.filter(function(o){return o.amt>0;}));
   let subRows='';
   if(_bothCity){
@@ -3315,15 +3316,14 @@ function prodModalStores(name,s,cityLock,sabcVal,supSt,supSel,isPartial){
       const n=sts.length, nd=ds.size;
       return '<tr class="pd-subtot'+(top?' pd-subtop':'')+'"><td>'+escHtml(label)+'</td><td>'+(q?'¥'+fmt(Math.round(am/q),0):'-')+'</td><td>'+fmt(q,0)+'</td><td>¥'+fmt(Math.round(am),0)+'</td><td>'+pct(am/(s.amt||1),1)+'</td>'
         +'<td>'+(_cDen?pct(am/_cDen,1):'-')+'</td><td>'+(_cAll?pct(am/_cAll,1):'-')+'</td><td>'+(am?pct(_ctyO2O[cty]/am,1):'-')+'</td>'
-        +'<td title="SABC＝该城在售门店合并盘子的相对分级（不含未上架门店）">'+sabcBadge(sabcForStoreSet(name, _cSet, supSel))+'</td>'+(_isDay?'':'<td title="日均＝该城合计÷窗口日历天数（共 '+_winDays+' 天）；该城各店日均相加＝小计">'+(_winDays?fmt(q/_winDays,1):'-')+'</td><td title="日均＝该城合计金额÷窗口日历天数（共 '+_winDays+' 天）">'+(_winDays?'¥'+fmt(Math.round(am/_winDays),0):'-')+'</td>')
-        +'<td'+(last&&_idle(last)>14?' class="pd-warn"':'')+'>'+(last?dtMD(last):'-')+'</td>'+(_isDay?'':'<td title="该城各店销售日并集去重">'+(nd||'-')+'</td>')+'</tr>'+_avgRow(ss('avg'),q,am,sts);
+        +'<td title="SABC＝该城在售门店合并盘子的相对分级（不含未上架门店）">'+sabcBadge(sabcForStoreSet(name, _cSet, supSel))+'</td>'+(_isDay?'':'<td title="'+_winTip+'">'+(_winDays||'-')+'</td><td title="日均＝该城合计÷天数（共 '+_winDays+' 天）；该城各店日均相加＝小计">'+(_winDays?fmt(q/_winDays,1):'-')+'</td><td title="日均＝该城合计金额÷天数（共 '+_winDays+' 天）">'+(_winDays?'¥'+fmt(Math.round(am/_winDays),0):'-')+'</td>')
+        +'<td'+(last&&_idle(last)>14?' class="pd-warn"':'')+'>'+(last?dtMD(last):'-')+'</td>'+(_isDay?'':'<td title="该城门店均无销售的天数">'+(_winDays?(_winDays-nd):'-')+'</td>')+'</tr>'+_avgRow(ss('avg'),q,am,sts);
     };
     subRows=mkSub('深圳小计',_szSt,'SZ',true)+mkSub('上海小计',_shSt,'SH',false);
   }
-  const _winTip=_winDays?('日均分母＝窗口 '+dtMD(_w0)+'~'+dtMD(_w1)+' 共 '+_winDays+' 天（自然日，含未售日）'):'';
   const _sumLab=_bothCity?'小计/合计':'合计';
   const _notes=[
-    _isDay?('（平均）＝'+_sumLab+'÷在售门店数'):('日均＝销量(额)÷窗口日历天数（含0元单）；有售天数＝有销售的自然日；（平均）＝'+_sumLab+'÷在售门店数'),
+    _isDay?('（平均）＝'+_sumLab+'÷在售门店数'):('日均＝销量(额)÷天数（窗口日历天，含0元单）；未售天数＝窗口内无销售的自然日；（平均）＝'+_sumLab+'÷在售门店数'),
     _shareLab+'、占总销售＝按本表在售门店计'+(isPartial?'（上方销售概况按全部所选门店）':''),
     'O2O%＝折扣/优惠单口径，残差约 2~6%',
     'SABC＝累计销售额 ≤50%/75%/90% 分 S/A/B/C：单店看本店，'+_sumLab+'看本表在售门店合并盘子'+(isPartial?'（上方销售概况按全部所选门店）':''),
@@ -3332,7 +3332,7 @@ function prodModalStores(name,s,cityLock,sabcVal,supSt,supSel,isPartial){
   ];
   return '<div style="overflow-x:auto">'
     /* 10-12 卷卷:与周看板列一致——占该产品后补 占烘焙销售/占总销售/O2O% 三列 */
-    +'<table class="pd-mini-tbl'+(_isDay?' pd-daytbl':'')+'"><tr><th>门店</th><th>平均单价</th><th>销量</th><th>销售额</th><th>占该产品</th><th>'+_shareLab+'</th><th>占总销售</th><th>O2O%</th><th>SABC</th>'+(_isDay?'':'<th title="'+_winTip+'">日均销量</th><th title="'+_winTip+'">日均销售</th>')+'<th>最后销售日</th>'+(_isDay?'':'<th title="各店＝有实际销售的自然日；合计＝各店销售日并集去重，不可相加">有售天数</th>')+'</tr>'
+    +'<table class="pd-mini-tbl'+(_isDay?' pd-daytbl':'')+'"><tr><th>门店</th><th>平均单价</th><th>销量</th><th>销售额</th><th>占该产品</th><th>'+_shareLab+'</th><th>占总销售</th><th>O2O%</th><th>SABC</th>'+(_isDay?'':'<th title="'+_winTip+'">天数</th><th title="'+_winTip+'">日均销量</th><th title="'+_winTip+'">日均销售</th>')+'<th>最后销售日</th>'+(_isDay?'':'<th title="各店＝窗口内无销售记录的自然日；合计＝全部门店均无销售的天数（不可相加）">未售天数</th>')+'</tr>'
     +rows+subRows+totRow+_totAvg+'</table></div>'
     +pdNote(_notes);
 }
