@@ -2635,7 +2635,7 @@ const PD_EN_EXACT={'产品信息':'Product Info','销售概况':'Sales Overview'
   '大类':'Category','小类':'Sub-category','累计金额':'Total Sales','当年首销日':'First Sale (2026)','年度SABC':'2026 SABC',
   '年度大类排名':'2026 Category Rank','大类排名':'Category Rank','在售':'On sale','断':'OUT','原名':'Former Name',
   '门店':'Store','平均单价':'Avg Price','销量':'Qty','销售额':'Sales','占该产品':'of product','占总销售':'of total sales',
-  'O2O%':'O2O%','SABC':'SABC','销售天数':'Days','实际销售天数':'Selling Days','日均销量':'Daily Qty','日均销售':'Daily Sales','最后销售日':'Last Sale',
+  'O2O%':'O2O%','SABC':'SABC','销售天数':'Days','有售天数':'Selling Days','日均销量':'Daily Qty','日均销售':'Daily Sales','最后销售日':'Last Sale',
   '在售门店':'Stores','首销日':'First Sale','占烘焙销售':'of bakery sales','占所属大类':'of category','占OEM销售':'of OEM sales','占饮品销售':'of drinks sales',
   '占比':'Share','金额':'Sales','时段':'Daypart','渠道':'Channel','其他':'Other','O2O合计':'O2O Total','外卖':'Delivery','团购':'Group orders',
   '早餐':'Breakfast','午餐':'Lunch','下午茶':'Afternoon Tea','晚餐':'Dinner','晚上':'Evening',
@@ -3323,7 +3323,7 @@ function prodModalStores(name,s,cityLock,sabcVal,supSt,supSel,isPartial){
   const _winTip=_winDays?('日均分母＝窗口 '+dtMD(_w0)+'~'+dtMD(_w1)+' 共 '+_winDays+' 天（自然日，含未售日）'):'';
   const _sumLab=_bothCity?'小计/合计':'合计';
   const _notes=[
-    _isDay?('（平均）＝'+_sumLab+'÷在售门店数'):('日均＝销量(额)÷窗口日历天数（含0元单）；实际销售天数＝有销售的自然日；（平均）＝'+_sumLab+'÷在售门店数'),
+    _isDay?('（平均）＝'+_sumLab+'÷在售门店数'):('日均＝销量(额)÷窗口日历天数（含0元单）；有售天数＝有销售的自然日；（平均）＝'+_sumLab+'÷在售门店数'),
     _shareLab+'、占总销售＝按本表在售门店计'+(isPartial?'（上方销售概况按全部所选门店）':''),
     'O2O%＝折扣/优惠单口径，残差约 2~6%',
     'SABC＝累计销售额 ≤50%/75%/90% 分 S/A/B/C：单店看本店，'+_sumLab+'看本表在售门店合并盘子'+(isPartial?'（上方销售概况按全部所选门店）':''),
@@ -3332,7 +3332,7 @@ function prodModalStores(name,s,cityLock,sabcVal,supSt,supSel,isPartial){
   ];
   return '<div style="overflow-x:auto">'
     /* 10-12 卷卷:与周看板列一致——占该产品后补 占烘焙销售/占总销售/O2O% 三列 */
-    +'<table class="pd-mini-tbl'+(_isDay?' pd-daytbl':'')+'"><tr><th>门店</th><th>平均单价</th><th>销量</th><th>销售额</th><th>占该产品</th><th>'+_shareLab+'</th><th>占总销售</th><th>O2O%</th><th>SABC</th>'+(_isDay?'':'<th title="'+_winTip+'">日均销量</th><th title="'+_winTip+'">日均销售</th>')+'<th>最后销售日</th>'+(_isDay?'':'<th title="各店＝有实际销售的自然日；合计＝各店销售日并集去重，不可相加">实际销售天数</th>')+'</tr>'
+    +'<table class="pd-mini-tbl'+(_isDay?' pd-daytbl':'')+'"><tr><th>门店</th><th>平均单价</th><th>销量</th><th>销售额</th><th>占该产品</th><th>'+_shareLab+'</th><th>占总销售</th><th>O2O%</th><th>SABC</th>'+(_isDay?'':'<th title="'+_winTip+'">日均销量</th><th title="'+_winTip+'">日均销售</th>')+'<th>最后销售日</th>'+(_isDay?'':'<th title="各店＝有实际销售的自然日；合计＝各店销售日并集去重，不可相加">有售天数</th>')+'</tr>'
     +rows+subRows+totRow+_totAvg+'</table></div>'
     +pdNote(_notes);
 }
