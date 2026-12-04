@@ -3014,9 +3014,10 @@ function openProdDetail(name, cityLockIn, showBoth){
       const _when=state.lang==='en'
         ? (_ym?(MON_EN[Number(_ym.slice(5,7))]+' '+_ym.slice(0,4)):'2026')
         : (_ym?(_ym.slice(0,4)+' 年 '+Number(_ym.slice(5,7))+' 月'):'2026 年');
+      /* 12-04 卷卷：更名备注不拦腰断行——放得下同行、放不下整段掉第二行（inline-block 整体换行），与周看板同步 */
       const _tail=state.lang==='en'
-        ? ('<span style="color:#98A2B3">(renamed '+_when+'; history merged into current name)</span>')
-        : ('<span style="color:#98A2B3">（'+_when+'起更名，历史数据已并入本名）</span>');
+        ? ('<span style="color:#98A2B3;display:inline-block">(renamed '+_when+'; history merged into current name)</span>')
+        : ('<span style="color:#98A2B3;display:inline-block">（'+_when+'起更名，历史数据已并入本名）</span>');
       infoRows.push(['原名', '<span title="同一商品编号，部分门店曾用旧名；数据已统一到现名">'+_al.old.map(escHtml).join(' / ')+_tail+'</span>']);
   } }
   const infoHtml='<div class="pd-section"><h4>产品信息</h4><div class="pd-grid">'+infoRows.map(r=>'<div class="pd-row"><span class="pd-lab">'+r[0]+'：</span><span class="pd-val">'+r[1]+'</span></div>').join('')+'</div></div>';
