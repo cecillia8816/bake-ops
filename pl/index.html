@@ -1179,11 +1179,30 @@ function renderStmt(){
       ['budget'].forEach(field=>{   // 保本销售已按用户 08-24 隐藏，仅保留预算销售
         const lab = (state.lang==='zh'?'预算销售':'Budget');
         const rateLab = field==='bep'? (state.lang==='zh'?'保本达成率':'Break-even rate') : (state.lang==='zh'?'预算达成率':'Budget rate');
+        // 城市小计列（sub:SZ / sub:SH）与合计同口径：取该城市内当前选中门店的预算/净销售额之和，
+        // 保证 深圳小计 + 上海小计 = 合计（12-08 卷卷：全年/单月门店视图小计列原为空）
+        const cityBudget = (city)=>{
+          let s=0;
+          stores.forEach(st=>{
+            if(st.city!==city || !state.stores.has(st.store)) return;
+            const f = budgetFields(st.store, state.year, state.mseq);
+            if(f) s += f[field]||0;
+          });
+          return s;
+        };
+        const cityNetSales = (city)=>{
+          let s=0;
+          stores.forEach(st=>{
+            if(st.city!==city || !state.stores.has(st.store)) return;
+            s += aggStore(state.year, state.mseq, st.store).netSales||0;
+          });
+          return s;
+        };
         const cells = dims.map(d=>{
-          if(d.kind==='sub') return null;
-          const val = state.view==='store'
-            ? (budgetFields(d.key, state.year, state.mseq)||{})[field]||0
-            : budgetTotal(state.year, d.key, field);
+          let val;
+          if(d.kind==='sub') val = cityBudget(d.key.slice(4));
+          else if(state.view==='store') val = (budgetFields(d.key, state.year, state.mseq)||{})[field]||0;
+          else val = budgetTotal(state.year, d.key, field);
           return val||null;
         });
         let tot;
@@ -1191,12 +1210,17 @@ function renderStmt(){
         else tot = cells.reduce((a,b)=>a+(b||0),0);
         // 达成率 = 各列净销售额 ÷ 预算；保本达成率 = 净销售额 ÷ 保本
         const rateCells = dims.map(d=>{
-          const ns = state.view==='store'
-            ? aggStore(state.year, state.mseq, d.key).netSales||0
-            : aggFor(state.year, d.key).netSales||0;
-          const b = state.view==='store'
-            ? (budgetFields(d.key, state.year, state.mseq)||{})[field]||0
-            : budgetTotal(state.year, d.key, field);
+          let ns, b;
+          if(d.kind==='sub'){
+            ns = cityNetSales(d.key.slice(4));
+            b = cityBudget(d.key.slice(4));
+          } else if(state.view==='store'){
+            ns = aggStore(state.year, state.mseq, d.key).netSales||0;
+            b = (budgetFields(d.key, state.year, state.mseq)||{})[field]||0;
+          } else {
+            ns = aggFor(state.year, d.key).netSales||0;
+            b = budgetTotal(state.year, d.key, field);
+          }
           return (ns && b>0)? ns/b : null;
         });
         let rateTot;
