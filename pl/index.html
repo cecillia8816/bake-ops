@@ -468,7 +468,7 @@ svg{display:block}
   <div class="cmp-grid" id="cmpGrid"></div>
 </div>
 <div class="grid2">
-  <div class="panel"><div class="chart-hd"><h2 id="lCatPie">品类结构（销售）</h2></div><div class="pie-layout"><div id="catPie"></div><div class="pie-legend" id="catLegend"></div></div></div>
+  <div class="panel"><div class="chart-hd"><h2 id="lCatPie">销售结构</h2></div><div class="pie-layout"><div id="catPie"></div><div class="pie-legend" id="catLegend"></div></div></div>
   <div class="panel"><div class="chart-hd"><h2 id="lExpPie">费用结构</h2></div><div class="pie-layout"><div id="expPie"></div><div class="pie-legend" id="expLegend"></div></div></div>
 </div>
 <div class="panel"><div class="chart-hd"><div style="display:flex;align-items:baseline;gap:10px"><h2 id="lTrend">月度趋势</h2><span class="tbl-unit" id="trendUnit"></span></div><div class="legend" id="trendLegend"></div></div><div id="trendChart"></div><div class="chart-note" id="trendNote"></div></div>
@@ -520,7 +520,7 @@ const LANG = {
   'lDef': {'zh':'说明','en':'Notes'},
   'lStmt': {'zh':'门店损益表','en':'Store P&L Statement'},
   'lTrend': {'zh':'门店损益趋势表','en':'Store P&L Trend'},
-  'lCatPie': {'zh':'品类结构（销售）','en':'Category Mix (Sales)'},
+  'lCatPie': {'zh':'销售结构','en':'Sales Mix'},
   'lExpPie': {'zh':'费用结构','en':'Expense Mix'},
   'lStoreCmp': {'zh':'门店对比','en':'Store Comparison'},
   'cmpHint': {'zh':'各店数值 · 毛利 = GP%（÷净销售额） · 人事 = 占净销售额 · EBITDA = EBITDA% · 净销售额卡含预算达成率 + 占合计','en':'Per store · GP% = GP÷Net Sales · Personnel = % of Net Sales · EBITDA% = EBITDA÷Net Sales · Net Sales card shows budget rate + % of total'},
@@ -871,6 +871,9 @@ function applyLangTexts(){
     ['lYear','lMonth','lCity','lStore','lClear','lLang','lDef','lStmt','lTrend','lCatPie','lExpPie','stmtTitle','foot'].forEach(k=>{
     const el=document.getElementById(k); if(el) el.textContent=L(k);
   });
+  // 趋势标题前缀年份（12-10 卷卷）；年份已在标题里，副标题就不再重复年份
+  const ltEl=document.getElementById('lTrend');
+  if(ltEl) ltEl.textContent = (state.lang==='zh' ? state.year+'年 ' : state.year+' ') + L('lTrend');
 
   // 门店对比标题（08-20：三小卡固定，无下拉）
   const lsc = document.getElementById('lStoreCmp'); if(lsc) lsc.textContent = L('lStoreCmp');
@@ -1375,8 +1378,8 @@ function renderTrend(){
   if(uEl && months.length){
     const a=months[0], b=months[months.length-1];
     uEl.textContent = state.lang==='zh'
-      ? state.year+'年'+a+'-'+b+'月 · 单位：万元'
-      : state.year+' '+MONTH_EN[a-1]+'–'+MONTH_EN[b-1]+' · unit: CNY (k/M)';
+      ? a+'-'+b+'月 · 单位：万元'
+      : MONTH_EN[a-1]+'–'+MONTH_EN[b-1]+' · unit: CNY (k/M)';
   }
   // 图例：放图上方右侧（标题旁）
   document.getElementById('trendLegend').innerHTML = buildTrendLegend();
@@ -2361,8 +2364,8 @@ function renderStaticYearTables(){
   const cLblEn = cityKey==='com' ? 'Company Level' : (cityKey==='sz' ? 'Shenzhen' : 'Shanghai');
   const plT=document.getElementById('plTitle');
   const cfT=document.getElementById('cfTitle');
-  if(plT) plT.textContent=(state.lang==='zh'?state.year+' 月度损益表（'+cLblZh+'）':state.year+' Monthly P&L · '+cLblEn);
-  if(cfT) cfT.textContent=(state.lang==='zh'?state.year+' 现金流量表（'+cLblZh+'）':state.year+' Cash Flow · '+cLblEn);
+  if(plT) plT.textContent=(state.lang==='zh'?state.year+'年 月度损益表（'+cLblZh+'）':state.year+' Monthly P&L · '+cLblEn);
+  if(cfT) cfT.textContent=(state.lang==='zh'?state.year+'年 现金流量表（'+cLblZh+'）':state.year+' Cash Flow · '+cLblEn);
   const pu=document.getElementById('plUnit'); if(pu) pu.textContent=L('tblUnit');
   const csm=document.getElementById('lCoStmt'); if(csm) csm.textContent=L('lCoStmt');
   const cu=document.getElementById('cfUnit'); if(cu) cu.textContent=L('tblUnit');
