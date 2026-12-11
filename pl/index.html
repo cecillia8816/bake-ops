@@ -12,6 +12,7 @@
 :root{
   --bg:#f4f6f9; --panel:#ffffff; --ink:#101828; --sub:#667085; --line:#e6e8ee; --line-strong:#d3d8e0;
   --brand:#7C8CA6; --brand-deep:#5b6b8c; --brand-soft:#dfe6f0;
+  --tot-bg:#F5F8FC; --tot-line:#C6D5EA; --grp-line:#D3D8E0;
   --green:#0a7d57; --green-soft:#e6f5ef; --red:#bf3232; --red-soft:#fdeeee;
   --purple:#7c3aed; --purple-soft:#EBE7F2; --amber:#d97706; --amber-soft:#fdf1e1;
   --mast:#0b1c2e; --mast-soft:#142c44;
@@ -133,17 +134,20 @@ th:first-child,td:first-child{text-align:left}
 .static-tbl tr.sub td{font-size:.92em;font-style:italic;color:var(--sub)}
 .static-tbl tr.sub td:first-child{padding-left:26px}
 /* 损益表：YTD/合计、预算、预算达成率 末三列 —— 门店损益表合计列同款（雾霾蓝浅底+左侧细线+蓝字加粗），定宽 88px 防表头换行 */
-#plStaticTbl th:last-child,#plStaticTbl td:last-child,
+#plStaticTbl th:nth-last-child(5),#plStaticTbl td:nth-last-child(5),
+#plStaticTbl th:nth-last-child(4),#plStaticTbl td:nth-last-child(4){width:76px;background:var(--tot-bg);color:var(--brand-deep);border-left:1px solid var(--tot-line)}
+#plStaticTbl th:nth-last-child(5),#plStaticTbl td:nth-last-child(5){font-weight:700}
+#plStaticTbl th:nth-last-child(4),#plStaticTbl td:nth-last-child(4){font-weight:600}
+#plStaticTbl th:nth-last-child(3),#plStaticTbl td:nth-last-child(3){width:76px;color:var(--sub);border-left:1px solid var(--grp-line)}
 #plStaticTbl th:nth-last-child(2),#plStaticTbl td:nth-last-child(2),
-#plStaticTbl th:nth-last-child(3),#plStaticTbl td:nth-last-child(3),
-#plStaticTbl th:nth-last-child(4),#plStaticTbl td:nth-last-child(4){width:88px;background:var(--brand-soft);color:var(--brand-deep);font-weight:700;border-left:1px solid #A7BEE0}
+#plStaticTbl th:last-child,#plStaticTbl td:last-child{width:72px}
 /* 现金流量表：合计 单列 —— 门店损益表合计列同款 */
-#cfStaticTbl th:last-child,#cfStaticTbl td:last-child{width:88px;background:var(--brand-soft);color:var(--brand-deep);font-weight:700;border-left:1px solid #A7BEE0}
+#cfStaticTbl th:last-child,#cfStaticTbl td:last-child{width:84px;background:var(--tot-bg);color:var(--brand-deep);font-weight:700;border-left:1px solid var(--tot-line)}
 /* 数值列水平内边距收窄，给月份列留宽 */
 .static-tbl{font-size:12px}
 .static-tbl td{padding:7px 6px}
 /* 上下雾霾蓝线框（参考门店损益表 ops-sep 交易笔数/客单价处理） */
-.static-tbl tr.sep-top td{border-top:2px solid #7C8CA6}
+.static-tbl tr.sep-top td{border-top:1px solid #C6D5EA}
 .static-tbl tr.child.hidden{display:none}
 
 .static-tbl tr.section td{background:transparent}
@@ -153,18 +157,18 @@ th:first-child,td:first-child{text-align:left}
 #plStaticTbl tr.budget-row td:first-child{background:#F8F8F8}
 .static-tbl tr.rate-row td{font-weight:700}
 /* 销售费用合计 预算/达成率：顶部线+雾霾蓝浅底，与子项区分（08-27 dsh 防混淆） */
-.static-tbl tr.tot-row td{border-top:1px solid #C6D5EA;background:#EEF1F5}
-#plStaticTbl tr.tot-row td:first-child{background:#EEF1F5}
+.static-tbl tr.tot-row td{border-top:1px solid #C6D5EA;background:#F7F9FC}
+#plStaticTbl tr.tot-row td:first-child{background:#F7F9FC}
 .static-tbl tr.tot-row td:first-child{color:var(--brand-deep);font-weight:700}
 /* P&L 尾4列表头禁止折行（08-27 dsh：EN YTD Budget/Budget Rate 单行显示） */
 #plStaticTbl th:nth-last-child(-n+4){white-space:nowrap}
-.static-tbl tr.sep-end td{border-bottom:2px solid #7C8CA6}
+.static-tbl tr.sep-end td{border-bottom:1px solid #C6D5EA}
 /* EBITDA/PBT 达成率（负预算口径，>100%=亏损超预算）标红警示 */
 .static-tbl td.neg{color:var(--red);font-weight:700}
 /* 损益表除首列外全部右对齐（显式全宽度 !important 防任何覆盖；用户多次强调，08-20 用户坚称手机端仅小计/合计右对齐） */
 #stmtTbl th:not(:first-child),#stmtTbl td:not(:first-child){text-align:right !important}
 tbody tr:hover{background:#f6f9fd}
-thead th{background:#f8fafc;position:sticky;top:0;font-size:12px;color:var(--sub);font-weight:600}
+thead th{background:#f8fafc;position:sticky;top:0;font-size:12px;color:var(--sub);font-weight:600;border-bottom:1px solid var(--grp-line)}
 #stmtTbl th:first-child{position:sticky;left:0;top:0;z-index:3;background:#f8fafc;box-shadow:1px 0 0 var(--line)}
 #stmtTbl td:first-child{position:sticky;left:0;z-index:1;background:#fff;box-shadow:1px 0 0 var(--line)}
 #stmtTbl tr.section td:first-child{background:#fbfcfe}
@@ -187,11 +191,11 @@ td.flat{color:var(--sub)}
 tr.child{display:table-row}
 tr.child.hidden{display:none}
 /* 小计列（深圳/上海 小计）：深一点底 + 左侧淡蓝细线，明显区分（无分隔行打断，填充连续；竖线延伸到表头列名） */
-#stmtTbl td.col-sub{background:#e9eef5;font-weight:700;border-left:1px solid #C6D5EA}
-#stmtTbl thead th.col-sub-th{background:#e9eef5;color:var(--brand-deep);font-weight:700;border-left:1px solid #C6D5EA}
+#stmtTbl td.col-sub{background:#F3F6FB;font-weight:700;border-left:1px solid #DCE4F0}
+#stmtTbl thead th.col-sub-th{background:#F3F6FB;color:var(--brand-deep);font-weight:700;border-left:1px solid #DCE4F0}
 /* 合计列：雾霾蓝浅底 + 左侧淡雾霾蓝细线，一眼可辨（竖线延伸到表头列名） */
-#stmtTbl td.tot{background:var(--brand-soft);font-weight:700;color:var(--brand-deep);border-left:1px solid #A7BEE0}
-#stmtTbl thead th:last-child,#stmtTbl thead th.tot{background:var(--brand-soft);color:var(--brand-deep);border-left:1px solid #A7BEE0}
+#stmtTbl td.tot{background:var(--tot-bg);font-weight:700;color:var(--brand-deep);border-left:1px solid var(--tot-line)}
+#stmtTbl thead th:last-child,#stmtTbl thead th.tot{background:var(--tot-bg);color:var(--brand-deep);border-left:1px solid var(--tot-line)}
 .bar-row.city-sub{margin-top:6px;border-top:1px dashed var(--line);padding-top:6px}
 .bar-row.city-sub .bar-lab{font-weight:700}
 .bar-row.city-sub .bar-val{font-weight:700}
@@ -528,8 +532,8 @@ const LANG = {
   'salesTot': {'zh':'净销售额合计','en':'Total Net Sales'},
   'expTot': {'zh':'费用合计','en':'Total Expenses'},
   'summary': {'zh':'合计','en':'Total'},
-  'ytdTot': {'zh':'当年合计','en':'YTD Total'},
-  'ytdAvg': {'zh':'当年月均','en':'Monthly Avg'},
+  'ytdTot': {'zh':'累计','en':'YTD'},
+  'ytdAvg': {'zh':'月均','en':'Avg/mo'},
   'opsGroup': {'zh':'运营指标','en':'Operating Metrics'},
   'lViewMonth': {'zh':'按月','en':'By Month'},
   'lViewStore': {'zh':'门店','en':'By Store'},
@@ -554,11 +558,12 @@ const LANG = {
   'store': {'zh':'门店','en':'Store'},
   'city': {'zh':'城市','en':'City'},
   'subtotal': {'zh':'小计','en':'Subtotal'},
-  'colYtd': {'zh':'当年累计','en':'YTD'},
-  'colYtdBdgt': {'zh':'当年累计预算','en':'YTD Budget'},
+  'colYtd': {'zh':'累计','en':'YTD'},
+  'colYtdBdgt': {'zh':'累计预算','en':'YTD Budget'},
+  'colAvg': {'zh':'月均','en':'Avg/mo'},
   'colTot': {'zh':'合计','en':'Total'},
   'colTotBdgt': {'zh':'合计预算','en':'Total Budget'},
-  'colRate': {'zh':'+-%','en':'+-%'},
+  'colRate': {'zh':'偏差%','en':'Var %'},
   'colDiff': {'zh':'差额','en':'Variance'},
   'plSubBdgt': {'zh':'当月预算','en':'Budget'},
   'plSubRate': {'zh':'预算达成率','en':'Budget Rate'},
@@ -2400,9 +2405,16 @@ function renderStaticYearTables(){
   const tail=d.pl.tail[0]==='tot'?[L('colTot'),L('colTotBdgt')]:[L('colYtd'),L('colYtdBdgt')];
   let h='<tr><th>'+L('plHItem')+'</th>';
   for(let i=0;i<d.pl.nAct;i++) h+='<th>'+(state.lang==='zh'?(i+1)+'月':MONS[i])+'</th>';
-  h+='<th>'+tail[0]+'</th><th>'+tail[1]+'</th><th>'+L('colDiff')+'</th><th>'+L('colRate')+'</th></tr>';
+  h+='<th>'+tail[0]+'</th><th>'+L('colAvg')+'</th><th>'+tail[1]+'</th><th>'+L('colDiff')+'</th><th>'+L('colRate')+'</th></tr>';
   ph.innerHTML=h;
   let b='';
+  // 月均列（12-10 卷卷）：金额行 = 累计 ÷ 实际月数；比率行（GP%/EBITDA%/达成率）不做平均，显示「—」
+  const RATE_IDS=['plR3','plR5','plR15p'];
+  const avgCell=(vals,isRate)=>{
+    const ytd=vals[vals.length-4];
+    if(isRate || typeof ytd!=='number') return '<td class="avg">—</td>';
+    return '<td class="avg">'+fmtV(Math.round(ytd/nM),false)+'</td>';
+  };
   const arrSpan=secId=>'<span class="fold-arr">'+(secId?'▸':'')+'</span>';
   const lblFor=id=>L(id); // 标签已纯中文/纯英文（08-27 dsh 去 FZ/PBT 后缀）
   const secRows=sec=>{
@@ -2413,6 +2425,7 @@ function renderStaticYearTables(){
       const last=i===sv.length-1;
       const neg=(id==='plR15') && last && sv[i]!==null;
       b+='<td'+(neg?' class="neg"':'')+'>'+(last?fmtDev(sv[i]):fmtV(sv[i],false))+'</td>';
+      if(i===sv.length-4) b+=avgCell(sv, RATE_IDS.indexOf(id)>=0);
     }
     b+='</tr>';
     for(const sc of sec.subs){
@@ -2428,7 +2441,7 @@ function renderStaticYearTables(){
       else if(kind===2) rowCls += ' budget-row rate-row';
       if(tot) rowCls += ' tot-row';
       b+='<tr class="'+rowCls+'"><td id="'+cid+'">'+arrSpan('')+lbl+'</td>';
-      for(let i=0;i<vals.length;i++) b+='<td>'+(i===vals.length-1?fmtDev(vals[i]):fmtV(vals[i], kind===2))+'</td>'; // 尾列=+-%（08-27 dsh：子项行 94→94% 改 09-10：末列改偏离预算）
+      for(let i=0;i<vals.length;i++){ b+='<td>'+(i===vals.length-1?fmtDev(vals[i]):fmtV(vals[i], kind===2))+'</td>'; if(i===vals.length-4) b+=avgCell(vals, kind===2); } // 尾列=+-%（08-27 dsh：子项行 94→94% 改 09-10：末列改偏离预算）
       b+='</tr>';
     }
     if(sec.after){
@@ -2443,6 +2456,7 @@ function renderStaticYearTables(){
           else if(_isVar && !!mm[3]) _cell=fmtPP(mv[i]);  /* 比率行的差额=pp，不是 % */
           else _cell=fmtV(mv[i], !!mm[3]);
           b+='<td>'+_cell+'</td>';
+          if(i===mv.length-4) b+=avgCell(mv, !!mm[3]);
         }
         b+='</tr>';
       }
@@ -2453,7 +2467,7 @@ function renderStaticYearTables(){
       const id=meta[0], cls=meta[1], sub=meta[2], pct=meta[3], sep=meta[4], sepe=meta[5];
       const v=d.pl.rows[id]; if(!v) continue;
       b+='<tr class="'+cls+(sub?' sub':'')+(sep?' sep-top':'')+(sepe?' sep-end':'')+'"><td id="'+id+'">'+arrSpan('')+lblFor(id)+'</td>';
-      for(let i=0;i<v.length;i++) b+='<td'+( (id==='plR14') && i===v.length-1 && v[i]!==null ? ' class="neg"' : '')+'>'+(i===v.length-1?fmtDev(v[i]):fmtV(v[i], !!pct))+'</td>';
+      for(let i=0;i<v.length;i++){ b+='<td'+( (id==='plR14') && i===v.length-1 && v[i]!==null ? ' class="neg"' : '')+'>'+(i===v.length-1?fmtDev(v[i]):fmtV(v[i], !!pct))+'</td>'; if(i===v.length-4) b+=avgCell(v, !!pct); }
       b+='</tr>';
     }
   };
@@ -2510,13 +2524,13 @@ function fitStaticWidths(){
     // P&L 尾4列（YTD/当年累计·预算·差额·达成率）统一宽度：当前语言最宽表头单行 + 紧凑留白（08-27 dsh 二修：防 YTD 过窄/长表头过宽，表头不换行）
     let tailW = 0;
     if(id==='plStaticTbl' && ths.length>=4){
-      for(let k=ths.length-4;k<ths.length;k++){
+      for(let k=ths.length-5;k<ths.length;k++){
         const t=(ths[k].textContent||'').trim();
         if(t) tailW = Math.max(tailW, textWidth(t, fs));
       }
       rows.forEach(tr=>{
         const tds=tr.querySelectorAll('td');
-        for(let k=ths.length-4;k<ths.length;k++){
+        for(let k=ths.length-5;k<ths.length;k++){
           if(tds[k]) tailW = Math.max(tailW, textWidth((tds[k].textContent||'').trim(), fs));
         }
       });
@@ -2526,16 +2540,16 @@ function fitStaticWidths(){
       // 桌面端：尾4列按内容统一宽度（表头+12），月份列均分剩余空间——任何年份都装进容器，不出横向滚动条（08-27 dsh 三修）
       if(id==='plStaticTbl'){
         let tailW=0;
-        for(let k=ths.length-4;k<ths.length;k++){ const t=(ths[k].textContent||'').trim(); if(t) tailW=Math.max(tailW,textWidth(t,fs)); }
-        rows.forEach(tr=>{ const tds=tr.querySelectorAll('td'); for(let k=ths.length-4;k<ths.length;k++){ if(tds[k]) tailW=Math.max(tailW,textWidth((tds[k].textContent||'').trim(),fs)); } });
+        for(let k=ths.length-5;k<ths.length;k++){ const t=(ths[k].textContent||'').trim(); if(t) tailW=Math.max(tailW,textWidth(t,fs)); }
+        rows.forEach(tr=>{ const tds=tr.querySelectorAll('td'); for(let k=ths.length-5;k<ths.length;k++){ if(tds[k]) tailW=Math.max(tailW,textWidth((tds[k].textContent||'').trim(),fs)); } });
         tailW=tailW+12;
-        for(let k=ths.length-4;k<ths.length;k++){ ths[k].style.width=tailW+'px'; ths[k].style.padding=''; }
-        for(let i=1;i<ths.length-4;i++){ ths[i].style.width=''; ths[i].style.padding=''; } // 月份列均分剩余
+        for(let k=ths.length-5;k<ths.length;k++){ ths[k].style.width=tailW+'px'; ths[k].style.padding=''; }
+        for(let i=1;i<ths.length-5;i++){ ths[i].style.width=''; ths[i].style.padding=''; } // 月份列均分剩余
       }
       return;
     }
     ths.forEach((th,i)=>{
-      if(id==='plStaticTbl' && i >= ths.length-4){ th.style.width=tailW+'px'; th.style.padding='6px 4px'; return; } // 尾4列统一
+      if(id==='plStaticTbl' && i >= ths.length-5){ th.style.width=tailW+'px'; th.style.padding='6px 4px'; return; } // 尾4列统一
       const m = i===0 ? 2 : (id==='cfStaticTbl' ? 12 : 6); // CF 数据列余量加宽（08-27 dsh：11/12月大数值 -1,121 不挤）
       const tailExtra = (id==='cfStaticTbl' && i >= ths.length-1) ? 8 : 0; // CF 合计列防贴边
       let w=textWidth((th.textContent||'').trim(), fs)+10+m+tailExtra;
