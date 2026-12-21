@@ -2798,6 +2798,34 @@ async function _ready(){
   PD=window.PD_DATA||{};
   XILI_SET=new Set(PD.xili_only||[]); ZC_SET=new Set(PD.zc_only||[]); NS_TAG_PD=PD.ns_tag||{}; CITY_OF=PD.store_city||{};
 }
+// ---- 12-21 弹窗月片：meal_product_daily / o2o_product_daily 按月按需加载（同周看板月片方案） ----
+const __pdMonthLoaded={}, __pdMonthPend={}, __pdMonthMiss={};
+function __pdModalNeedMonths(){
+  const need=new Set(), have=new Set();
+  (mealDates()||[]).forEach(d=>{ if(d) need.add(String(d).slice(0,7)); });
+  (PD.meal_product_daily||[]).forEach(r=>{ if(r.date) have.add(String(r.date).slice(0,7)); });
+  (PD.o2o_product_daily||[]).forEach(r=>{ if(r.date) have.add(String(r.date).slice(0,7)); });
+  return [...need].filter(ym=>!have.has(ym) && !__pdMonthLoaded[ym] && !__pdMonthMiss[ym]).sort();
+}
+function __pdLoadMonths(list){
+  return Promise.all(list.map(ym=>{
+    if(__pdMonthLoaded[ym]) return Promise.resolve();
+    if(__pdMonthPend[ym]) return __pdMonthPend[ym];
+    __pdMonthPend[ym]=(async()=>{
+      try{
+        const r=await fetch('pd_modal_'+ym+'.json.gz'+(location.search||''));
+        if(!r.ok) throw new Error('HTTP '+r.status);
+        const buf=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+        const obj=JSON.parse(new TextDecoder().decode(buf));
+        if(obj.meal_product_daily&&obj.meal_product_daily.length) PD.meal_product_daily=(PD.meal_product_daily||[]).concat(obj.meal_product_daily);
+        if(obj.o2o_product_daily&&obj.o2o_product_daily.length) PD.o2o_product_daily=(PD.o2o_product_daily||[]).concat(obj.o2o_product_daily);
+        __pdMonthLoaded[ym]=1;
+      }catch(_e){ __pdMonthMiss[ym]=1; if(window.console) console.error('[PD] 月片加载失败 '+ym, _e); }
+      finally{ delete __pdMonthPend[ym]; }
+    })();
+    return __pdMonthPend[ym];
+  }));
+}
 // ---- 周看板工具函数副本（弹窗专用）----
 function fmt(n,d){ if(n==null||isNaN(n)) return '-'; d=d==null?0:d;
   return Number(n).toLocaleString('zh-CN',{minimumFractionDigits:d,maximumFractionDigits:d}); }
@@ -2966,6 +2994,21 @@ function openProdDetail(name, cityLockIn, showBoth){
   const _pc=modal&&modal.querySelector('.prod-modal-card'); if(_pc){ _pc.classList.remove('wide'); _pc.style.maxWidth=''; }   /* 10-13:清残留 maxWidth */
   const title=document.getElementById('pdTitle');
   const body=document.getElementById('pdBody');
+  // 12-21 弹窗月片：meal/o2o 明细按月按需加载（同周看板思路）；缺月先占位，加载完自动重渲染
+  { const _needM=__pdModalNeedMonths();
+    if(_needM.length){
+      window.__pdOpen={name:name, cityLockIn:cityLockIn, showBoth:showBoth};
+      if(title) title.textContent=name;
+      if(body) body.innerHTML='<div class="pd-trend-empty" style="padding:22px 0">时段 / O2O 明细加载中…</div>';
+      modal.style.display='';
+      __pdLoadMonths(_needM).then(()=>{
+        const m=document.getElementById('prodDetailModal'), o=window.__pdOpen;
+        if(m && m.style.display!=='none' && o && o.name===name){ window.__pdOpen=null; openProdDetail(o.name, o.cityLockIn, o.showBoth); }
+      });
+      return;
+    }
+    window.__pdOpen=null;
+  }
   // 09-15：搜索分片入口直接给定城市锁（异源双城拆两条、各锁各城）；否则按尾巴/实际销售城推断
   let _lock=(cityLockIn==='SZ'||cityLockIn==='SH')?cityLockIn:null;
   // 全选城市下带 -SZ/-SH 尾巴的产品：整条弹窗锁定尾巴城市（同名跨城产品，数据跟尾巴城走；用户 09-04）
