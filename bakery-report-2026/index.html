@@ -14,9 +14,9 @@
   --soft:#64707F;
   --line:#DCE6F0;
   --line-strong:#C9D8E6;
-  --accent:#7C9A7D;
-  --accent-2:#4F6B52;
-  --olive:#7C9A7D;
+  --accent:#6E8FB5;
+  --accent-2:#3F5F85;
+  --olive:#6E8FB5;
   --gold:#A7BEE0;
   --red:#B0706A;
   --blue:#6E87A8;
@@ -36,7 +36,7 @@ body{
   line-height:1.78;
   -webkit-font-smoothing:antialiased;
 }
-a{color:var(--accent-2);text-decoration:none;border-bottom:1px solid rgba(79,107,82,.28)}
+a{color:var(--accent-2);text-decoration:none;border-bottom:1px solid rgba(63,95,133,.28)}
 a:hover{color:var(--accent);border-bottom-color:var(--accent)}
 img{display:block;max-width:100%}
 p{margin:0}
@@ -51,7 +51,7 @@ li{margin:0.32em 0}
 }
 .topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;height:58px}
 .brandmark{display:flex;align-items:center;gap:10px;font-weight:800;font-size:13px;letter-spacing:.4px;white-space:nowrap}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(124,154,125,.18)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(110,143,181,.20)}
 nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
 nav a{
@@ -65,11 +65,11 @@ nav a:hover{background:#E8EFF6;color:var(--ink)}
 }
 .hero::before{
   content:"";position:absolute;right:-90px;top:-100px;width:360px;height:360px;border-radius:50%;
-  border:1px solid rgba(79,107,82,.20);
+  border:1px solid rgba(63,95,133,.22);
 }
 .hero::after{
   content:"";position:absolute;right:70px;top:36px;width:170px;height:170px;border-radius:50%;
-  border:1px dashed rgba(79,107,82,.20);
+  border:1px dashed rgba(63,95,133,.22);
 }
 .hero-inner{position:relative;padding:74px 0 64px;max-width:1080px}
 .eyebrow{font-size:11px;letter-spacing:1.8px;color:var(--accent-2);font-weight:800;text-transform:uppercase}
@@ -85,7 +85,7 @@ nav a:hover{background:#E8EFF6;color:var(--ink)}
 .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .meta-pill{
   display:inline-flex;align-items:center;justify-content:center;
-  padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.78);border:1px solid rgba(79,107,82,.18);
+  padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.78);border:1px solid rgba(63,95,133,.20);
   font-size:12px;color:#55606E;
 }
 .hero-note{
@@ -105,7 +105,7 @@ nav a:hover{background:#E8EFF6;color:var(--ink)}
 .kpi .k-src{font-size:10px;color:var(--soft);line-height:1.5}
 main{padding:32px 0 44px}
 section{margin-top:52px;scroll-margin-top:78px}
-.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:20px;border-bottom:1px solid var(--line-strong);padding-bottom:14px}
+.sec-head{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-bottom:20px;border-bottom:1px solid var(--line-strong);padding-bottom:14px}
 .sec-left{display:flex;gap:14px;align-items:flex-start}
 .sec-num{
   width:38px;height:38px;border-radius:10px;background:var(--ink);color:#FFFFFF;
@@ -114,7 +114,7 @@ section{margin-top:52px;scroll-margin-top:78px}
 }
 .sec-eyebrow{font-size:10px;letter-spacing:1.5px;color:var(--accent-2);font-weight:800;text-transform:uppercase}
 h2{font-size:clamp(22px,2.5vw,30px);line-height:1.35;margin:3px 0 0;letter-spacing:-.4px}
-.sec-desc{max-width:520px;font-size:12px;color:var(--muted);text-align:right;line-height:1.65}
+.sec-desc{max-width:960px;font-size:12px;color:var(--muted);text-align:left;line-height:1.65}
 h3{font-size:17px;margin:0 0 8px;line-height:1.5}
 h4{font-size:14px;margin:0 0 6px;line-height:1.5}
 .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
@@ -132,7 +132,7 @@ h4{font-size:14px;margin:0 0 6px;line-height:1.5}
   padding:2px 9px;border-radius:999px;font-size:10px;font-weight:700;line-height:1.6;
   background:#EDF2F8;color:#5F6B7A;border:1px solid #D6E1EC;white-space:nowrap;
 }
-.tag.olive{background:#EEF3EC;color:#4F6B52;border-color:#DCE5D7}
+.tag.olive{background:#E8F1FA;color:#3F5F85;border-color:#D2E0EF}
 .tag.red{background:#F6EAE8;color:#8E4A43;border-color:#E8D2CE}
 .tag.gold{background:#E9EFF6;color:#46607E;border-color:#D3DFEB}
 .tag.blue{background:#E8EFF3;color:#45616F;border-color:#D3E0E6}
@@ -145,11 +145,11 @@ h4{font-size:14px;margin:0 0 6px;line-height:1.5}
 .src a{color:#5F7FA0;border-bottom-color:rgba(95,127,160,.28)}
 .src-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
 .callout{
-  border-left:4px solid var(--accent);background:#F4F7F2;border-radius:0 12px 12px 0;
+  border-left:4px solid var(--accent);background:#EEF4FA;border-radius:0 12px 12px 0;
   padding:15px 18px;font-size:12px;color:#4A5460;line-height:1.7;
 }
 .callout b{color:#333D4B}
-.callout.olive{border-left-color:var(--olive);background:#F2F6F1}
+.callout.olive{border-left-color:var(--olive);background:#EBF2FA}
 .callout.red{border-left-color:var(--red);background:#F8EFED}
 .note{
   font-size:11px;color:var(--muted);line-height:1.65;margin-top:10px;
@@ -159,8 +159,8 @@ h4{font-size:14px;margin:0 0 6px;line-height:1.5}
 .bar-row{display:grid;grid-template-columns:128px 1fr 92px;gap:12px;align-items:center}
 .bar-label{font-size:12px;color:#55606E;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar-track{height:10px;background:#E4ECF4;border-radius:999px;overflow:hidden}
-.bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#B5CBB8,#7C9A7D)}
-.bar-fill.olive{background:linear-gradient(90deg,#B9C9DC,#7C9A7D)}
+.bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#A9C0DB,#6E8FB5)}
+.bar-fill.olive{background:linear-gradient(90deg,#B9C9DC,#6E8FB5)}
 .bar-fill.red{background:linear-gradient(90deg,#D9A6A0,#B0706A)}
 .bar-val{font-size:12px;font-weight:800;color:#3A4553;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .chart-caption{font-size:10px;color:var(--soft);margin-top:8px;line-height:1.5}
@@ -182,7 +182,7 @@ table{width:100%;border-collapse:collapse;min-width:760px;font-size:12px}
 th,td{padding:11px 14px;border-bottom:1px solid #E4ECF4;vertical-align:top;text-align:left;line-height:1.62}
 th{background:#EDF3F9;color:#55606E;font-weight:800;font-size:11px;letter-spacing:.2px;position:sticky;top:0;z-index:2}
 tbody tr:nth-child(even){background:#F7FAFD}
-tbody tr:hover{background:#F4F7F2}
+tbody tr:hover{background:#EEF4FA}
 tr:last-child td{border-bottom:none}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 td.center,th.center{text-align:center}
@@ -202,7 +202,7 @@ td .tag{margin:0}
 .case-body ul{padding-left:1.1em}
 .case-body li{margin:.28em 0}
 .case-takeaway{
-  margin-top:12px;padding:11px 13px;border-radius:10px;background:#F3F7F4;border:1px solid #D9E4DA;
+  margin-top:12px;padding:11px 13px;border-radius:10px;background:#F1F6FC;border:1px solid #D4E1EF;
   font-size:12px;line-height:1.68;color:#4A5460;
 }
 .case-takeaway b{color:#333D4B}
@@ -219,7 +219,7 @@ td .tag{margin:0}
 .legend span{font-size:11px;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px}
 .chapter-pill{display:inline-flex;align-items:center;justify-content:center;padding:5px 11px;border-radius:999px;background:#3A4553;color:#F2F6FA;font-size:11px;font-weight:700}
-.source-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px}
+.source-grid{display:grid;grid-template-columns:1fr;gap:0}
 .source-item{font-size:11px;line-height:1.65;color:#4A5460;padding:8px 0;border-bottom:1px solid #DCE6F0}
 .source-item .s-id{display:inline-block;min-width:30px;color:var(--accent-2);font-weight:800}
 .source-item a{word-break:break-all}
@@ -248,8 +248,10 @@ footer{padding:28px 0 40px;color:var(--soft);font-size:11px;border-top:1px solid
   body{background:#fff}
   .topbar{display:none}
   .hero{background:#fff}
-  .card,.case-card,.kpi,.table-wrap{box-shadow:none}
-  section{break-inside:avoid-page}
+  .card,.case-card,.kpi,.figure,.table-wrap{box-shadow:none}
+  section{break-inside:auto}
+  .card,.case-card,.kpi,.figure,.table-wrap{break-inside:avoid}
+  .sec-head{break-after:avoid}
 }
 </style>
 </head>
@@ -274,7 +276,7 @@ footer{padding:28px 0 40px;color:var(--soft);font-size:11px;border-top:1px solid
 <header class="hero" id="top">
   <div class="container hero-inner">
     <div class="eyebrow">Board Briefing · 2026 Bakery Industry Research</div>
-    <h1>2026 烘焙行业<br>调研报告</h1>
+    <h1>2026 烘焙行业调研报告</h1>
     <p class="hero-sub">从供应链到货架：8 个行业变化与 20 个上海 / 深圳案例（10 主 + 10 补充）</p>
     <div class="hero-meta">
       <span class="meta-pill">资料搜集版</span>
@@ -349,20 +351,30 @@ footer{padding:28px 0 40px;color:var(--soft);font-size:11px;border-top:1px solid
   <div class="grid-3">
     <div class="card">
       <h3>01 大盘：存量竞争，门店出清</h3>
-      <p>中国零售烘焙市场约 <b>1,500 亿元</b>（欧睿 2025：1,487 亿元；亿欧 2026E：1,544 亿元；2020-2030 CAGR 4.6%）。艾媒广义“烘焙食品零售”口径 2026 为 7,131 亿元。</p>
-      <p>门店端：窄门餐眼显示 2025-11 约 29.8 万家 → 2026 年中约 25 万家；2026 年以来净减少 10.1 万家（2026-11 媒体口径，统计基础不一），2026-07 近一年实际闭店约 8.5 万家。</p>
+      <ul>
+        <li><b>规模：</b>约 1,500 亿元（欧睿 2025：1,487 亿；亿欧 2026E：1,544 亿；CAGR 4.6%）。</li>
+        <li><b>广义口径：</b>艾媒“烘焙食品零售” 2026 为 7,131 亿元。</li>
+        <li><b>门店：</b>窄门餐眼 2025-11 约 29.8 万家 → 2026 年中约 25 万家。</li>
+        <li><b>出清：</b>2026 年以来净减少 10.1 万家（媒体口径）；近一年闭店约 8.5 万家。</li>
+      </ul>
       <div class="callout" style="margin-top:12px">判断：总量仍在，但增长来自结构（商超 / 冷冻烘焙 / 健康化），不是行业普涨。</div>
     </div>
     <div class="card">
-      <h3>02 结构：商超烘焙 + 冷冻烘焙是两条确定性增量</h3>
-      <p>商超烘焙占比从 2020 年 <b>33%</b> 提升至 2026E <b>42%</b>、2030E <b>46%</b>；规模从 424 亿元增至 648 亿元、928 亿元。超过一半消费者已养成在商超购买烘焙食品的习惯。</p>
-      <p>2025 年冷冻烘焙规模突破 <b>200 亿元</b>、CAGR 超 20%；“原料生产 → 冷冻面团加工 → 全程低温冷链 → 终端复烤”的工业化供应链已成型。</p>
+      <h3>02 结构：商超烘焙 + 冷冻烘焙双增量</h3>
+      <ul>
+        <li><b>商超烘焙：</b>占比 33% → 2026E <b>42%</b> → 2030E <b>46%</b>；规模 424 → 648 → 928 亿元。</li>
+        <li><b>消费习惯：</b>超过一半消费者已在商超买烘焙。</li>
+        <li><b>冷冻烘焙：</b>2025 年破 <b>200 亿元</b>、CAGR 超 20%；工业化供应链已成型。</li>
+      </ul>
       <div class="callout olive" style="margin-top:12px">判断：增量不在“多开面包店”，而在“商超/会员店/便利店/餐饮”的货架和冷链。</div>
     </div>
     <div class="card">
       <h3>03 产品：健康化从“卖点”变成“入场券”</h3>
-      <p>艾媒调研：消费者购买决策关注因素中，<b>营养成分 59.7%、配料表 54.8%</b>，均高于价格 49.5%；55.3% 认为健康烘焙应“无人工添加剂”。</p>
-      <p>方向：清洁标签、低 GI、高蛋白、酸种/发酵、药食同源、超级食物、本土时令风味。全球趋势同频：Innova 提出“营养密度、精准蛋白、发酵进阶”；Glanbia 指出功能与清洁标签定义 2026 烘焙创新。</p>
+      <ul>
+        <li><b>调研：</b>营养成分 59.7%、配料表 54.8%，均高于价格 49.5%；55.3% 要求“无人工添加剂”。</li>
+        <li><b>方向：</b>清洁标签、低 GI、高蛋白、酸种/发酵、药食同源、本土时令。</li>
+        <li><b>全球同频：</b>Innova“营养密度、精准蛋白、发酵进阶”；Glanbia 功能 + 清洁标签。</li>
+      </ul>
       <div class="callout olive" style="margin-top:12px">判断：不是“要不要做健康”，而是“能不能把健康讲得可信、好吃、不贵”。</div>
     </div>
     <div class="card">
@@ -379,14 +391,19 @@ footer{padding:28px 0 40px;color:var(--soft);font-size:11px;border-top:1px solid
     </div>
     <div class="card">
       <h3>05 供应链：国产替代与能力外溢</h3>
-      <p>南顺发布青稞酸种预拌粉、意维多发酵黄油（国产高端黄油）；海融科技 2026 中报净利同比 <b>+290%</b>，植物基奶油、零蔗糖巧克力绑定盒马；冷冻烘焙供应商恩喜村、立高深度绑定山姆/盒马。</p>
-      <p>上游从“卖原料”转向“卖解决方案 + 与渠道共创爆品”；国产冷链、清洁标签乳基原料、冷冻半成品降低开店门槛。</p>
+      <ul>
+        <li><b>国产替代：</b>南顺青稞酸种预拌粉、意维多发酵黄油。</li>
+        <li><b>能力外溢：</b>海融 2026 中报净利 <b>+290%</b>（绑定盒马）；恩喜村、立高绑定山姆。</li>
+        <li><b>模式：</b>上游从“卖原料”转向“卖方案 + 共创爆品”；冷冻半成品降低开店门槛。</li>
+      </ul>
       <div class="callout" style="margin-top:12px">判断：未来供应链的竞争，是“稳定性 + 响应速度 + 能不能一起做出爆品”。</div>
     </div>
     <div class="card">
-      <h3>06 卖法：从卖面包到卖时段 / 场景 / 内容</h3>
-      <p>门店现烤 + 茶饮（奈雪“暖暖现烤”、喜茶 LAB）、预约限购（裕莲茶楼）、社区低价（源麦甜 / 孙北北）、工厂直营（幸福西饼 1.9 元起）、面包节（上海 / 深圳）、出海（新时沏越南“饮品 + 轻烘焙”）。</p>
-      <p>渠道碎片化：商超 / 会员店 / 即时零售 / 零食集合店 / 抖音电商，每个渠道都在反向定制产品。</p>
+      <h3>06 卖法：从卖面包到卖场景</h3>
+      <ul>
+        <li><b>6 种新卖法：</b>门店现烤 + 茶饮（奈雪/喜茶）、预约限购（裕莲茶楼）、社区低价（源麦甜/孙北北）、工厂直营（幸福西饼 1.9 元起）、面包节、出海（新时沏越南）。</li>
+        <li><b>渠道碎片化：</b>商超 / 会员店 / 即时零售 / 零食集合店 / 抖音电商，各渠道反向定制产品。</li>
+      </ul>
       <div class="callout" style="margin-top:12px">判断：卖法创新的本质，是把“买面包”变成一个具体的生活场景。</div>
     </div>
   </div>
@@ -569,7 +586,7 @@ footer{padding:28px 0 40px;color:var(--soft);font-size:11px;border-top:1px solid
 
   <div class="card" style="margin-top:var(--gap)">
     <h3>全球趋势：五条主线与三个关键词（2026 年末机构展望 2027）</h3>
-    <div class="grid-4" style="margin-top:12px">
+    <div class="grid-2" style="margin-top:12px">
       <div class="card soft tight">
         <h4>Innova｜2027 烘焙趋势（2026-12-18 发布）</h4>
         <ul>
@@ -645,38 +662,51 @@ footer{padding:28px 0 40px;color:var(--soft);font-size:11px;border-top:1px solid
     <div class="sec-desc">2026 年的上游动态可以概括为：国产替代（黄油/奶油/面粉）、清洁标签与功能原料、冷冻烘焙与冷链、供应商与渠道共创大单品。</div>
   </div>
 
-  <div class="grid-4">
+  <div class="grid-2">
     <div class="card">
-      <h3>原料端｜南顺：<br>青稞酸种 + 国产发酵黄油</h3>
-      <p>2026 中国国际焙烤展（上海，5 月 20 日开幕）上，南顺发布两款战略新品：<b>金像牌青稞酸种预拌粉（面包浓缩型）</b>与<b>意维多发酵黄油</b>；提出“粉油一体化解决方案”，意维多聚焦国产高端发酵黄油，突破高端发酵黄油依赖进口的局面。</p>
-      <p>2026-09-19，南顺上海烘焙创新中心启幕（落地国浩长风城），发布整粒磨全麦粉、清焙动物黄油；与深圳、成都创新中心协同。</p>
+      <h3>原料端｜南顺：青稞酸种 + 国产发酵黄油</h3>
+      <ul>
+        <li><b>新品：</b>金像牌青稞酸种预拌粉（面包浓缩型）+ 意维多发酵黄油（国产高端）。</li>
+        <li><b>方案：</b>“粉油一体化”，突破高端发酵黄油依赖进口。</li>
+        <li><b>9-19：</b>上海烘焙创新中心启幕（国浩长风城），发布整粒磨全麦粉、清焙动物黄油。</li>
+      </ul>
       <p class="tiny muted">注：南顺集团另有家居护理分部（斧头牌洗洁精等，FY2026 收入 9.74 亿港元、+10%）；集团年报所述 2026 Q2 启用的「上海研发中心」属家清品类（推动「产品组合拓展至洗洁精以外产品线」），与烘焙业务无关，本报告不展开。</p>
       <div class="src">来源：<a href="https://www.prnasia.com/story/534203-1.shtml" target="_blank" rel="noopener">美通社 2026-05</a>；<a href="https://www.prnasia.com/lightnews/lightnews-1-77-96333.shtml" target="_blank" rel="noopener">美通社（上海创新中心）</a></div>
     </div>
     <div class="card">
-      <h3>原料端｜海融：<br>植物基奶油 + 零蔗糖巧克力</h3>
-      <p>海融科技 2026 中报：营收 5.24 亿元（+2.36%），归母净利润 1,238.45 万元，同比 <b>+290.39%</b>；扣非净利润 +332.93%。</p>
-      <p>“烘焙 + 茶饮”双轮驱动；植物基奶油、零蔗糖巧克力；以 1.3 亿元收购糖盒食品 55% 股权，绑定盒马年采购保底 2.1 亿元（至 2030 年）；一期新增烘焙茶饮奶油、植物蛋白饮品产能 <b>8 万吨</b>。注：Q2 单季营收 2.52 亿元（-7.1%）、归母净利 -596.85 万元，反弹主要来自 Q1。</p>
+      <h3>原料端｜海融：植物基奶油 + 零蔗糖巧克力</h3>
+      <ul>
+        <li><b>2026 中报：</b>营收 5.24 亿元（+2.36%）；归母净利 1,238.45 万元（<b>+290.39%</b>）。</li>
+        <li><b>业务：</b>“烘焙 + 茶饮”双轮；植物基奶油、零蔗糖巧克力。</li>
+        <li><b>盒马：</b>1.3 亿元收购糖盒食品 55%，年采购保底 2.1 亿元至 2030 年。</li>
+        <li><b>扩产：</b>一期新增产能 <b>8 万吨</b>；Q2 单季净利 -596.85 万元（反弹主要靠 Q1）。</li>
+      </ul>
       <div class="src">来源：<a href="https://news.qq.com/rain/a/20260901A0BX1100" target="_blank" rel="noopener">腾讯新闻 2026-09-01</a>；<a href="https://finance.eastmoney.com/a/202608293859215196.html" target="_blank" rel="noopener">中证网 2026-08-29</a></div>
     </div>
     <div class="card">
-      <h3>生产端｜冷冻烘焙：<br>200 亿元 + 20% 增速</h3>
-      <p>欧睿《2026 烘焙白皮书》：2025 年中国冷冻烘焙市场规模突破 <b>200 亿元</b>，年复合增长率超 20%；冷冻面团、预烤半成品、冷冻蛋糕口感已高度还原现烤。</p>
-      <p>优势：无需专业烘焙师、操作门槛低、适配商超专柜/餐饮/便利店/自助餐厅/酒店下午茶。供应商：恩喜村（山姆瑞士卷）、立高食品（山姆麻薯，2026H1 商超渠道占比约 33%）。</p>
-      <p><b>渗透率：</b>中国约 <b>10%</b>，美国、日本 30%-50%（欧睿 / Foodaily 2026-10）。</p>
+      <h3>生产端｜冷冻烘焙：200 亿元 + 20% 增速</h3>
+      <ul>
+        <li><b>规模：</b>2025 年破 <b>200 亿元</b>，CAGR 超 20%（欧睿《2026 烘焙白皮书》）。</li>
+        <li><b>优势：</b>免烘焙师、门槛低；适配商超 / 餐饮 / 便利店 / 酒店下午茶。</li>
+        <li><b>渗透率：</b>中国约 <b>10%</b>，美国、日本 30%-50%。</li>
+        <li><b>供应商：</b>恩喜村（山姆瑞士卷）、立高（山姆麻薯，2026H1 商超渠道占约 33%）。</li>
+      </ul>
       <div class="src">来源：<a href="https://www.cinic.org.cn/hy/qg/1640655.html" target="_blank" rel="noopener">中国食品报 / 中国产业经济信息网 2026-06-22</a>；<a href="https://36kr.com/p/3797709839555593" target="_blank" rel="noopener">36氪 2026-05-07</a></div>
     </div>
     <div class="card">
       <h3>渠道端｜商超、会员店与即时零售</h3>
-      <p>商超正成为拉动烘焙扩容的核心力量：2020 年商超烘焙 424 亿元 → 2026E 648 亿元；占零售烘焙份额 33% → 42%。</p>
-      <p>山姆、盒马、叮咚、京东等零售商加码烘焙；会员店用“超级单品 + 高性价比”虹吸客流；零食集合店、即时零售成为健康烘焙的新试销场。</p>
+      <ul>
+        <li><b>规模：</b>商超烘焙 424 亿元（2020）→ <b>648 亿元</b>（2026E）；份额 33% → 42%。</li>
+        <li><b>玩家：</b>山姆、盒马、叮咚、京东加码；会员店以“超级单品 + 高性价比”虹吸客流。</li>
+        <li><b>新场：</b>零食集合店、即时零售成为健康烘焙新试销场。</li>
+      </ul>
       <div class="src">来源：<a href="https://finance.people.com.cn/n1/2026/1002/c1004-40808757.html" target="_blank" rel="noopener">人民网 2026-10-02</a>；<a href="https://m.21jingji.com/article/20261112/herald/3bffce6cc684e6af5d396723766380a2.html" target="_blank" rel="noopener">21财经 2026-11-12</a></div>
     </div>
   </div>
 
   <div class="grid-2" style="margin-top:var(--gap)">
     <div class="card">
-      <h3>原料价格信号（2025→2026-12）：黄油从纪录高位回落，鸡蛋年末反弹</h3>
+      <h3>原料价格信号：黄油高位回落，鸡蛋年末反弹</h3>
       <ul>
         <li><b>黄油·全球：</b>GDT 黄油 2025-05 创 <b>7,992 美元/吨</b>纪录 → 2026-12-15（第 418 次）<b>3,843 美元/吨</b>（约 -52%）；欧盟黄油 744（2025-01）→ 389 欧元/100 公斤（2026-12，约 -48%）。</li>
         <li><b>黄油·中国：</b>2026 年 1-10 月奶油（黄油）进口均价 6,982 美元/吨（-14%）；上海提货 2026-12-14：NZMP 无盐黄油 810 元/25kg 箱、安佳 925 元/箱（10 月下旬约 995 元/箱，继续走低）。</li>
@@ -701,7 +731,7 @@ footer{padding:28px 0 40px;color:var(--soft);font-size:11px;border-top:1px solid
     </div>
   </div>
 
-  <div class="grid-2" style="margin-top:var(--gap)">
+  <div style="margin-top:var(--gap)">
     <div class="table-wrap">
       <table>
         <thead>
@@ -753,7 +783,7 @@ footer{padding:28px 0 40px;color:var(--soft);font-size:11px;border-top:1px solid
       </table>
     </div>
 
-    <div class="card">
+    <div class="card" style="margin-top:var(--gap)">
       <h3>2026 中国国际焙烤展：供应链创新的“风向标”</h3>
       <p>第 28 届中国国际焙烤展（Bakery China 2026）于 2026-05-20 在上海开幕，展出数千款新品与前沿技术；<b>创新产品奖评选出 122 家企业、136 款获奖产品</b>，覆盖原料、设备、包装全品类；首次面向全渠道终端发布创新产品与趋势报告。</p>
       <div class="grid-2" style="margin-top:10px">
@@ -803,7 +833,7 @@ footer{padding:28px 0 40px;color:var(--soft);font-size:11px;border-top:1px solid
   </div>
 
   <h3 style="margin:8px 0 12px">创新食材地图｜8 个正在被验证的方向</h3>
-  <div class="grid-4">
+  <div class="grid-2">
     <div class="card tight">
       <h4><span class="tag olive">酸种 / 发酵</span> 青稞酸种预拌粉</h4>
       <p>南顺金像牌青稞酸种预拌粉（面包浓缩型）瞄准健康欧包与主食面包；Innova 指出 1/4 消费者常吃酸面包，品牌开始标注 36/40 小时发酵；英国特色面包销售同比 +54%。</p>
@@ -849,7 +879,7 @@ footer{padding:28px 0 40px;color:var(--soft);font-size:11px;border-top:1px solid
   <h3 style="margin:28px 0 12px">年度爆品案例｜它们为什么能“出圈”</h3>
   <div class="grid-3">
     <div class="card">
-      <h3>黄油年糕：<br>“糯叽叽 + 黄油香”的超级单品</h3>
+      <h3>黄油年糕：“糯叽叽 + 黄油香”的超级单品</h3>
       <div class="kv-list">
         <div class="kv"><span class="k">上市 43 天销量</span><span class="v">2,000 万个（泸溪河）</span></div>
         <div class="kv"><span class="k">价格带</span><span class="v">2-3 元 / 个（泸溪河 6 枚 16.9 元）</span></div>
@@ -861,7 +891,7 @@ footer{padding:28px 0 40px;color:var(--soft);font-size:11px;border-top:1px solid
       <div class="src">来源：<a href="https://m.21jingji.com/article/20250326/herald/5e1570b5fa92fdab5810318599c20e95.html" target="_blank" rel="noopener">21财经 2025-03-26</a>；<a href="https://www.tmtpost.com/7506660.html" target="_blank" rel="noopener">钛媒体 2025-03</a>；<a href="https://zhuanlan.zhihu.com/p/1997982223043941516" target="_blank" rel="noopener">Foodaily 2026 爆款风味预判</a></div>
     </div>
     <div class="card">
-      <h3>山姆瑞士卷：<br>一个单品定义一个品类</h3>
+      <h3>山姆瑞士卷：一个单品定义一个品类</h3>
       <div class="kv-list">
         <div class="kv"><span class="k">单款年销售额</span><span class="v">超 10 亿元</span></div>
         <div class="kv"><span class="k">价格 / 规格</span><span class="v">约 59.9 元 / 16 片起</span></div>
@@ -873,7 +903,7 @@ footer{padding:28px 0 40px;color:var(--soft);font-size:11px;border-top:1px solid
       <div class="src">来源：<a href="https://36kr.com/p/3025602349131266" target="_blank" rel="noopener">36氪 2026-03-09</a>；<a href="https://www.foodtalks.cn/news/55487" target="_blank" rel="noopener">FoodTalks 2025-02</a>；<a href="https://www.marcachinafair.com/category/news-list/detail!SupermarketBakery" target="_blank" rel="noopener">Marca China 2026</a></div>
     </div>
     <div class="card">
-      <h3>盒马清洁标签蛋挞：<br>把“配料表”做成爆品</h3>
+      <h3>盒马清洁标签蛋挞：把“配料表”做成爆品</h3>
       <div class="kv-list">
         <div class="kv"><span class="k">打磨周期</span><span class="v">3 年</span></div>
         <div class="kv"><span class="k">上线 5 天销量</span><span class="v">涨 5 倍</span></div>
@@ -888,13 +918,13 @@ footer{padding:28px 0 40px;color:var(--soft);font-size:11px;border-top:1px solid
 
   <div class="grid-3" style="margin-top:var(--gap)">
     <div class="card tight">
-      <h3>榴莲千层：<br>山姆 / 盒马“价格战”</h3>
+      <h3>榴莲千层：山姆 / 盒马“价格战”</h3>
       <p>2026 年 3 月，盒马与山姆的榴莲千层“你来我往”打价格战，不少地区上市即售罄，消费者甚至在闲鱼加价购买。</p>
       <div class="callout" style="margin-top:8px">启示：高价值感单品 + 渠道竞争 = 流量；价格战会压缩利润，需用供应链和差异化配料守住毛利。</div>
       <div class="src">来源：<a href="https://36kr.com/p/3025602349131266" target="_blank" rel="noopener">36氪 2026-03-09</a></div>
     </div>
     <div class="card tight">
-      <h3>泸溪河：<br>新中式烘焙的“幸存者”</h3>
+      <h3>泸溪河：新中式烘焙的“幸存者”</h3>
       <div class="kv-list">
         <div class="kv"><span class="k">门店数</span><span class="v">约 690 家（2026-03）→ 700+（2026-09）</span></div>
         <div class="kv"><span class="k">2025 营收</span><span class="v">接近 30 亿元</span></div>
@@ -905,7 +935,7 @@ footer{padding:28px 0 40px;color:var(--soft);font-size:11px;border-top:1px solid
       <div class="src">来源：<a href="https://food.cnr.cn/gstj/20260919/t20260919_527818311.shtml" target="_blank" rel="noopener">界面 / 央广网 2026-09-19</a>；<a href="https://www.21jingji.com/article/20260715/herald/bcdeb61a8758de534fefbc0480f326e3.html" target="_blank" rel="noopener">21财经 2026-07-15</a></div>
     </div>
     <div class="card tight">
-      <h3>奈雪“暖暖现烤”：<br>茶饮门店的烘焙化</h3>
+      <h3>奈雪“暖暖现烤”：茶饮门店的烘焙化</h3>
       <div class="kv-list">
         <div class="kv"><span class="k">全国门店</span><span class="v">1,685 家（2026-06-30）</span></div>
         <div class="kv"><span class="k">2026H1 收入</span><span class="v">18.93 亿元（-13.1%）</span></div>
@@ -989,8 +1019,12 @@ footer{padding:28px 0 40px;color:var(--soft);font-size:11px;border-top:1px solid
   <div class="grid-3">
     <div class="card">
       <h3>包装即媒介：开箱视频成为新货架</h3>
-      <p>行业包装服务商观察（以下三项均为服务商经验口径，非官方统计）：截至 2026 年，抖音、小红书、B 站 #甜品开箱、#蛋糕盲盒 等标签视频播放量年增长率超过 <b>150%</b>；超过 <b>65%</b> 消费者购买陌生品牌甜品时，会参考开箱/测评视频。</p>
-      <p>注重开箱体验的客户，复购率和推荐率平均高出行业标准 <b>40%</b> 以上（该数据来自服务商经验，非官方统计，引用时请注明）。</p>
+      <ul>
+        <li><b>流量：</b>#甜品开箱、#蛋糕盲盒 等标签视频播放量年增长超 <b>150%</b>。</li>
+        <li><b>决策：</b>超 <b>65%</b> 消费者买陌生品牌前会看开箱/测评。</li>
+        <li><b>复购：</b>重开箱体验的客户，复购率与推荐率平均高 <b>40%</b> 以上。</li>
+        <li class="tiny muted">口径：以上三项为包装服务商经验口径，非官方统计。</li>
+      </ul>
       <div class="callout" style="margin-top:10px">包装设计四要素：<b>悬念感与层次、视觉冲击力、运输安全、品牌叙事</b>。</div>
       <div class="src">来源：<a href="https://heyijiapack.com/news/read-9213.html" target="_blank" rel="noopener">盒艺家包装智库 2026-02-09</a></div>
     </div>
@@ -1005,7 +1039,7 @@ footer{padding:28px 0 40px;color:var(--soft);font-size:11px;border-top:1px solid
       <div class="src">来源：<a href="https://www.jiemian.com/article/9712385.html" target="_blank" rel="noopener">界面新闻 2023-07-25</a>；<a href="https://food.cnr.cn/gstj/20260919/t20260919_527818311.shtml" target="_blank" rel="noopener">界面 / 央广网 2026-09-19</a>；<a href="https://bakeryinfo.co.uk/finished-goods/revealed-british-bakers-top-10-bakery-launches-of-2026/726878.article" target="_blank" rel="noopener">British Baker</a></div>
     </div>
     <div class="card">
-      <h3>2026 包装材料趋势：绿色从加分项变入场券</h3>
+      <h3>包装材料趋势：绿色从加分项变入场券</h3>
       <ul>
         <li><b>纸基阻隔 / 单一材料：</b>Weber Packaging Baker Bag 用玻璃纸可视窗实现全纸回收；低塑覆膜或聚合物涂层减少水汽/氧气交换。</li>
         <li><b>纸浆模塑 / 生物基：</b>竹浆、甘蔗渣等农业废弃物制成的可堆肥纸浆模塑，替代塑料吸塑与泡沫内托；蘑菇基保护泡沫等新材料进入测试。</li>
@@ -1522,45 +1556,75 @@ footer{padding:28px 0 40px;color:var(--soft);font-size:11px;border-top:1px solid
     <div class="sec-desc">以下不是“预测”，而是把 2026 年的行业动作翻译成公司可讨论的选项；建议在董事会前再做一轮门店与产品层面的验证。</div>
   </div>
 
-  <div class="grid-4">
+  <div class="grid-2">
     <div class="card">
       <h3>机会 1｜健康化升级</h3>
-      <p>消费者把“营养成分/配料表”排在价格前面；清洁标签、低 GI、高蛋白、酸种、药食同源已有可复制的原料与供应链。</p>
+      <ul>
+        <li><b>信号：</b>消费者把“营养成分/配料表”排在价格前面。</li>
+        <li><b>供给：</b>清洁标签、低 GI、高蛋白、酸种、药食同源已有可复制原料。</li>
+      </ul>
       <div class="callout olive" style="margin-top:10px">可从 1-2 个单品做“清洁标签 + 减糖/高蛋白”版本，先测试复购。</div>
     </div>
     <div class="card">
       <h3>机会 2｜质价比与“去溢价”</h3>
-      <p>源麦甜、2 元面包、幸福西饼工厂店、山姆瑞士卷都在证明：消费者愿意为“看得见的价值”买单，而不是为装修/品牌溢价。行业单店净利率仅约 8.9%（华安证券测算），<b>质价比不是低价，而是把成本结构重排</b>。</p>
+      <ul>
+        <li><b>信号：</b>源麦甜、2 元面包、幸福西饼工厂店、山姆瑞士卷——愿为“看得见的价值”买单。</li>
+        <li><b>账本：</b>行业单店净利率约 8.9%——质价比不是低价，是重排成本结构。</li>
+      </ul>
       <div class="callout olive" style="margin-top:10px">重算“分量/原料/价格”的价值关系，做一款“可被比较”的爆品。</div>
     </div>
     <div class="card">
       <h3>机会 3｜渠道碎片化</h3>
-      <p>商超烘焙占比 42%（2026E）；会员店、即时零售、零食集合店、抖音电商都在反向定制产品；面包节/市集是低成本测试场。</p>
+      <ul>
+        <li><b>占比：</b>商超烘焙 42%（2026E）。</li>
+        <li><b>渠道：</b>会员店、即时零售、零食集合店、抖音电商都在反向定制产品。</li>
+        <li><b>测试场：</b>面包节 / 市集是低成本试水。</li>
+      </ul>
       <div class="callout olive" style="margin-top:10px">为不同渠道设计不同规格/价格/包装，不要用同一 SKU 打所有渠道。</div>
     </div>
     <div class="card">
       <h3>机会 4｜出海与“饮品 + 轻烘焙”</h3>
-      <p>新时沏在越南用“奶茶风味蛋挞”贡献约 70% 门店营收；泡泡玛特 POP BAKERY 进入新加坡；茶饮出海已形成规模。</p>
+      <ul>
+        <li><b>新时沏（越南）：</b>“奶茶风味蛋挞”贡献约 70% 门店营收。</li>
+        <li><b>泡泡玛特 POP BAKERY：</b>已进入新加坡。</li>
+        <li><b>背景：</b>茶饮出海已形成规模。</li>
+      </ul>
       <div class="callout olive" style="margin-top:10px">出海先做“单品 + 本地化场景”测试，不要一开始就做全品类。</div>
     </div>
   </div>
 
-  <div class="grid-4" style="margin-top:var(--gap)">
+  <div class="grid-2" style="margin-top:var(--gap)">
     <div class="card">
       <h3>风险 1｜门店出清</h3>
-      <p>2026 年以来净减少 10.1 万家门店；闭店率 25%、平均寿命 32 个月。高租金、高人工、低坪效的门店首先被淘汰。</p>
+      <ul>
+        <li><b>出清：</b>2026 年以来净减少 10.1 万家；闭店率 25%、平均寿命 32 个月。</li>
+        <li><b>先倒：</b>高租金、高人工、低坪效的门店。</li>
+      </ul>
     </div>
     <div class="card">
       <h3>风险 2｜同质化与短生命周期</h3>
-      <p>黄油年糕、榴莲千层、瑞士卷等爆品被快速复制；爆品周期缩短，价格战压缩毛利；需要“爆品管线”而不是“单点依赖”。</p>
+      <ul>
+        <li><b>复制快：</b>黄油年糕、榴莲千层、瑞士卷被快速复制。</li>
+        <li><b>后果：</b>爆品周期缩短、价格战压毛利。</li>
+        <li><b>解法：</b>要“爆品管线”，不要“单点依赖”。</li>
+      </ul>
     </div>
     <div class="card">
       <h3>风险 3｜原料价格与供应链</h3>
-      <p>GDT 黄油从 2025-05 的 7,992 美元/吨回落至 2026-12 的 3,843 美元/吨（-52%），但鸡蛋 2026 年全年同比 +17%、可可仍约为危机前 2 倍；上游同样承压（立高食品前三季净利 -40%、南顺 FY2026 溢利 -3%）。供应链稳定性直接决定爆品能否持续。</p>
+      <ul>
+        <li><b>黄油：</b>7,992 → 3,843 美元/吨（2025-05 → 2026-12，-52%）。</li>
+        <li><b>仍高：</b>鸡蛋 2026 年同比 +17%；可可约危机前 2 倍。</li>
+        <li><b>上游承压：</b>立高前三季净利 -40%；南顺 FY2026 溢利 -3%。</li>
+      </ul>
     </div>
     <div class="card">
       <h3>风险 4｜标签与食安合规</h3>
-      <p>2027-03-16 起预包装食品“零添加/不添加”禁用；GB 31665-2026 丙烯酰胺新国标 2027-08-18 实施；欧盟 PPWR 2026-08 起适用；网红品牌食安舆情会被放大（B&amp;C 2025-07 广州天环店被立案事件）。</p>
+      <ul>
+        <li><b>2027-03-16：</b>预包装食品“零添加/不添加”禁用。</li>
+        <li><b>2027-08-18：</b>GB 31665-2026 丙烯酰胺新国标实施。</li>
+        <li><b>2026-08：</b>欧盟 PPWR 起适用。</li>
+        <li><b>舆情：</b>网红品牌食安事件会被放大（B&amp;C 2025-07 立案）。</li>
+      </ul>
     </div>
   </div>
 
