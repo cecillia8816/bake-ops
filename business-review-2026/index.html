@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>可颂坊 Croissanterie · 两地 2026 年度 Business Review（整合优化版）</title>
+<style>
+:root{
+  --bg:#F5F7F9;--card:#FFFFFF;--ink:#35404B;--muted:#758399;--line:#DEE5EC;
+  --blue:#A7BEE0;--blue-bg:#EFF4FA;--sage:#A2C3B2;--sage-bg:#EEF6F0;
+  --rose:#D48D95;--rose-bg:#FBF0F1;--lav:#B7AAC6;--lav-bg:#F4F0F8;
+  --sand:#E8C699;--sand-bg:#FBF6ED;--red:#A76361;--green:#577C67;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei","微软雅黑",Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1380px;margin:0 auto;padding:28px 36px 80px}
+.hero{background:linear-gradient(120deg,#EEF4FA,#FBFCFD);border:1px solid #E1E9F1;border-radius:20px;padding:32px 36px;margin-bottom:16px}
+.eyebrow{display:inline-block;background:var(--blue-bg);color:#58718F;padding:4px 11px;border-radius:14px;font-size:12px;font-weight:700}
+h1{font-size:30px;line-height:1.2;margin:13px 0 7px;letter-spacing:.3px}
+h2{font-size:20px;margin:0 0 14px;line-height:1.25}
+h3{font-size:15px;margin:0 0 10px}
+h4{font-size:13px;margin:0 0 8px}
+.meta,.sub,.small{color:var(--muted);font-size:12px}
+.meta{margin-top:8px}
+.toc{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 22px}
+.toc a{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--ink);font-size:12px}
+.toc a b{display:block;font-size:13px;margin-bottom:2px}.toc a span{color:var(--muted)}
+.section{margin-top:28px}.section-title{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+.no{color:var(--muted);font-size:12px;font-weight:700}
+.grid{display:grid;gap:12px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--card);border:1px solid #E8EDF2;border-radius:15px;padding:18px 20px;box-shadow:0 3px 14px rgba(97,121,147,.06);min-width:0}.grid>*{min-width:0}
+.kpi .label{font-size:12px;color:var(--muted)}.kpi .value{font-size:25px;font-weight:700;margin:3px 0}.kpi .note{font-size:11px;color:var(--muted)}
+.hl{border-left:4px solid var(--sage);background:var(--sage-bg);border-radius:0 10px 10px 0;padding:12px 14px;margin:10px 0;font-size:13px}
+.hl.blue{border-color:var(--blue);background:var(--blue-bg)}.hl.rose{border-color:var(--rose);background:var(--rose-bg)}.hl.sand{border-color:var(--sand);background:var(--sand-bg)}
+.tag{display:inline-block;font-size:10px;padding:2px 7px;border-radius:10px;margin-right:5px;vertical-align:1px;background:var(--blue-bg);color:#58718F}
+.tag.sage{background:var(--sage-bg);color:#577C67}.tag.rose{background:var(--rose-bg);color:#98636A}.tag.lav{background:var(--lav-bg);color:#7C6A8F}.tag.gray{background:#F2F3F4;color:#75808B}
+table{width:100%;border-collapse:collapse;font-size:12px;table-layout:auto}th{background:var(--blue-bg);color:#52657E;text-align:right;font-weight:700;padding:8px 9px;white-space:nowrap}th.l,td.l{text-align:left}th.r,td.r{text-align:right}td{border-top:1px solid var(--line);padding:7px 9px;vertical-align:top}td.r{font-variant-numeric:tabular-nums;white-space:nowrap}td.l{white-space:normal;overflow-wrap:break-word}tr.total td{font-weight:700;background:#FAFBFC;border-top:2px solid #C9D5E1}.table-scroll{width:100%;overflow:visible}.table-scroll table{min-width:0}table.long-copy td.l{white-space:normal;min-width:0}table.long-copy th.l{white-space:nowrap}
+.muted{color:var(--muted)}.up{color:var(--green)}.down{color:var(--red)}.warn{color:#A87343}.strong{font-weight:700}
+ul{margin:7px 0 0;padding-left:19px}li{margin:4px 0;font-size:12px}.note{font-size:11px;color:var(--muted);line-height:1.65;margin-top:9px}
+.mini-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mini{border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:#FCFDFE;font-size:12px}.mini b{display:block;margin-bottom:3px}
+.decision{display:grid;grid-template-columns:115px 1fr 170px;gap:10px;align-items:start;border-top:1px solid var(--line);padding:10px 0;font-size:12px}.decision:first-child{border-top:0}.decision .owner{color:#58718F;font-weight:700}.decision .status{color:var(--muted);text-align:right}
+.health-mark{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:9px;font-size:10px;font-weight:700;color:#fff;background:#6F9B80;vertical-align:1px}
+.health-mark.grain{background:#8B9AAE}.health-mark.meal{background:#8A9BC0}
+.health-row td:first-child{background:#F2F8F4;box-shadow:inset 3px 0 #8CB29B}
+.health-key{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0 2px;color:var(--muted);font-size:11px}
+.footer{margin-top:28px;border-top:1px solid var(--line);padding-top:14px;text-align:center;color:var(--muted);font-size:11px}
+@media(max-width:980px){.toc{grid-template-columns:repeat(2,1fr)}.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr}.decision{grid-template-columns:90px 1fr}}
+@media(max-width:650px){.wrap{padding:18px 14px 48px}.toc,.g2,.g4,.mini-grid{grid-template-columns:1fr}h1{font-size:23px}.hero{padding:24px 20px}table{font-size:10.5px;table-layout:fixed;word-break:break-word}th{white-space:normal;padding:6px 5px;line-height:1.25}td{padding:6px 5px}td.r{white-space:normal;overflow-wrap:anywhere;line-height:1.3}.table-scroll{overflow:visible}}
+
+.newprod-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:12px}
+.newprod-table{width:100%;table-layout:fixed}
+.newprod-table th:nth-child(1),.newprod-table td:nth-child(1){width:42%;text-align:left}
+.newprod-table th:nth-child(2),.newprod-table td:nth-child(2){width:9%;text-align:right}
+.newprod-table th:nth-child(3),.newprod-table td:nth-child(3){width:15%;text-align:right}
+.newprod-table th:nth-child(4),.newprod-table td:nth-child(4){width:12%;text-align:right}
+.newprod-table th:nth-child(5),.newprod-table td:nth-child(5){width:13%;text-align:right}
+.newprod-table th:nth-child(6),.newprod-table td:nth-child(6){width:9%;text-align:right}
+.newprod-table td:first-child{white-space:normal;overflow-wrap:anywhere}
+.newprod-table td:not(:first-child),.newprod-table th:not(:first-child){white-space:nowrap}
+@media(max-width:650px){.newprod-table{font-size:9px}.newprod-table th,.newprod-table td{padding:4px 2px}.newprod-table td:not(:first-child),.newprod-table th:not(:first-child){white-space:normal;overflow-wrap:anywhere}}
+
+.newprod-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:12px}
+.newprod-table{width:100%;table-layout:fixed}
+.newprod-table th:nth-child(1),.newprod-table td:nth-child(1){width:44%;text-align:left}
+.newprod-table th:nth-child(2),.newprod-table td:nth-child(2){width:8%;text-align:right}
+.newprod-table th:nth-child(3),.newprod-table td:nth-child(3){width:13%;text-align:right}
+.newprod-table th:nth-child(4),.newprod-table td:nth-child(4){width:17%;text-align:right}
+.newprod-table th:nth-child(5),.newprod-table td:nth-child(5){width:11%;text-align:right}
+.newprod-table th:nth-child(6),.newprod-table td:nth-child(6){width:7%;text-align:right}
+.newprod-table td:first-child{white-space:normal;overflow-wrap:anywhere}
+.newprod-table td:not(:first-child),.newprod-table th:not(:first-child){white-space:nowrap}
+.newprod-denom{margin-top:5px}
+
+.newprod-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:12px}
+.newprod-table{width:100%;table-layout:fixed}
+.newprod-table th:nth-child(1),.newprod-table td:nth-child(1){width:48%;text-align:left}
+.newprod-table th:nth-child(2),.newprod-table td:nth-child(2){width:8%;text-align:right}
+.newprod-table th:nth-child(3),.newprod-table td:nth-child(3){width:16%;text-align:right}
+.newprod-table th:nth-child(4),.newprod-table td:nth-child(4){width:11%;text-align:right}
+.newprod-table th:nth-child(5),.newprod-table td:nth-child(5){width:10%;text-align:right}
+.newprod-table th:nth-child(6),.newprod-table td:nth-child(6){width:7%;text-align:right}
+.newprod-table th:nth-child(4){white-space:normal!important;line-height:1.2}
+.newprod-table td:first-child{white-space:normal;overflow-wrap:anywhere}
+.newprod-table td:not(:first-child),.newprod-table th:not(:first-child){white-space:nowrap}
+.newprod-table th:nth-child(4){white-space:normal!important;line-height:1.2}
+.newprod-denom{margin-top:5px}
+
+.newprod-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:12px}
+.newprod-table{width:100%;table-layout:fixed}
+.newprod-table th:nth-child(1),.newprod-table td:nth-child(1){width:48%;text-align:left}
+.newprod-table th:nth-child(2),.newprod-table td:nth-child(2){width:8%;text-align:right}
+.newprod-table th:nth-child(3),.newprod-table td:nth-child(3){width:16%;text-align:right}
+.newprod-table th:nth-child(4),.newprod-table td:nth-child(4){width:11%;text-align:right}
+.newprod-table th:nth-child(5),.newprod-table td:nth-child(5){width:10%;text-align:right}
+.newprod-table th:nth-child(6),.newprod-table td:nth-child(6){width:7%;text-align:right}
+.newprod-table th:nth-child(4){white-space:normal!important;line-height:1.2}
+.newprod-table td:first-child{white-space:normal;overflow-wrap:anywhere}
+.newprod-table td:not(:first-child),.newprod-table th:not(:first-child){white-space:nowrap}
+.newprod-table th:nth-child(4){white-space:normal!important;line-height:1.2}
+.newprod-denom{margin-top:5px}
+
+.evidence-table{width:100%;table-layout:fixed}
+.evidence-table th:nth-child(1),.evidence-table td:nth-child(1){width:19%;text-align:left}
+.evidence-table th:nth-child(2),.evidence-table td:nth-child(2){width:10%;text-align:left}
+.evidence-table th:nth-child(3),.evidence-table td:nth-child(3){width:10%;text-align:right}
+.evidence-table th:nth-child(4),.evidence-table td:nth-child(4){width:15%;text-align:right}
+.evidence-table th:nth-child(5),.evidence-table td:nth-child(5){width:8%;text-align:right}
+.evidence-table th:nth-child(6),.evidence-table td:nth-child(6){width:11%;text-align:right}
+.evidence-table th:nth-child(7),.evidence-table td:nth-child(7){width:8%;text-align:right}
+.evidence-table th:nth-child(8),.evidence-table td:nth-child(8){width:19%;text-align:left}
+.evidence-table td:nth-child(8){white-space:normal}
+.tier-table th:nth-child(1),.tier-table td:nth-child(1){width:96px;white-space:nowrap}
+.tier-table th:nth-child(2),.tier-table td:nth-child(2){width:190px;white-space:nowrap}
+.tier-table th:nth-child(3),.tier-table td:nth-child(3){text-align:left;white-space:normal}
+.tier-table th:nth-child(4),.tier-table td:nth-child(4){text-align:left;white-space:normal}
+.newprod-table{width:100%;table-layout:fixed}
+.newprod-table th:nth-child(1),.newprod-table td:nth-child(1){width:31%;text-align:left}
+.newprod-table th:nth-child(2),.newprod-table td:nth-child(2){width:12%;text-align:left}
+.newprod-table th:nth-child(3),.newprod-table td:nth-child(3){width:8%;text-align:right}
+.newprod-table th:nth-child(4),.newprod-table td:nth-child(4){width:13%;text-align:right}
+.newprod-table th:nth-child(5),.newprod-table td:nth-child(5){width:8%;text-align:right}
+.newprod-table th:nth-child(6),.newprod-table td:nth-child(6){width:9%;text-align:right}
+.newprod-table th:nth-child(7),.newprod-table td:nth-child(7){width:12%;text-align:right}
+.newprod-table th:nth-child(8),.newprod-table td:nth-child(8){width:7%;text-align:right}
+.newprod-table th{white-space:nowrap;font-size:11px}
+.newprod-table td:first-child{white-space:normal;overflow-wrap:anywhere}
+.newprod-table td:not(:first-child),.newprod-table th:not(:first-child){white-space:nowrap}
+.newprod-table td:nth-child(2){white-space:normal}
+.newprod-denom{margin-top:5px}
+.newprod-map-full{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:12px}
+.newprod-map-full .map-table th:nth-child(1),.newprod-map-full .map-table td:nth-child(1){width:22%;white-space:nowrap;text-align:left}
+.newprod-map-full .map-table th:nth-child(2),.newprod-map-full .map-table td:nth-child(2){width:16%;white-space:nowrap;text-align:left}
+.newprod-map-full .map-table th:nth-child(3),.newprod-map-full .map-table td:nth-child(3){width:62%;text-align:left;white-space:normal}
+.health-summary-table,.health-tag-table,.health-table,.slot-table,.slot-cat-table,.slot-link-table,.map-table{width:100%}
+.health-summary-table th:nth-child(1),.health-summary-table td:nth-child(1){text-align:left}
+.health-tag-table th:nth-child(1),.health-tag-table td:nth-child(1){text-align:left}
+.health-tag-table td{white-space:normal}
+.health-table{width:100%;table-layout:fixed}
+.health-table th:nth-child(1),.health-table td:nth-child(1){width:6%;text-align:left}
+.health-table th:nth-child(2),.health-table td:nth-child(2){width:30%;text-align:left}
+.health-table th:nth-child(3),.health-table td:nth-child(3){width:9%;text-align:left}
+.health-table th:nth-child(4),.health-table td:nth-child(4){width:11%;text-align:left}
+.health-table th:nth-child(5),.health-table td:nth-child(5){width:11%;text-align:right}
+.health-table th:nth-child(6),.health-table td:nth-child(6){width:8%;text-align:right}
+.health-table th:nth-child(7),.health-table td:nth-child(7){width:8%;text-align:right}
+.health-table th:nth-child(8),.health-table td:nth-child(8){width:11%;text-align:right}
+.health-table th:nth-child(9),.health-table td:nth-child(9){width:6%;text-align:right}
+.health-table td:nth-child(2){white-space:normal}
+.slot-table th:first-child,.slot-table td:first-child{text-align:left}
+.slot-cat-table th:first-child,.slot-cat-table td:first-child{text-align:left}
+.slot-link-table th:nth-child(1),.slot-link-table td:nth-child(1){width:11%;text-align:left;white-space:nowrap}
+.slot-link-table td{text-align:left;white-space:normal}
+.health-key .health-mark{margin-left:0;margin-right:6px}
+
+html{scroll-behavior:smooth}
+.topbar{position:sticky;top:0;z-index:200;background:rgba(251,252,253,.96);border-bottom:1px solid #E4EAF1;backdrop-filter:blur(8px)}
+.topbar-inner{max-width:1380px;margin:0 auto;padding:12px 36px;display:flex;align-items:center;gap:24px}
+.topbar-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#2F3B48;font-size:19px;font-weight:700;white-space:nowrap}
+.brand-dot{position:relative;width:22px;height:22px;border-radius:50%;background:#DCE8F5;display:inline-block;flex:0 0 auto}
+.brand-dot::after{content:"";position:absolute;inset:5px;border-radius:50%;background:#7E9CC4}
+.topbar-links{display:flex;align-items:center;gap:22px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.topbar-links a{color:#66768B;text-decoration:none;font-size:13px;line-height:1.4;white-space:nowrap}
+.topbar-links a:hover{color:#3E4248}
+section[id]{scroll-margin-top:78px}
+@media(max-width:1100px){.topbar-inner{padding:10px 20px;gap:14px}.topbar-brand{font-size:16px}.topbar-links{gap:14px}.topbar-links a{font-size:12px}}
+@media(max-width:720px){.topbar{position:static}}
+
+.city-split{padding-top:6px}
+.city-split h4{font-size:13px;font-weight:700;margin:10px 0 6px}
+.channel-table,.member-table{width:100%}
+.evidence-city-table{width:100%;table-layout:fixed}
+.evidence-city-table th:nth-child(1),.evidence-city-table td:nth-child(1){width:23%;text-align:left}
+.evidence-city-table th:nth-child(2),.evidence-city-table td:nth-child(2){width:11%;text-align:right}
+.evidence-city-table th:nth-child(3),.evidence-city-table td:nth-child(3){width:16%;text-align:right}
+.evidence-city-table th:nth-child(4),.evidence-city-table td:nth-child(4){width:9%;text-align:right}
+.evidence-city-table th:nth-child(5),.evidence-city-table td:nth-child(5){width:11%;text-align:right}
+.evidence-city-table th:nth-child(6),.evidence-city-table td:nth-child(6){width:8%;text-align:right}
+.evidence-city-table th:nth-child(7),.evidence-city-table td:nth-child(7){width:22%;text-align:left;white-space:normal}
+.cat-split-table{width:100%}
+.cat-split-table th:first-child,.cat-split-table td:first-child{text-align:left}
+.mkt-city-table,.mkt-group-table{width:100%;table-layout:fixed}
+.mkt-city-table th:nth-child(1),.mkt-city-table td:nth-child(1){width:10%;text-align:left}
+.mkt-city-table th:nth-child(2),.mkt-city-table td:nth-child(2){width:11%;text-align:right}
+.mkt-city-table th:nth-child(3),.mkt-city-table td:nth-child(3){width:13%;text-align:right}
+.mkt-city-table th:nth-child(4),.mkt-city-table td:nth-child(4){width:16%;text-align:right}
+.mkt-city-table th:nth-child(5),.mkt-city-table td:nth-child(5){width:13%;text-align:right}
+.mkt-city-table th:nth-child(6),.mkt-city-table td:nth-child(6){width:12%;text-align:right}
+.mkt-city-table th:nth-child(7),.mkt-city-table td:nth-child(7){width:10%;text-align:right}
+.mkt-group-table th:nth-child(1),.mkt-group-table td:nth-child(1){width:11%;text-align:left}
+.mkt-group-table th:nth-child(2),.mkt-group-table td:nth-child(2){width:20%;text-align:left;white-space:normal}
+.mkt-group-table th:nth-child(3),.mkt-group-table td:nth-child(3){width:9%;text-align:right}
+.mkt-group-table th:nth-child(4),.mkt-group-table td:nth-child(4){width:8%;text-align:right}
+.mkt-group-table th:nth-child(5),.mkt-group-table td:nth-child(5){width:9%;text-align:right}
+.mkt-group-table th:nth-child(6),.mkt-group-table td:nth-child(6){width:8%;text-align:right}
+.mkt-group-table th:nth-child(7),.mkt-group-table td:nth-child(7){width:35%;text-align:left;white-space:normal}
+.fin-city-table,.exp-city-table,.slot-table,.slot-cat-table,.slot-link-table{width:100%}
+.exp-city-table th:first-child,.exp-city-table td:first-child{text-align:left}
+.slot-table th:first-child,.slot-table td:first-child,.slot-cat-table th:first-child,.slot-cat-table td:first-child,.slot-link-table th:first-child,.slot-link-table td:first-child{text-align:left}
+.slot-link-table td:nth-child(2),.slot-link-table td:nth-child(3),.slot-link-table td:nth-child(4){white-space:normal}
+
+.health-table th:nth-child(1),.health-table td:nth-child(1){width:28%;text-align:left;white-space:normal}
+.health-table th:nth-child(2),.health-table td:nth-child(2){width:9%;text-align:left}
+.health-table th:nth-child(3),.health-table td:nth-child(3){width:10%;text-align:left;white-space:normal}
+.health-table th:nth-child(4),.health-table td:nth-child(4){width:11%;text-align:right}
+.health-table th:nth-child(5),.health-table td:nth-child(5){width:8%;text-align:right}
+.health-table th:nth-child(6),.health-table td:nth-child(6){width:8%;text-align:right}
+.health-table th:nth-child(7),.health-table td:nth-child(7){width:8%;text-align:right}
+.health-table th:nth-child(8),.health-table td:nth-child(8){width:11%;text-align:right}
+.health-table th:nth-child(9),.health-table td:nth-child(9){width:7%;text-align:right}
+
+.sabc-pct{font-size:10.5px;color:#758399;font-weight:400;white-space:normal;display:inline-block}
+
+.newprod-table th:nth-child(1),.newprod-table td:nth-child(1){width:29%;text-align:left}
+.newprod-table th:nth-child(2),.newprod-table td:nth-child(2){width:10%;text-align:left}
+.newprod-table th:nth-child(3),.newprod-table td:nth-child(3){width:8%;text-align:right}
+.newprod-table th:nth-child(4),.newprod-table td:nth-child(4){width:12%;text-align:right}
+.newprod-table th:nth-child(5),.newprod-table td:nth-child(5){width:7%;text-align:right}
+.newprod-table th:nth-child(6),.newprod-table td:nth-child(6){width:6%;text-align:right}
+.newprod-table th:nth-child(7),.newprod-table td:nth-child(7){width:8%;text-align:right}
+.newprod-table th:nth-child(8),.newprod-table td:nth-child(8){width:12%;text-align:right}
+.newprod-table th:nth-child(9),.newprod-table td:nth-child(9){width:8%;text-align:right}
+
+.evidence-growth{width:100%;table-layout:fixed;font-size:11px}
+.evidence-growth th:nth-child(1),.evidence-growth td:nth-child(1){width:18%;text-align:left;white-space:normal}
+.evidence-growth th:nth-child(2),.evidence-growth td:nth-child(2){width:8%;text-align:right}
+.evidence-growth th:nth-child(3),.evidence-growth td:nth-child(3){width:9%;text-align:right}
+.evidence-growth th:nth-child(4),.evidence-growth td:nth-child(4){width:11%;text-align:right}
+.evidence-growth th:nth-child(5),.evidence-growth td:nth-child(5){width:6%;text-align:right}
+.evidence-growth th:nth-child(6),.evidence-growth td:nth-child(6){width:8%;text-align:right}
+.evidence-growth th:nth-child(7),.evidence-growth td:nth-child(7){width:6%;text-align:right}
+.evidence-growth th:nth-child(8),.evidence-growth td:nth-child(8){width:18%;text-align:left;white-space:normal}
+.evidence-growth th:nth-child(9),.evidence-growth td:nth-child(9){width:16%;text-align:left;white-space:normal}
+.evidence-growth th{white-space:normal;line-height:1.25}
+
+.newprod-overview-table{width:100%;table-layout:fixed}
+.newprod-overview-table th:nth-child(1),.newprod-overview-table td:nth-child(1){width:19%;text-align:left}
+.newprod-overview-table th:nth-child(2),.newprod-overview-table td:nth-child(2){width:29%;text-align:right;white-space:normal}
+.newprod-overview-table th:nth-child(3),.newprod-overview-table td:nth-child(3){width:29%;text-align:right;white-space:normal}
+.newprod-overview-table th:nth-child(4),.newprod-overview-table td:nth-child(4){width:23%;text-align:left;white-space:normal}
+.newprod-overview-table .sabc-pct{font-size:10px;color:#758399;font-weight:400;display:inline;white-space:normal}
+
+.newprod-overview-table th.c,.newprod-overview-table td.c{text-align:center !important;white-space:normal}
+.newprod-overview-table th.c,.newprod-overview-table td.c{padding-top:7px;padding-bottom:7px}
+.newprod-overview-table .sabc-pct{display:block;margin-top:2px;font-size:10px;color:#758399;font-weight:400;line-height:1.3;white-space:normal}
+
+.newprod-overview-table th:nth-child(1),.newprod-overview-table td:nth-child(1){width:14%!important}
+.newprod-overview-table th:nth-child(2),.newprod-overview-table td:nth-child(2){width:26%!important}
+.newprod-overview-table th:nth-child(3),.newprod-overview-table td:nth-child(3){width:26%!important}
+.newprod-overview-table th:nth-child(4),.newprod-overview-table td:nth-child(4){width:34%!important}
+.newprod-overview-table th:nth-child(1),.newprod-overview-table td:nth-child(1){white-space:nowrap}
+
+.slot-action-table{width:100%;table-layout:fixed}
+.slot-action-table th:nth-child(1),.slot-action-table td:nth-child(1){width:12%;text-align:left;white-space:nowrap}
+.slot-action-table th:nth-child(2),.slot-action-table td:nth-child(2){width:30%;text-align:left;white-space:normal}
+.slot-action-table th:nth-child(3),.slot-action-table td:nth-child(3){width:29%;text-align:left;white-space:normal}
+.slot-action-table th:nth-child(4),.slot-action-table td:nth-child(4){width:29%;text-align:left;white-space:normal}
+.slot-action-table td{vertical-align:top;line-height:1.5}
+
+.mkt-group-city-table{width:100%;table-layout:fixed;font-size:11.5px}
+.mkt-group-city-table th:nth-child(1),.mkt-group-city-table td:nth-child(1){width:11%;text-align:left;white-space:nowrap}
+.mkt-group-city-table th:nth-child(2),.mkt-group-city-table td:nth-child(2){width:27%;text-align:left;white-space:normal}
+.mkt-group-city-table th:nth-child(3),.mkt-group-city-table td:nth-child(3){width:11%;text-align:right}
+.mkt-group-city-table th:nth-child(4),.mkt-group-city-table td:nth-child(4){width:8%;text-align:right}
+.mkt-group-city-table th:nth-child(5),.mkt-group-city-table td:nth-child(5){width:43%;text-align:left;white-space:normal}
+
+#s6 .fin-city-table{width:100%}
+#s6 .exp-city-table{width:100%}
+#s6 .fin-city-table th:first-child,#s6 .fin-city-table td:first-child{text-align:left}
+#s6 .exp-city-table th:first-child,#s6 .exp-city-table td:first-child{text-align:left}
+
+.model-table{width:100%;table-layout:fixed}
+.model-table th:nth-child(1),.model-table td:nth-child(1){width:15%;white-space:nowrap;text-align:left}
+.model-table th:nth-child(2),.model-table td:nth-child(2){width:13%;white-space:nowrap;text-align:left}
+.model-table th:nth-child(3),.model-table td:nth-child(3){width:24%;text-align:left;white-space:normal}
+.model-table th:nth-child(4),.model-table td:nth-child(4){width:24%;text-align:left;white-space:normal}
+.model-table th:nth-child(5),.model-table td:nth-child(5){width:24%;text-align:left;white-space:normal}
+
+.model-table{width:100%;table-layout:fixed}
+.model-table th:nth-child(1),.model-table td:nth-child(1){width:15%;white-space:nowrap;text-align:left}
+.model-table th:nth-child(2),.model-table td:nth-child(2){width:13%;white-space:nowrap;text-align:left}
+.model-table th:nth-child(3),.model-table td:nth-child(3){width:24%;text-align:left;white-space:normal}
+.model-table th:nth-child(4),.model-table td:nth-child(4){width:24%;text-align:left;white-space:normal}
+.model-table th:nth-child(5),.model-table td:nth-child(5){width:24%;text-align:left;white-space:normal}
+
+#s6 .exp-city-table{width:100%}
+#s6 .exp-city-table th:first-child,#s6 .exp-city-table td:first-child{text-align:left}
+
+.slot-cat-table{width:100%}
+.slot-cat-table th:first-child,.slot-cat-table td:first-child{text-align:left}
+
+.slot-action-table th:nth-child(1),.slot-action-table td:nth-child(1){width:13%!important;text-align:left;white-space:nowrap}
+.slot-action-table th:nth-child(2),.slot-action-table td:nth-child(2){width:44%!important;text-align:left;white-space:normal}
+.slot-action-table th:nth-child(3),.slot-action-table td:nth-child(3){width:43%!important;text-align:left;white-space:normal}
+
+.mkt-group-city-table{width:100%;table-layout:fixed;font-size:11px}
+.mkt-group-city-table th:nth-child(1),.mkt-group-city-table td:nth-child(1){width:10%;text-align:left;white-space:nowrap}
+.mkt-group-city-table th:nth-child(2),.mkt-group-city-table td:nth-child(2){width:25%;text-align:left;white-space:normal}
+.mkt-group-city-table th:nth-child(3),.mkt-group-city-table td:nth-child(3){width:10%;text-align:right}
+.mkt-group-city-table th:nth-child(4),.mkt-group-city-table td:nth-child(4){width:7%;text-align:right}
+.mkt-group-city-table th:nth-child(5),.mkt-group-city-table td:nth-child(5){width:7%;text-align:right}
+.mkt-group-city-table th:nth-child(6),.mkt-group-city-table td:nth-child(6){width:41%;text-align:left;white-space:normal}
+
+.mkt-month-table{width:100%;table-layout:fixed}
+.mkt-month-table th:nth-child(1),.mkt-month-table td:nth-child(1){width:8%;text-align:left;white-space:nowrap}
+.mkt-month-table th:nth-child(2),.mkt-month-table td:nth-child(2){width:31%;text-align:left;white-space:normal}
+.mkt-month-table th:nth-child(3),.mkt-month-table td:nth-child(3){width:37%;text-align:left;white-space:normal}
+.mkt-month-table th:nth-child(4),.mkt-month-table td:nth-child(4){width:24%;text-align:left;white-space:normal}
+.mkt-month-table th{text-align:left;white-space:normal;line-height:1.25}
+.mkt-month-table td{padding:7px 8px;line-height:1.5}
+
+.cat-city-table{width:100%;table-layout:fixed}
+.cat-city-table th:nth-child(1),.cat-city-table td:nth-child(1){width:24%;text-align:left;white-space:nowrap}
+.cat-city-table th:nth-child(2),.cat-city-table td:nth-child(2){width:30%;text-align:right}
+.cat-city-table th:nth-child(3),.cat-city-table td:nth-child(3){width:20%;text-align:right}
+.cat-city-table th:nth-child(4),.cat-city-table td:nth-child(4){width:26%;text-align:right}
+
+.labarra-table{width:100%;table-layout:fixed;font-size:11px}
+.labarra-table th:nth-child(1),.labarra-table td:nth-child(1){width:19%;text-align:left;white-space:normal}
+.labarra-table th:nth-child(2),.labarra-table td:nth-child(2){width:9%;text-align:right;white-space:nowrap}
+.labarra-table th:nth-child(3),.labarra-table td:nth-child(3){width:10%;text-align:right;white-space:nowrap}
+.labarra-table th:nth-child(4),.labarra-table td:nth-child(4){width:10%;text-align:right;white-space:nowrap}
+.labarra-table th:nth-child(5),.labarra-table td:nth-child(5){width:7%;text-align:right;white-space:nowrap}
+.labarra-table th:nth-child(6),.labarra-table td:nth-child(6){width:8%;text-align:right;white-space:nowrap}
+.labarra-table th:nth-child(7),.labarra-table td:nth-child(7){width:7%;text-align:right;white-space:nowrap}
+.labarra-table th:nth-child(8),.labarra-table td:nth-child(8){width:30%;text-align:left;white-space:normal}
+.labarra-table th{white-space:normal;line-height:1.25}
+
+.slot-table th:first-child,.slot-table td:first-child,.slot-cat-table th:first-child,.slot-cat-table td:first-child{white-space:nowrap}
+
+.hl ul{margin:6px 0 0;padding-left:18px}
+.hl li{margin:4px 0;font-size:12.5px;line-height:1.55}
+
+.guide-table{width:100%;table-layout:fixed}
+.guide-table th:nth-child(1),.guide-table td:nth-child(1){width:16%;text-align:left;white-space:normal}
+.guide-table th:nth-child(2),.guide-table td:nth-child(2){width:44%;text-align:left;white-space:normal}
+.guide-table th:nth-child(3),.guide-table td:nth-child(3){width:40%;text-align:left;white-space:normal}
+.guide-table th{text-align:left;white-space:normal}
+</style>
+</head>
+<body><header class="topbar"><div class="topbar-inner"><a class="topbar-brand" href="#s1"><span class="brand-dot"></span>2026 两地经营复盘</a><nav class="topbar-links"><a href="#read-guide">口径速查</a><a href="#s1">董事会先看</a><a href="#s2">经营成绩</a><a href="#s3">产品与新品研发</a><a href="#s4">时段与排产</a><a href="#s5">营销与品牌</a><a href="#s6">财务与现金</a><a href="#s7">门店经营模型</a><a href="#s8">风险与机会</a><a href="#s9">回刷清单</a></nav></div></header>
+<main class="wrap">
+<header class="hero">
+<div class="eyebrow">2026 年度经营复盘 · 董事会 PPT 前期资料库</div>
+<h1>可颂坊 Croissanterie · 两地 Business Review</h1>
+<div class="sub">深圳 · 上海 · 经营结果、产品研发、营销、财务与 2027 决策线索</div>
+<div class="meta">定量数据截至 <b>2026-12-23</b>；财务 P&amp;L 截至 <b>2026-11</b>。12 月完结后须回刷至 12-31。定量以 <b>银豹 POS</b> 和财务 P&amp;L 为准；市场部月报、半月报和历史董事会报告主要用于补充经营背景与文字洞察。 市场部月报 2026 年 1–11 月已接入，用于计划/动作核对。</div>
+</header><div class="card" id="read-guide" style="margin-top:16px">
+<h3>阅读说明与口径速查（给同事做 PPT 用）</h3>
+<div class="hl blue"><b>使用场景：</b>这份 HTML 是给同事在自己电脑上继续做董事会 PPT 的资料库。她会用 AI，手里也有日常看板链接，所以这里不重复基础指标定义和看板入口，只集中写清本报告特有的口径差异。定量以 <b>银豹 POS</b> / <b>财务 P&amp;L</b> 为准；市场部月报、半月报、历史董事会报告只作文字背景。数据截至 <b>2026-12-23</b>（财务 P&amp;L 至 <b>2026-11</b>），12/31 后按第 09 节回刷。</div>
+<div class="table-scroll"><table class="guide-table">
+<tr><th class="l">容易对不上的地方</th><th class="l">本报告的口径</th><th class="l">怎么核对 / 引用</th></tr>
+<tr><td class="l"><b>门店池与销售</b></td><td class="l"><b>零售 10 店（银豹 POS）</b>：深圳 8 店（百花、蔚蓝、万科、书城、中城 + 安荟邻、睿印里、印城市）+ 上海 2 店（陆家嘴、瑞金）；剔西丽 CK、已关店（音乐厅/乐淘里）、新店正式营业前。同店同比用<b>老 7 店</b>（不含 2026 三家新店），新店贡献单列。预算为 <b>Gross 营运 KPI</b>（按应计天数折算）。财务 P&amp;L 为 <b>12 店 Net 口径</b>（含西丽 CK 与已关店）。</td><td class="l">看板/报告对不上时先看门店勾选：深圳含西丽 CK 且剔除两家已关店合计为 <b>¥14.040m（1,404 万元）</b>，本报告深圳零售 8 店为 <b>¥11.872m</b>；西丽 CK 单列。Gross 预算与 Net 销售不能直接相除，零售同店同比与财务 12 店同比也不能互相替代。</td></tr>
+<tr><td class="l"><b>新品数量</b></td><td class="l"><b>两套口径都保留：</b>全城市首销新品 <b>331 款（深圳 238 / 上海 93）</b>；零售门店可比口径 <b>305 款（深圳 218 / 上海 87）</b>，用于产品占比、SABC 与上市成功率展示。</td><td class="l">差额 20 / 6 款来自西丽 CK、已关店、新店开业前销售；两套数分别说明、不混用。上市成功率（S+A SKU 占比）按零售门店口径：深圳 11.0%（24/218）、上海 10.3%（9/87）。</td></tr>
+<tr><td class="l"><b>渠道与团购</b></td><td class="l">渠道表按渠道/支付方式汇总，<b>卡券单列</b>；团购含团餐大单（上海悠饭占团购 92.4%；深圳应收账款占 66.3%，待财务确认团餐/企业订单）；客户表为会员/散客分账，散客未剔团餐。</td><td class="l">渠道表金额不等于零售实收（深圳 ¥13.326m vs ¥11.872m；上海 ¥8.675m vs ¥8.626m），只用来看渠道内部结构占比。“团购”不等于普通消费者团购券，团餐大单需单列。</td></tr>
+<tr><td class="l"><b>营销活动 / ROAS</b></td><td class="l">营销活动表口径：折扣率 = 实收 ÷（实收 + 折让）；ROAS = 实收 ÷ 折让。一单可命中多个活动，<b>不能跨活动相加</b>；分组“实收占比”分母是本城活动合计。</td><td class="l">“活动实收占本城零售销售”用的是另一个分母。银豹活动表是后置结果，某组无实收只说明活动表/核销无记录，不能推出“没设置活动”；前置计划看市场部月报（本报告单列）。</td></tr>
+<tr><td class="l"><b>SABC 与市场部月报</b></td><td class="l">SABC 按 2026 全城累计实收降序：累计占比 ≤50% 为 S、≤75% 为 A、≤90% 为 B、其余为 C；与健康分组无关，健康标签按品名识别。月报里的销额、SABC、毛利、储值等口径未与银豹/财务逐项对账，仅作文字证据。</td><td class="l">月报里的 S/A/B/C 可能是单月或单城口径，不直接对比本报告的 2026 累计 SABC。内部底稿里的储值/充值只用于理解会员拉新与复购；<b>最终董事会 PPT 不出现“储值/储值卡”</b>，改用会员新增、会员单数、客单、复购和活动占比。</td></tr>
+</table></div>
+<div class="grid g2" style="margin-top:10px">
+<div class="mini"><b>本报告专用简称</b><br/><b>西丽 CK</b> = 中央厨房；<b>HPP</b> = 高压冷杀菌果汁（第三方合作试验）；<b>SABC</b> = 全城累计销售等级；<b>零售 10 店</b> = 深圳 8 店 + 上海 2 店；<b>老 7 店</b> = 不含 2026 三家新店的同店池；<b>AC</b> = 客单价、<b>TC</b> = 单数。</div>
+<div class="mini"><b>和看板 / AI 一起用</b><br/>① 银豹/财务数字直接查日常看板；与本文不一致时，先核门店池、日期、Gross/Net 和是否含团餐。② 可直接把本 HTML 交给 AI，让它按 01–09 节引用；每节标题带编号，第 09 节是回刷清单。③ 月报文字引用保留“月报记录”标签；④ 12/31 后按第 09 节重刷，不在最终 PPT 里手改数字。</div>
+</div>
+<div class="note"><span class="tag lav">阅读路径</span>01 董事会先看（结论）→ 02 经营成绩（城市、门店、渠道）→ 03 产品与新品研发 → 04 时段 → 05 营销与品牌 → 06 财务与现金 → 07 门店经营模型 → 08 风险与机会 → 09 12/31 回刷与交接。</div>
+</div>
+<section class="section" id="s1">
+<div class="section-title"><span class="no">01</span><h2>董事会先看：2026 年的核心判断</h2></div>
+<div class="grid g3">
+<div class="card"><h3>收入下滑叠加门店结构调整</h3><div class="hl blue"><b>收入下滑与门店结构调整同时发生。</b>
+<ul>
+<li><b>零售口径：</b>零售 10 店实收 ¥20.497m；老 7 店同店同比 -17.3%，3 家新店贡献 ¥0.914m。</li>
+<li><b>财务口径：</b>12 店净销售额同比 -21.5%，含关店、CK 与新店投资期。</li>
+<li><b>读法：</b>两套口径不能直接对账；先按同店看存量，再单列新店贡献。</li>
+</ul></div></div>
+<div class="card"><h3>有三条已经被验证的增长线</h3><div class="hl"><b>当前被数据验证的三条线：</b>
+<ul>
+<li><b>产品：</b>深圳的迪拜软曲奇、米面包/健康线、三明治；上海的手打米面包、热食汉堡与欧包。</li>
+<li><b>场景：</b>新店、团餐/企业订单、外卖和工作日午餐。</li>
+<li><b>模型：</b>“健康烘焙 + 轻食餐厅”比单纯面包店更有增量空间；HPP 仅作为第三方健康品试验，不列入已验证增长线。</li>
+</ul></div></div>
+<div class="card"><h3>董事会要明确增长投向与门槛</h3><div class="hl rose"><b>需要回答的问题：</b>
+<ul>
+<li>哪些新品值得复制，哪些在季度评估后应下市？</li>
+<li>上海陆家嘴要不要一次性改造？预算、回收期和停业损失是多少？</li>
+<li>可颂/丹麦供应是否建立双供应商？Vesta 与 Baxun 如何分工？</li>
+<li>书城月底退出后，人员、设备、库存和客户订单如何承接？</li>
+<li>新品营销的让利边界是多少？活动按 ROAS/毛利设什么阈值？</li>
+</ul></div></div>
+</div>
+<div class="grid g4" style="margin-top:12px">
+<div class="card kpi"><div class="label">零售销售实收（10 店，剔西丽）</div><div class="value">¥20.497m</div><div class="note">银豹 POS；截至 12-23</div></div>
+<div class="card kpi"><div class="label">零售预算达成率（Gross）</div><div class="value">84.3%</div><div class="note">销售实收 ÷ 应计预算</div></div>
+<div class="card kpi"><div class="label">3 家新店累计贡献</div><div class="value">¥0.914m</div><div class="note">试营业剔除；正式开业日起算</div></div>
+<div class="card kpi"><div class="label">全司 PBT（财务口径）</div><div class="value down">-¥3.131m</div><div class="note">12 店 P&amp;L；截至 11 月</div></div>
+</div>
+<div class="card" style="margin-top:12px">
+<h3>可直接放进 PPT 的六句话</h3>
+<ol class="note">
+<li><b>深圳：</b>新店整体超预算，印城市店在开业爬坡期仍达到 105.5%；西丽 CK 以单独模型达成 109.6%，说明团餐/中央厨房业务仍有价值。</li>
+<li><b>上海：</b>瑞金店 99.4% 达成，是“产品驱动社区店”的正向样本；陆家嘴 78.8% 的主要问题是客流与门店形态不匹配，客单价并未崩塌。</li>
+<li><b>产品：</b>迪拜软曲奇从单品爆发扩展到 2 粒装、4 粒礼盒；健康线从米面包延展到低糖/半糖/生酮和轻食，已形成可复制的产品逻辑。</li>
+<li><b>营销：</b>全年 331 个活动带来 ¥7.021m 活动实收，但折让 ¥4.040m，ROAS 1.74；下一阶段应从“活动数量”转向“原价承接、增量与毛利”。</li>
+<li><b>健康品尝试：</b>上海 HPP 果蔬汁是第三方合作，不属于公司自研；58 天售出 777 瓶、实收 ¥19,237，整体卖得不强，且瑞金试吃占销量 66%，只能作为一次健康品尝试的经验记录。</li>
+<li><b>2027 选择题：</b>优先把已验证的健康轻食模型复制好，同时对陆家嘴做投资回报决策、对书城完成退出承接、对可颂供应链建立双供应商方案；新开店节奏放缓。</li>
+</ol>
+</div>
+</section>
+<section class="section" id="s2">
+<div class="section-title"><span class="no">02</span><h2>经营成绩：两地、门店、预算与渠道</h2></div>
+<div class="grid g2">
+<div class="card">
+<h3>城市对比（银豹 POS）</h3>
+<div class="table-scroll"><table><tr><th class="l">城市</th><th class="r">销售实收</th><th class="r">占零售销售</th><th class="r">预算达成</th><th class="r">同店同比</th><th class="l">解读</th></tr>
+<tr><td class="l"><b>深圳</b></td><td class="r">¥11.872m</td><td class="r">57.9%</td><td class="r">85.4%</td><td class="r down">-13.4%</td><td class="l">新店和老店共同构成，老店承压</td></tr>
+<tr><td class="l"><b>上海</b></td><td class="r">¥8.626m</td><td class="r">42.1%</td><td class="r">82.9%</td><td class="r down">-21.8%</td><td class="l">瑞金稳，陆家嘴拖累</td></tr>
+<tr><td class="l"><b>西丽 CK</b></td><td class="r">¥2.168m</td><td class="r">—</td><td class="r">109.6%</td><td class="r up">+20.3%</td><td class="l">单独口径，不计零售合计</td></tr>
+<tr class="total"><td class="l">零售合计</td><td class="r">¥20.497m</td><td class="r">100.0%</td><td class="r">84.3%</td><td class="r down">-17.3%</td><td class="l">10 店，剔西丽 CK</td></tr>
+</table></div>
+<div class="note"><span class="tag">口径</span>预算为 Gross 营运 KPI；财务 P&amp;L 为 Net 口径，不能横向相除。 深圳含西丽CK、剔除已关店音乐厅/乐淘里后的合计为 ¥14.040m（1,404 万元）；不含西丽的零售 8 店为 ¥11.872m。</div>
+</div>
+<div class="card">
+<h3>门店结果分层</h3>
+<div class="table-scroll"><table class="tier-table"><tr><th class="l">层级</th><th class="l">门店</th><th class="l">关键数字</th><th class="l">董事会看法</th></tr>
+<tr><td class="l"><span class="tag sage">增长样本</span></td><td class="l">睿印里 / 安荟邻 / 印城市</td><td class="l">129.1% / 114.0% / 105.5%</td><td class="l">新店整体过预算，验证升级后的门店形态</td></tr>
+<tr><td class="l"><span class="tag sage">稳态样本</span></td><td class="l">瑞金</td><td class="l">99.4% 达成</td><td class="l">社区产品驱动，健康线与米面包有基础</td></tr>
+<tr><td class="l"><span class="tag blue">高销售</span></td><td class="l">陆家嘴 / 书城 / 百花</td><td class="l">¥6.562m / 3.311m / 2.806m</td><td class="l">三店合计约占零售 61.9%，但模型问题不同</td></tr>
+<tr><td class="l"><span class="tag rose">转型/退出</span></td><td class="l">陆家嘴 / 书城</td><td class="l">78.8% / 86.8%</td><td class="l">陆家嘴待转型决策，书城月底确定退出</td></tr>
+</table></div>
+</div>
+</div>
+<div class="card" style="margin-top:12px"><h3>渠道与客户（分城市）：两地结构和客群不一样</h3><div class="city-split"><h4>深圳</h4><div class="grid g2"><div><div class="table-scroll"><table class="channel-table"><tr><th class="l">渠道</th><th class="r">金额</th><th class="r">占比</th><th class="r">同比</th></tr><tr><td class="l">线下</td><td class="r">¥8.017m</td><td class="r">60.2%</td><td class="r down">-12.4%</td></tr><tr><td class="l">外卖</td><td class="r">¥2.283m</td><td class="r">17.1%</td><td class="r up">+20.2%</td></tr><tr><td class="l">卡券</td><td class="r">¥1.725m</td><td class="r">12.9%</td><td class="r up">+10.4%</td></tr><tr><td class="l">团购</td><td class="r">¥1.301m</td><td class="r">9.8%</td><td class="r up">+69.7%</td></tr><tr class="total"><td class="l">合计</td><td class="r">¥13.326m</td><td class="r">100.0%</td><td class="r down">-0.4%</td></tr></table></div></div><div><div class="table-scroll"><table class="member-table"><tr><th class="l">客户</th><th class="r">金额</th><th class="r">占比</th><th class="r">同比</th><th class="r">单数</th><th class="r">AC</th></tr><tr><td class="l">会员</td><td class="r">¥1.816m</td><td class="r">15.3%</td><td class="r up">+30.2%</td><td class="r">49,614</td><td class="r">¥36.6</td></tr><tr><td class="l">散客</td><td class="r">¥10.032m</td><td class="r">84.7%</td><td class="r down">-8.3%</td><td class="r">300,353</td><td class="r">¥33.4</td></tr><tr class="total"><td class="l">合计</td><td class="r">¥11.848m</td><td class="r">100.0%</td><td class="r down">-4.0%</td><td class="r">349,967</td><td class="r">¥33.9</td></tr></table></div></div></div><div class="hl sand"><b>深圳渠道与客群（团购含团餐大单）：</b>线下 60.2%｜外卖 17.1%｜团购 9.8%｜卡券 12.9%（O2O 合计 26.9%）；会员实收占比 15.3%、会员 AC ¥36.6，散客 AC ¥33.4。</div><div class="note gb-note">团购明细：应收账款 ¥862,453（占本城团购 66.3%，需与财务确认团餐/企业订单口径），美团优惠券 ¥349,635，抖音券 ¥44,647。</div></div><div class="city-split"><h4>上海</h4><div class="grid g2"><div><div class="table-scroll"><table class="channel-table"><tr><th class="l">渠道</th><th class="r">金额</th><th class="r">占比</th><th class="r">同比</th></tr><tr><td class="l">线下</td><td class="r">¥6.650m</td><td class="r">76.7%</td><td class="r down">-24.0%</td></tr><tr><td class="l">团购</td><td class="r">¥1.629m</td><td class="r">18.8%</td><td class="r up">+4.3%</td></tr><tr><td class="l">外卖</td><td class="r">¥248,276</td><td class="r">2.9%</td><td class="r down">-3.5%</td></tr><tr><td class="l">卡券</td><td class="r">¥148,288</td><td class="r">1.7%</td><td class="r down">-44.6%</td></tr><tr class="total"><td class="l">合计</td><td class="r">¥8.675m</td><td class="r">100.0%</td><td class="r down">-19.9%</td></tr></table></div></div><div><div class="table-scroll"><table class="member-table"><tr><th class="l">客户</th><th class="r">金额</th><th class="r">占比</th><th class="r">同比</th><th class="r">单数</th><th class="r">AC</th></tr><tr><td class="l">会员</td><td class="r">¥237,210</td><td class="r">2.8%</td><td class="r up">+10.7%</td><td class="r">5,278</td><td class="r">¥44.9</td></tr><tr><td class="l">散客</td><td class="r">¥8.384m</td><td class="r">97.2%</td><td class="r down">-20.5%</td><td class="r">263,360</td><td class="r">¥31.8</td></tr><tr class="total"><td class="l">合计</td><td class="r">¥8.622m</td><td class="r">100.0%</td><td class="r down">-19.9%</td><td class="r">268,638</td><td class="r">¥32.1</td></tr></table></div></div></div><div class="hl sand"><b>上海渠道与客群（团购含团餐大单）：</b>线下 76.7%｜外卖 2.9%｜团购 18.8%｜卡券 1.7%（O2O 合计 21.6%）；会员实收占比 2.8%、会员 AC ¥44.9，散客 AC ¥31.8。</div><div class="note gb-note">团购明细：悠饭团餐 ¥1,504,777（占本城团购 92.4%），美团优惠券 ¥118,288，抖音券 ¥6,032；团购主要来自团餐订单。</div></div><div class="note">渠道口径：渠道表金额含卡券单列，渠道合计与零售销售汇总存在轻微口径差（深圳 ¥13.326m vs 零售 ¥11.871m；上海 ¥8.675m vs ¥8.626m），分城结构看各城渠道内部占比；客户表为会员/散客分账，散客未剔团餐。 同比口径：2026-01-01~12-23 vs 2025-01-01~12-23（同窗口、零售门店池，剔西丽CK、已关店、新店正式营业前销售）；客户表同理。 深圳销售：零售 8 店 ¥11.872m；加西丽 CK 再剔除两家已关店合计 ¥14.040m（1,404 万元）。渠道表金额 ¥13.326m 为渠道明细口径，不等于零售实收。</div><div class="note gb-overall">团购口径说明：团购明细包含团餐大单——上海团购 ¥1,629,097 中悠饭团餐 ¥1,504,777（92.4%）；深圳团购 ¥1,301,039 中应收账款 ¥862,453（66.3%，待财务确认是否均为团餐/企业订单）。因此「团购」不等于普通消费者团购券，后续看客户结构时需把团餐大单单列。</div><div class="note mkt-aid" data-mkt-aid="1"><span class="tag lav">月报记录</span>深圳团餐靠大疆、腾讯、丰食等多点位滚动，月报记录 10 月团餐约占全店营业额 19.5%、11 月占 O2O 49.0%（约全店 19.4%）；上海 O2O 高度依赖悠饭，10 月占营业额 16%，外卖+团购约 4%。上海 8/24 主体变更导致外卖闭店，陆家嘴证照问题到 9/30 才恢复，7 月饿了么活动掉线令曝光降近 10%——渠道连续性需建平台/证照/合同日历。</div></div>
+</section>
+<section class="section" id="s3">
+<div class="section-title"><span class="no">03</span><h2>产品与新品研发</h2></div>
+<div class="card" style="margin-top:12px"><h3>重点产品表现与增长参照（分城市，2026-01-01 至 12-23）</h3><div class="note">读表口径：本表重点产品除“手打米面包（抹茶红豆味）”外均为 2026 年首销，2025 同期无基数，因此不列 2025 同期列；增长参照统一用「上市首30天日均 → 最近30天（11/24–12/23）日均」，两头均为30天窗口的日均销售额，用来判断爬坡后是否延续。全盘/城市同比见第 02 节。</div><h4>深圳</h4><div class="table-scroll"><table class="evidence-city-table evidence-growth"><tr><th class="l">产品/产品族</th><th class="r">首销日</th><th class="r">销售额</th><th class="r">占本城零售产品销售额</th><th class="r">销量</th><th class="r">单店日均销量</th><th class="r">覆盖门店</th><th class="l">增长参照：首30天→近30天日均</th><th class="l">观察</th></tr><tr><td class="l">迪拜巧克力软曲奇</td><td class="r">2026-05-31</td><td class="r">¥324,457</td><td class="r">2.7%</td><td class="r">21,285</td><td class="r">20.6</td><td class="r">8</td><td class="l">¥341 → ¥1,737（+410%）</td><td class="l">年度爆品；另有2粒装和4粒礼盒形成包装梯度</td></tr><tr><td class="l">迪拜巧克力软曲奇(2粒装)</td><td class="r">2026-09-06</td><td class="r">¥128,423</td><td class="r">1.1%</td><td class="r">4,394</td><td class="r">6.7</td><td class="r">8</td><td class="l">¥790 → ¥1,566（+98%）</td><td class="l">小包装承接尝鲜和低门槛购买</td></tr><tr><td class="l">猪柳芝士煎蛋三明治 <span class="health-mark meal">轻食/主食</span></td><td class="r">2026-06-03</td><td class="r">¥77,271</td><td class="r">0.7%</td><td class="r">6,585</td><td class="r">11.3</td><td class="r">5</td><td class="l">¥94.7 → ¥525（+454%）</td><td class="l">早餐和轻食线的高频SKU</td></tr><tr><td class="l">猪柳芝士三明治 <span class="health-mark meal">轻食/主食</span></td><td class="r">2026-05-10</td><td class="r">¥52,856</td><td class="r">0.4%</td><td class="r">5,050</td><td class="r">7.1</td><td class="r">7</td><td class="l">¥127 → ¥326（+156%）</td><td class="l">轻食包含多款单品，按产品组管理</td></tr><tr><td class="l">迪拜巧克力软曲奇(4粒礼盒装)</td><td class="r">2026-09-06</td><td class="r">¥49,519</td><td class="r">0.4%</td><td class="r">814</td><td class="r">2.1</td><td class="r">8</td><td class="l">¥468 → ¥536（+15%）</td><td class="l">从社交单品延伸到礼赠场景</td></tr><tr><td class="l">低糖原味米面包 <span class="health-mark">健康标签</span></td><td class="r">2026-09-21</td><td class="r">¥41,330</td><td class="r">0.3%</td><td class="r">8,390</td><td class="r">14.7</td><td class="r">8</td><td class="l">¥164 → ¥689（+319%）</td><td class="l">低糖标签有量，需继续看复购和毛利</td></tr></table></div><h4>上海</h4><div class="table-scroll"><table class="evidence-city-table evidence-growth"><tr><th class="l">产品/产品族</th><th class="r">首销日</th><th class="r">销售额</th><th class="r">占本城零售产品销售额</th><th class="r">销量</th><th class="r">单店日均销量</th><th class="r">覆盖门店</th><th class="l">增长参照：首30天→近30天日均</th><th class="l">观察</th></tr><tr><td class="l">手打米面包（原味） <span class="health-mark meal">轻食/主食</span></td><td class="r">2026-01-19</td><td class="r">¥169,277</td><td class="r">2.0%</td><td class="r">14,696</td><td class="r">22.4</td><td class="r">2</td><td class="l">¥465 → ¥316（-32%）</td><td class="l">上海健康线的稳定基本盘；按 1/19 正式上市校正首销日</td></tr><tr><td class="l">迪拜巧克力软曲奇</td><td class="r">2026-09-12</td><td class="r">¥121,760</td><td class="r">1.4%</td><td class="r">7,015</td><td class="r">34.6</td><td class="r">2</td><td class="l">¥1,119 → ¥1,007（-10%）</td><td class="l">年度爆品；另有2粒装和4粒礼盒形成包装梯度</td></tr><tr><td class="l">手打米面包（抹茶红豆味） <span class="health-mark meal">轻食/主食</span></td><td class="r">2026-03-16</td><td class="r">¥99,193</td><td class="r">1.2%</td><td class="r">8,136</td><td class="r">23.7</td><td class="r">2</td><td class="l">¥505 → ¥164（-67%）</td><td class="l">3/16 正式上市；首月冲高后回落，需继续看复购</td></tr><tr><td class="l">麻辣小龙虾堡</td><td class="r">2026-10-01</td><td class="r">¥11,304</td><td class="r">0.1%</td><td class="r">369</td><td class="r">3.7</td><td class="r">2</td><td class="l">¥152 → ¥108（-29%）</td><td class="l">La Barra 联合开发热食堡系列之一；规模仍小</td></tr></table></div><div class="note">占比 = 本品销售额 ÷ 本城零售产品销售额（深圳 ¥11.813m、上海 ¥8.426m；剔西丽CK、已关店、新店正式营业前销售）。单店日均销量 = 销量 ÷ 零售店·天；首销日 = 本品零售门店口径下的首次销售日期。 首销日按市场部月报正式上市日校正：手打米面包（原味）为 2026-01-19（POS 首条 2026-01-02 为试销），抹茶红豆味为 2026-03-16（POS 2025-11-29 及 2026-01 为试销/测试小单）；增长参照首 30 天窗口从正式上市日起算。</div></div><div class="grid g2" style="margin-top:12px">
+<div class="card"><h3>深圳 · 产品大类结构</h3><div class="table-scroll"><table class="cat-city-table"><tr><th class="l">大类</th><th class="r">销售额</th><th class="r">占比</th><th class="r">占比同比</th></tr><tr><td class="l">面包</td><td class="r">¥5.094m</td><td class="r">43.1%</td><td class="r">-4.8pp</td></tr><tr><td class="l">西点</td><td class="r">¥3.230m</td><td class="r">27.3%</td><td class="r">+3.8pp</td></tr><tr><td class="l">饮品</td><td class="r">¥1.077m</td><td class="r">9.1%</td><td class="r">-0.1pp</td></tr><tr><td class="l">简餐</td><td class="r">¥1.318m</td><td class="r">11.2%</td><td class="r">+2.4pp</td></tr><tr><td class="l">中点</td><td class="r">¥689,393</td><td class="r">5.8%</td><td class="r">-1.0pp</td></tr><tr><td class="l">OEM</td><td class="r">¥404,508</td><td class="r">3.4%</td><td class="r">-0.3pp</td></tr><tr><td class="l">其他</td><td class="r">¥732</td><td class="r">0.0%</td><td class="r">+0.0pp</td></tr><tr class="total"><td class="l">合计</td><td class="r">¥11.813m</td><td class="r">100.0%</td><td class="r">—</td></tr></table></div></div>
+<div class="card"><h3>上海 · 产品大类结构</h3><div class="table-scroll"><table class="cat-city-table"><tr><th class="l">大类</th><th class="r">销售额</th><th class="r">占比</th><th class="r">占比同比</th></tr><tr><td class="l">面包</td><td class="r">¥4.543m</td><td class="r">53.9%</td><td class="r">-1.3pp</td></tr><tr><td class="l">西点</td><td class="r">¥1.297m</td><td class="r">15.4%</td><td class="r">-1.2pp</td></tr><tr><td class="l">饮品</td><td class="r">¥903,045</td><td class="r">10.7%</td><td class="r">+0.0pp</td></tr><tr><td class="l">简餐</td><td class="r">¥561,104</td><td class="r">6.7%</td><td class="r">+4.5pp</td></tr><tr><td class="l">中点</td><td class="r">¥549,644</td><td class="r">6.5%</td><td class="r">-2.1pp</td></tr><tr><td class="l">OEM</td><td class="r">¥572,317</td><td class="r">6.8%</td><td class="r">-0.0pp</td></tr><tr><td class="l">其他</td><td class="r">¥0</td><td class="r">0.0%</td><td class="r">+0.0pp</td></tr><tr class="total"><td class="l">合计</td><td class="r">¥8.426m</td><td class="r">100.0%</td><td class="r">—</td></tr></table></div></div>
+</div><div class="note">同比为2026占比减2025占比（pp）；2025门店池与2026不同（2026含3家新店），结构变化含新店品类影响，仅作方向；所有金额剔西丽CK、已关店、新店正式营业前销售。</div><div class="card" style="margin-top:12px">
+<h3>全年上新盘点：2026 年首销新品总盘</h3>
+<div class="hl blue"><b>2026 年首销新品总盘：全城市 238 / 93 / 331 款。</b>
+<ul>
+<li><b>全城市口径（含西丽 CK、已关店、新店开业前销售）：</b>深圳 238 款、上海 93 款、合计 331 款；剔 OEM 后自制 193 / 71 款，纯自制再剔代售/外采/周边待最终固化。</li>
+<li><b>零售门店可比口径（下方表）：</b>展示新品深圳 218 款、上海 87 款、合计 305 款；剔 OEM 后 177 / 69 款。2026 首销新品贡献零售产品销售额 20.8%（¥4.203m；深圳 22.2%、上海 18.7%）。</li>
+<li><b>两套口径差额：</b>相差 20 / 6 款来自西丽 CK、已关店与新店开业前销售；两套数分别保留、不混用。</li>
+</ul></div><div class="note" style="margin-top:8px"><b>零售门店口径的上市成功率（S+A SKU 占比）：</b>深圳 11.0%（24 个 / 218 个）、上海 10.3%（9 个 / 87 个）；按 S/A/B/C 看新品 SKU 数：深圳 S类 11 个、A类 13 个、B类 25 个、C类 169 个；上海 S类 3 个、A类 6 个、B类 16 个、C类 62 个。</div>
+<div class="table-scroll"><table class="newprod-overview-table" style="margin-top:8px"><tr><th class="l">2026 首销新品</th><th class="c">深圳</th><th class="c">上海</th><th class="l">口径说明</th></tr>
+<tr><td class="l">面包</td><td class="c">62<br/><span class="sabc-pct">（S: 11.3%, A: 9.7%, B: 19.4%, C: 59.7%）</span></td><td class="c">31<br/><span class="sabc-pct">（S: 6.5%, A: 9.7%, B: 19.4%, C: 64.5%）</span></td><td class="l">上海以法欧式 29 款为研发/产品主力</td></tr><tr><td class="l">西点</td><td class="c">44<br/><span class="sabc-pct">（S: 4.5%, A: 2.3%, B: 9.1%, C: 84.1%）</span></td><td class="c">17<br/><span class="sabc-pct">（S: 5.9%, A: 5.9%, B: 41.2%, C: 47.1%）</span></td><td class="l">含现制、外采与部分 OEM 分类需再细分</td></tr><tr><td class="l">简餐</td><td class="c">36<br/><span class="sabc-pct">（S: 2.8%, A: 11.1%, B: 16.7%, C: 69.4%）</span></td><td class="c">11<br/><span class="sabc-pct">（S: 0.0%, A: 18.2%, B: 18.2%, C: 63.6%）</span></td><td class="l">三明治、即食轻食等</td></tr><tr><td class="l">饮品</td><td class="c">21<br/><span class="sabc-pct">（S: 0.0%, A: 0.0%, B: 4.8%, C: 95.2%）</span></td><td class="c">10<br/><span class="sabc-pct">（S: 0.0%, A: 0.0%, B: 0.0%, C: 100.0%）</span></td><td class="l">咖啡、茶饮、特调等</td></tr><tr><td class="l">中点</td><td class="c">14<br/><span class="sabc-pct">（S: 7.1%, A: 14.3%, B: 7.1%, C: 71.4%）</span></td><td class="c">—</td><td class="l">深圳有中式酥点与自制礼盒</td></tr><tr><td class="l">OEM 代工/非自制</td><td class="c">41<br/><span class="sabc-pct">（S: 0.0%, A: 0.0%, B: 2.4%, C: 97.6%）</span></td><td class="c">18<br/><span class="sabc-pct">（S: 0.0%, A: 0.0%, B: 5.6%, C: 94.4%）</span></td><td class="l">不计入自制/研发口径</td></tr><tr class="total"><td class="l">全市新品总量</td><td class="c">218<br/><span class="sabc-pct">（S: 5.0%, A: 6.0%, B: 11.5%, C: 77.5%）</span></td><td class="c">87<br/><span class="sabc-pct">（S: 3.4%, A: 6.9%, B: 18.4%, C: 71.3%）</span></td><td class="l">含 OEM、代售、外采等全部首销新品；括号内为各城首销新品的 SABC 分布</td></tr><tr class="total"><td class="l">自制小计（剔 OEM）</td><td class="c">177<br/><span class="sabc-pct">（S: 6.2%, A: 7.3%, B: 13.6%, C: 72.9%）</span></td><td class="c">69<br/><span class="sabc-pct">（S: 4.3%, A: 8.7%, B: 21.7%, C: 65.2%）</span></td><td class="l">纯自制再剔代售/外采/周边的精确数待定版</td></tr></table></div>
+<div class="newprod-grid">
+<div>
+<h4>深圳：2026 年首销新品销售额 TOP20（截至 12-23）</h4><div class="small" style="margin:4px 0 6px">上市成功率（S+A SKU 占比）：11.0%（24 个 / 218 个；S类 11 个 / A类 13 个）；下表为销售额 TOP20。</div>
+<div class="table-scroll"><table class="newprod-table"><tr><th class="l">产品</th><th class="l">小类</th><th class="r">首销</th><th class="r">销售额</th><th class="r">占比</th><th class="r">SABC</th><th class="r">销量</th><th class="r">单店日均销量</th><th class="r">覆盖店数</th></tr>
+<tr><td class="l">迪拜巧克力软曲奇</td><td class="l">现制常温西点</td><td class="r">05-31</td><td class="r">¥324,457</td><td class="r">2.75%</td><td class="r">S1</td><td class="r">21,285</td><td class="r">20.6</td><td class="r">8</td></tr><tr><td class="l">醇香牛奶吐司</td><td class="l">吐司</td><td class="r">04-01</td><td class="r">¥136,760</td><td class="r">1.16%</td><td class="r">S15</td><td class="r">10,249</td><td class="r">9.5</td><td class="r">5</td></tr><tr><td class="l">迪拜巧克力软曲奇(2粒装)</td><td class="l">现制常温西点</td><td class="r">09-06</td><td class="r">¥128,423</td><td class="r">1.09%</td><td class="r">S19</td><td class="r">4,394</td><td class="r">6.7</td><td class="r">8</td></tr><tr><td class="l">小米南瓜吐司</td><td class="l">吐司</td><td class="r">03-01</td><td class="r">¥105,055</td><td class="r">0.89%</td><td class="r">S22</td><td class="r">6,351</td><td class="r">4.9</td><td class="r">7</td></tr><tr><td class="l">猪柳芝士煎蛋三明治 <span class="health-mark meal">轻食/主食</span></td><td class="l">三明治</td><td class="r">06-03</td><td class="r">¥77,271</td><td class="r">0.65%</td><td class="r">S35</td><td class="r">6,585</td><td class="r">11.3</td><td class="r">5</td></tr><tr><td class="l">姜黄奇亚籽欧包（无糖无油） <span class="health-mark">健康标签</span></td><td class="l">法欧式</td><td class="r">01-14</td><td class="r">¥75,273</td><td class="r">0.64%</td><td class="r">S37</td><td class="r">5,933</td><td class="r">6.4</td><td class="r">8</td></tr><tr><td class="l">黄金软谷物桑葚枸杞欧包 (半只装)</td><td class="l">法欧式</td><td class="r">01-13</td><td class="r">¥75,260</td><td class="r">0.64%</td><td class="r">S38</td><td class="r">7,036</td><td class="r">8.2</td><td class="r">8</td></tr><tr><td class="l">爆浆脏脏包</td><td class="l">法欧式</td><td class="r">04-27</td><td class="r">¥71,685</td><td class="r">0.61%</td><td class="r">S39</td><td class="r">4,157</td><td class="r">7.6</td><td class="r">5</td></tr><tr><td class="l">全麦吐司（无糖） <span class="health-mark">健康标签</span></td><td class="l">吐司</td><td class="r">03-30</td><td class="r">¥68,677</td><td class="r">0.58%</td><td class="r">S40</td><td class="r">4,823</td><td class="r">7.9</td><td class="r">4</td></tr><tr><td class="l">德式香肠海盐卷</td><td class="l">法欧式</td><td class="r">04-19</td><td class="r">¥65,177</td><td class="r">0.55%</td><td class="r">S44</td><td class="r">5,032</td><td class="r">5.0</td><td class="r">7</td></tr><tr><td class="l">法式可颂挞</td><td class="l">中式酥点</td><td class="r">09-01</td><td class="r">¥63,795</td><td class="r">0.54%</td><td class="r">S46</td><td class="r">11,261</td><td class="r">18.9</td><td class="r">8</td></tr><tr><td class="l">黑麦芽软谷物裸麦酸种欧包（无糖无油） <span class="health-mark">健康标签</span></td><td class="l">法欧式</td><td class="r">01-13</td><td class="r">¥63,647</td><td class="r">0.54%</td><td class="r">A2</td><td class="r">4,635</td><td class="r">3.8</td><td class="r">8</td></tr><tr><td class="l">谷物吐司（无糖） <span class="health-mark">健康标签</span></td><td class="l">吐司</td><td class="r">08-31</td><td class="r">¥56,871</td><td class="r">0.48%</td><td class="r">A4</td><td class="r">3,954</td><td class="r">6.5</td><td class="r">7</td></tr><tr><td class="l">日式低糖红豆包 <span class="health-mark">健康标签</span></td><td class="l">调理面包</td><td class="r">05-08</td><td class="r">¥53,298</td><td class="r">0.45%</td><td class="r">A7</td><td class="r">6,506</td><td class="r">8.3</td><td class="r">6</td></tr><tr><td class="l">岩烧乳酪肉松三明治（N） <span class="health-mark meal">轻食/主食</span></td><td class="l">三明治</td><td class="r">07-10</td><td class="r">¥53,194</td><td class="r">0.45%</td><td class="r">A8</td><td class="r">4,894</td><td class="r">6.6</td><td class="r">7</td></tr><tr><td class="l">猪柳芝士三明治 <span class="health-mark meal">轻食/主食</span></td><td class="l">三明治</td><td class="r">05-10</td><td class="r">¥52,856</td><td class="r">0.45%</td><td class="r">A9</td><td class="r">5,050</td><td class="r">7.1</td><td class="r">7</td></tr><tr><td class="l">迪拜巧克力软曲奇(4粒礼盒装)</td><td class="l">现制常温西点</td><td class="r">09-06</td><td class="r">¥49,519</td><td class="r">0.42%</td><td class="r">A22</td><td class="r">814</td><td class="r">2.1</td><td class="r">8</td></tr><tr><td class="l">轻养·红豆薏仁菠萝包</td><td class="l">调理面包</td><td class="r">03-03</td><td class="r">¥42,643</td><td class="r">0.36%</td><td class="r">A33</td><td class="r">5,007</td><td class="r">19.7</td><td class="r">4</td></tr><tr><td class="l">法式可颂挞（4粒装）</td><td class="l">中式酥点</td><td class="r">09-01</td><td class="r">¥42,129</td><td class="r">0.36%</td><td class="r">A34</td><td class="r">1,742</td><td class="r">3.4</td><td class="r">8</td></tr><tr><td class="l">低糖原味米面包 <span class="health-mark">健康标签</span></td><td class="l">法欧式</td><td class="r">09-01</td><td class="r">¥41,330</td><td class="r">0.35%</td><td class="r">A36</td><td class="r">8,390</td><td class="r">14.7</td><td class="r">8</td></tr></table><div class="note newprod-denom">占比 = 本品销售额 ÷ 深圳零售产品销售额 ¥11,813,317（零售门店口径，剔西丽CK、已关店、新店正式营业前销售）。单店日均销量 = 销量 ÷ 零售店·天。 品名后的标签=健康产品标记（按产品名识别，不等同配方认证）。</div></div>
+</div>
+<div>
+<h4>上海：2026 年首销新品销售额 TOP20（截至 12-23）</h4><div class="small" style="margin:4px 0 6px">上市成功率（S+A SKU 占比）：10.3%（9 个 / 87 个；S类 3 个 / A类 6 个）；下表为销售额 TOP20。</div>
+<div class="table-scroll"><table class="newprod-table"><tr><th class="l">产品</th><th class="l">小类</th><th class="r">首销</th><th class="r">销售额</th><th class="r">占比</th><th class="r">SABC</th><th class="r">销量</th><th class="r">单店日均销量</th><th class="r">覆盖店数</th></tr>
+<tr><td class="l">手打米面包（原味） <span class="health-mark meal">轻食/主食</span></td><td class="l">法欧式</td><td class="r">01-02</td><td class="r">¥169,277</td><td class="r">2.01%</td><td class="r">S8</td><td class="r">14,696</td><td class="r">22.4</td><td class="r">2</td></tr><tr><td class="l">颂式海盐卷</td><td class="l">法欧式</td><td class="r">03-16</td><td class="r">¥149,209</td><td class="r">1.77%</td><td class="r">S9</td><td class="r">14,026</td><td class="r">25.2</td><td class="r">2</td></tr><tr><td class="l">迪拜巧克力软曲奇</td><td class="l">现制常温西点</td><td class="r">09-12</td><td class="r">¥121,760</td><td class="r">1.44%</td><td class="r">S13</td><td class="r">7,015</td><td class="r">34.6</td><td class="r">2</td></tr><tr><td class="l">猪柳芝士吐司三明治 <span class="health-mark meal">轻食/主食</span></td><td class="l">三明治</td><td class="r">07-09</td><td class="r">¥75,815</td><td class="r">0.90%</td><td class="r">A8</td><td class="r">5,645</td><td class="r">19.3</td><td class="r">2</td></tr><tr><td class="l">蔓越莓忌廉芝士欧包（¼只）</td><td class="l">法欧式</td><td class="r">07-24</td><td class="r">¥59,616</td><td class="r">0.71%</td><td class="r">A13</td><td class="r">4,366</td><td class="r">15.8</td><td class="r">2</td></tr><tr><td class="l">黑松露火腿丹麦</td><td class="l">丹麦•起酥</td><td class="r">01-17</td><td class="r">¥58,748</td><td class="r">0.70%</td><td class="r">A15</td><td class="r">4,427</td><td class="r">11.5</td><td class="r">2</td></tr><tr><td class="l">米大鼓（低糖南瓜） <span class="health-mark">健康标签</span></td><td class="l">法欧式</td><td class="r">01-19</td><td class="r">¥57,855</td><td class="r">0.69%</td><td class="r">A17</td><td class="r">4,971</td><td class="r">12.2</td><td class="r">2</td></tr><tr><td class="l">帕斯雀牛肉青酱堡</td><td class="l">三明治</td><td class="r">07-20</td><td class="r">¥54,828</td><td class="r">0.65%</td><td class="r">A20</td><td class="r">1,960</td><td class="r">6.8</td><td class="r">2</td></tr><tr><td class="l">提拉米苏</td><td class="l">外采冷藏西点</td><td class="r">06-01</td><td class="r">¥40,397</td><td class="r">0.48%</td><td class="r">A32</td><td class="r">1,479</td><td class="r">4.4</td><td class="r">2</td></tr><tr><td class="l">蓝莓桑葚法欧包</td><td class="l">法欧式</td><td class="r">06-01</td><td class="r">¥36,120</td><td class="r">0.43%</td><td class="r">B4</td><td class="r">1,499</td><td class="r">10.1</td><td class="r">2</td></tr><tr><td class="l">巧克力扁桃仁曲奇</td><td class="l">现制常温西点</td><td class="r">02-27</td><td class="r">¥35,355</td><td class="r">0.42%</td><td class="r">B7</td><td class="r">1,646</td><td class="r">3.9</td><td class="r">2</td></tr><tr><td class="l">黄油曲奇</td><td class="l">现制常温西点</td><td class="r">03-01</td><td class="r">¥31,078</td><td class="r">0.37%</td><td class="r">B15</td><td class="r">1,436</td><td class="r">3.7</td><td class="r">2</td></tr><tr><td class="l">黄油磅蛋糕（6片装）</td><td class="l">外采常温西点</td><td class="r">06-08</td><td class="r">¥30,346</td><td class="r">0.36%</td><td class="r">B16</td><td class="r">1,142</td><td class="r">3.2</td><td class="r">2</td></tr><tr><td class="l">法式乡村谷物欧包切片</td><td class="l">法欧式</td><td class="r">06-08</td><td class="r">¥28,002</td><td class="r">0.33%</td><td class="r">B22</td><td class="r">1,181</td><td class="r">3.5</td><td class="r">2</td></tr><tr><td class="l">全麦水果欧包切片 <span class="health-mark grain">谷物/有机</span></td><td class="l">法欧式</td><td class="r">06-08</td><td class="r">¥26,986</td><td class="r">0.32%</td><td class="r">B25</td><td class="r">1,154</td><td class="r">3.7</td><td class="r">2</td></tr><tr><td class="l">五黄水果欧包</td><td class="l">法欧式</td><td class="r">07-24</td><td class="r">¥25,040</td><td class="r">0.30%</td><td class="r">B29</td><td class="r">1,912</td><td class="r">9.3</td><td class="r">2</td></tr><tr><td class="l">枣泥核桃磅蛋糕（6片装）</td><td class="l">外采常温西点</td><td class="r">06-08</td><td class="r">¥23,892</td><td class="r">0.28%</td><td class="r">B34</td><td class="r">736</td><td class="r">2.5</td><td class="r">2</td></tr><tr><td class="l">托斯卡纳牛舌堡</td><td class="l">三明治</td><td class="r">07-20</td><td class="r">¥23,638</td><td class="r">0.28%</td><td class="r">B35</td><td class="r">785</td><td class="r">3.8</td><td class="r">2</td></tr><tr><td class="l">冰淇淋奶盖麻薯（巧克力味）</td><td class="l">外采冷藏西点</td><td class="r">02-02</td><td class="r">¥21,513</td><td class="r">0.26%</td><td class="r">B38</td><td class="r">676</td><td class="r">2.5</td><td class="r">2</td></tr><tr><td class="l">米大鼓（黑沙芝麻）</td><td class="l">法欧式</td><td class="r">09-17</td><td class="r">¥20,524</td><td class="r">0.24%</td><td class="r">B39</td><td class="r">1,650</td><td class="r">8.8</td><td class="r">2</td></tr></table><div class="note newprod-denom">占比 = 本品销售额 ÷ 上海零售产品销售额 ¥8,426,374（零售门店口径，剔西丽CK、已关店、新店正式营业前销售）。单店日均销量 = 销量 ÷ 零售店·天。 品名后的标签=健康产品标记（按产品名识别，不等同配方认证）。</div></div>
+</div>
+</div>
+<div class="note"><span class="tag">董事会读法</span>深圳上新已形成“爆品 + 健康线 + 早餐/轻食 + 包装梯度”；上海上新更集中于“米面包/轻食 + 欧包/谷物 + 季节礼赠”。HPP 不在研发成功清单内。全城市首销新品总盘为深圳 238 款、上海 93 款；本表及 SABC 展示用零售门店可比口径 218 / 87 款（剔西丽 CK、已关店、新店正式营业前销售），其中自制口径分别为 177 / 69 款。</div>
+</div><div class="grid newprod-map-full" style="margin-top:12px">
+<div class="card">
+<h3>新品研发地图：已验证 / 试验中 / 待决策</h3>
+<div class="table-scroll"><table class="map-table"><tr><th class="l">项目</th><th class="l">状态</th><th class="l">研发与经营含义</th></tr>
+<tr><td class="l"><b>健康烘焙线</b><br/><span class="small">米面包、低糖/半糖/生酮蛋糕、黑裸麦、碱水</span></td><td class="l"><span class="tag sage">已形成产品组</span></td><td class="l">已从单款演变为产品组，可贯穿深圳新店与上海社区店；下一步把配方、陈列和复购指标固定下来。</td></tr>
+<tr><td class="l"><b>轻食/恰巴塔/三明治</b></td><td class="l"><span class="tag sage">已验证增量</span></td><td class="l">猪柳芝士、鸡肉恰巴塔、菠菜烘蛋、菠萝香肠等形成早餐/午餐组合；需要按时段看销售和毛利，全年合计只作总量参考。</td></tr>
+<tr><td class="l"><b>HPP 果蔬汁（第三方合作）</b></td><td class="l"><span class="tag gray">健康品试验</span></td><td class="l">为第三方合作产品，不属于公司自研；58 天 777 瓶、¥19,237，整体销售不理想，活动与试吃占比高。保留为健康品尝试记录，不进入新品研发成功案例或复制清单。</td></tr>
+<tr><td class="l"><b>热食跨品牌研发</b></td><td class="l"><span class="tag sage">已上市</span></td><td class="l">上海热食堡系列均为 La Barra 联合开发（低温鸡胸肉炒蛋堡、厚制肉饼贝果堡、帕斯雀牛肉青酱堡、托斯卡纳牛舌堡、泡菜肥牛芝士堡、麻辣小龙虾堡等），说明外部研发合作可补足热食能力。</td></tr>
+<tr><td class="l"><b>可颂/丹麦供应升级</b></td><td class="l"><span class="tag rose">供应链决策</span></td><td class="l">市场部文字报告记录 Vesta 产能受限、上海拟做高黄油配方测试、深圳以 Baxun 短期桥接；董事会要看质量、成本、产能和双供应商冗余。</td></tr>
+</table></div>
+</div>
+<div class="card">
+<h3>市场部文字报告补充的新品亮点（数字不作为 KPI）</h3>
+<ul>
+<li><b>深圳爆品：迪拜巧克力软曲奇。</b>7 月全店上市当月销量 3,628 个 / ¥57,828（占深圳 3.71%），直接进入 S1；9 月扩 2 粒装 / 4 粒礼盒，三款规格均进 S 类；11 月上海累计 5,672 个、日均 70 个、S1，月报称毛利约 82%。单粒尝鲜、2 粒引流、4 粒礼盒形成价格带梯度，是 2027 年可复制的样板。</li>
+<li><b>上海产品线：手打米面包 + 热食三明治。</b>米面包原味由 A→S、抹茶红豆上市不足月即 A、4 月进 S；低糖南瓜 A→B，雪菜毛豆 4 月停售；4 月月报记录米面包系列占法欧式约 1/3、占上海销售 5.8%。热食三明治从 1 月瑞金试卖到 4 月陆家嘴加入、5 月两款进 S Top10，11 月六款合计 1,681 份 / ¥45,726（占两店销售 6.1%）；但单品分化，低温鸡胸肉最稳、厚制肉饼回落、牛舌和小龙虾偏弱。</li>
+<li><b>高性价比基础款：云朵舒芙蕾蛋糕（2个装）。</b>19 元上新价长期推广，1–5 月月销约 1,226–1,992 盒，月报多次记录为全品类销量前 10；说明新品不都要高客单，能稳定贡献量的基础款同样重要。</li>
+<li><b>新店轻养矩阵。</b>10 月两家新店主推 35 款新品（三明治 15 款、半糖/生酮蛋糕 9 款等）；11 月睿印里会员实收占比 49.4%、活动占比 36.8%，安荟邻客单 59.0 元、O2O 60.0%；三场生日会合计消费 ¥3,064、利润 ¥2,211、利润率 72.1%。轻养产品 + 会员 + 生日会场景是新店型的差异化。</li>
+<li><b>联名与“健康概念”的边界。</b>8–9 月佳庆老字号联名糕点 35 元两盒，7 天售 170 盒（24 盒/天），比“有机饼干”更受欢迎；月报的结论是：有机/健康/清洁标签单独讲不容易激发兴趣，需要有品牌背书、口味与价格理由。</li>
+<li><b>研发管理建议：</b>新品立项卡固定“上市日、目标门店、首 30 天销量、原价占比、活动占比、试吃成本、毛利、复购/扩店决策”八个字段；并新增一栏“断货/供应链影响”，因为 1 月轻养欧包、6 月蓝莓桑葚、无花果乳酪欧包等均因断货影响活动或销售连续性。</li>
+</ul>
+<div class="note"><span class="tag lav">证据等级</span>本卡的金额/销量以银豹 POS 为准；市场部月报里的月销、毛利、会员/活动占比为月报口径，用于识别产品故事、研发方向与运营动作，不替代银豹或财务数字。</div>
+</div>
+</div><div class="card" style="margin-top:12px">
+<h3>市场部月报里的研发路线：从“加健康概念”到“配方、形态、场景一起改”</h3>
+<div class="note">以下只取月报中的文字，用来解释公司今年实际怎么研发；月报里的销额和SABC仅作线索，正式KPI仍回银豹/财务。</div>
+<table style="margin-top:8px"><tr><th class="l">阶段</th><th class="l">月报记录的产品动作</th><th class="l">对董事会的意义</th></tr>
+<tr><td class="l"><b>Q1 · 健康原料线</b></td><td class="l">深圳以“药食同源”为方向，推出桑葚枸杞/黑裸麦无糖无油/姜黄奇亚籽三款轻养欧包、豆乳/芝麻五黑/小米猴头菇南瓜等轻养吐司、红豆薏仁系列；月报记录轻养欧包需靠主推、买赠和试吃，且1月曾因断货影响活动达成。上海从米面包原味、抹茶红豆延展口味，并探索海盐卷。</td><td class="l">研发起点看原料/配方，单靠品名不够；断货会直接让新品活动失真，供应链要进立项卡。</td></tr>
+<tr><td class="l"><b>Q2 · 面团与主食化</b></td><td class="l">深圳导入日式面团、盐可颂面团，牛奶/全麦无糖吐司换代；三明治通过猪肉饼+芝士+煎蛋、恰巴塔等做升级。上海将米面包口味延展与 Labarra 热食堡组合引入，逐步从“面包”走向早餐/午餐主食。</td><td class="l">老品升级是低成本增长；产品研发要同时看面团、馅料、形态和时段，不能只统计“上了多少新品”。</td></tr>
+<tr><td class="l"><b>Q3 · 标签与小规格</b></td><td class="l">深圳做半糖/生酮、无麸质/0蔗糖蛋糕测试，4寸小规格蛋糕比常规6/8寸更容易起量；恰巴塔三明治、迪拜软曲奇从单店试验扩展到全店；上海把迪拜软曲奇作为大单品，米大鼓、小龙虾堡做口味延展。</td><td class="l">“健康标签”必须配小规格、可负担价格和试销流程；成功后再复制到更多门店。</td></tr>
+<tr><td class="l"><b>Q4 · 场景化与边界</b></td><td class="l">深圳新店形成三明治15款、半糖/生酮蛋糕9款的轻养矩阵，并做早餐/早午餐、生日会、下午茶组合；上海做热食堡、秋冬暖饮与圣诞系列，同时评估佛卡恰/欧包供应商。HPP 是第三方合作试验，月报明确记录其销售与试吃依赖，不列自研。</td><td class="l">2027年研发应从“单品清单”升级为“产品组合×时段×场景”；HPP 只保留试验结论，外部合作需设退出线。</td></tr>
+</table>
+<div class="hl sand"><b>2027 研发判断：</b>
+<ul>
+<li><b>继续投资：</b>深圳“轻养面包/吐司 + 即食轻食”、上海“米面包 + 热食堡”、两城都成立的小规格健康西点。</li>
+<li><b>谨慎对待：</b>按产品名贴“健康”标签不等于产品成功；有机饼干/部分生酮单品的概念转化率不稳定。</li>
+<li><b>外部合作：</b>HPP 只保留试验结论，外部合作设退出线。</li>
+</ul></div>
+</div><div class="card" id="labarra-topic" style="margin-top:12px">
+<h3>专题：La Barra 联合开发热食堡系列（上海两店）</h3>
+<div class="grid g4" style="margin:10px 0 12px">
+<div class="mini"><b>2026 累计销售</b>¥336,022<br/><span class="muted">6 款在售 SKU</span></div>
+<div class="mini"><b>占上海零售产品销售额</b>4.0%<br/><span class="muted">分母 ¥8.426m；11 月 6 款占两店销售 6.1%</span></div>
+<div class="mini"><b>累计销量</b>13,463 份<br/><span class="muted">厚制肉饼 + 低温鸡胸肉 9,713 份，占 72.1%</span></div>
+<div class="mini"><b>门店与目标</b>2 店<br/><span class="muted">11 月瑞金达成 77%、陆家嘴 92%；陆目标 1,500/月</span></div>
+</div>
+<div class="hl blue"><b>合作定位：</b>
+<ul>
+<li><b>合作主线：</b>2025-12 底瑞金单店试卖厚制肉饼/低温鸡胸肉 → 2026-04-24 陆家嘴加入 → 05 月两款热食堡进入 S 类 Top10（主食类首次进 S）→ 07-20 上新帕斯雀/牛舌/泡菜肥牛 3 款 → 10-01 上麻辣小龙虾堡；当前在售 6 款。</li>
+<li><b>2026 结果：</b>6 款在售累计 ¥336,022 / 13,463 份，占上海零售产品销售额 4.0%；11 月 6 款 1,681 份 / ¥45,726，占两店销售 6.1%。</li>
+</ul></div>
+<div class="table-scroll"><table class="labarra-table">
+<tr><th class="l">产品</th><th class="r">首销日</th><th class="r">2026销售额</th><th class="r">占上海零售产品</th><th class="r">销量</th><th class="r">单店日均销量</th><th class="r">11月销量</th><th class="l">月报观察 / 状态</th></tr>
+<tr><td class="l">厚制肉饼贝果堡</td><td class="r">2025-12-29</td><td class="r">¥119,019</td><td class="r">1.4%</td><td class="r">4,941</td><td class="r">9.0</td><td class="r">340</td><td class="l">双店主力；11月环比两店 -10%/-28%，月报提示有老化迹象</td></tr><tr><td class="l">低温鸡胸肉炒蛋堡</td><td class="r">2025-12-30</td><td class="r">¥107,760</td><td class="r">1.3%</td><td class="r">4,772</td><td class="r">8.8</td><td class="r">476</td><td class="l">11月 ¥11,473；陆家嘴 +16%，促销依赖仅 13%，月报称“最健康”</td></tr><tr><td class="l">帕斯雀牛肉青酱堡</td><td class="r">2026-07-20</td><td class="r">¥54,828</td><td class="r">0.7%</td><td class="r">1,960</td><td class="r">6.8</td><td class="r">435</td><td class="l">11月销量第二，双店都卖动；2026 累计 1,960 份</td></tr><tr><td class="l">托斯卡纳牛舌堡</td><td class="r">2026-07-20</td><td class="r">¥23,638</td><td class="r">0.3%</td><td class="r">785</td><td class="r">3.8</td><td class="r">168</td><td class="l">11月瑞金仅 14 天有售/20 份，点单率偏低，月报考虑下市</td></tr><tr><td class="l">泡菜肥牛芝士堡</td><td class="r">2026-07-20</td><td class="r">¥19,473</td><td class="r">0.2%</td><td class="r">636</td><td class="r">3.3</td><td class="r">120</td><td class="l">连续两个月靠后，月报考虑下市</td></tr><tr><td class="l">麻辣小龙虾堡</td><td class="r">2026-10-01</td><td class="r">¥11,304</td><td class="r">0.1%</td><td class="r">369</td><td class="r">3.7</td><td class="r">142</td><td class="l">10月进 A 类（月报口径）；11月陆 132 份/瑞 10 份，门店差异大</td></tr>
+<tr class="total"><td class="l">6 款在售合计</td><td class="r">—</td><td class="r">¥336,022</td><td class="r">4.0%</td><td class="r">13,463</td><td class="r">—</td><td class="r">1,681</td><td class="l">月报 6 款口径 1,681 份 / ¥45,726，占两店销售 6.1%</td></tr>
+</table></div>
+<div class="grid g2" style="margin-top:10px">
+<div class="mini"><b>合作做对了什么</b>
+<ul>
+<li><b>外部研发补能力：</b>从 2025-12 底瑞金单店试卖 2 款，到 2026 年两店在售 6 款；11 月 6 款已占两店销售 6.1%。</li>
+<li><b>早餐/午餐场景成立：</b>早餐套餐 + 工作日午餐是入口；低温鸡胸肉炒蛋堡 11 月 476 份、促销依赖仅 13%，5 月两款进 S 类 Top10。</li>
+<li><b>迭代机制：</b>快速上新 → 按月看销量/目标 → 单品淘汰；牛舌/泡菜肥牛 10–11 月连续靠后被列入下市评估。</li>
+</ul></div>
+<div class="mini"><b>2027 年怎么继续用</b>
+<ul>
+<li><b>不扩 SKU，先保主力：</b>厚制肉饼 + 低温鸡胸肉 + 帕斯雀 2026 累计 ¥281,607（占系列 83.8%）；把 2–3 个主力做稳，每季只补 1 款新口味。</li>
+<li><b>门店/设备是硬约束：</b>陆家嘴 11 月目标 1,500 个、达成 92%（缺 126）；瑞金 11 月 77%（缺 93），目标从 230→250→400 上调；热压炉老化/室温会直接影响出货。</li>
+<li><b>价格与营销：</b>7/1 小涨价后仍能维持；继续用早餐/午餐套餐、达人探店/点评合作和满赠加购，不用全场深折换销量。</li>
+<li><b>考核闭环：</b>月度看销量/目标达成/促销依赖/报损/毛利/单店日均；季度做继续/调价/下市决定，瑞金与陆家嘴分开看。</li>
+</ul></div>
+</div>
+<div class="note"><span class="tag lav">口径</span>银豹 POS，上海两店（瑞金、陆家嘴），2026-01-01 至 12-23；占比 = 本品销售额 ÷ 上海零售产品销售额 ¥8.426m；单店日均销量 = 销量 ÷ 有销售的店·天；11月销量来自市场部月报。La Barra 合作范围按市场部确认的热食堡系列归集。月报数字为市场部口径，未与财务逐项对账。</div>
+</div><div class="card" style="margin-top:12px"><h3>健康产品是一个明确亮点：按品名识别，按 SABC 看表现</h3><div class="small"> 上市成功率（S+A SKU 占比）：深圳 19.3%（22/114）、上海 25.0%（11/44）（S+A 合计 33 个）。</div><div class="health-key"><span><span class="health-mark">健康标签</span> 低糖 / 半糖 / 无糖 / 无添加蔗糖 / 生酮 / 无麸质</span><span><span class="health-mark">谷物/有机</span> 全麦 / 全谷物 / 杂粮 / 黑裸麦 / 紫麦 / 燕麦 / 有机</span><span><span class="health-mark">轻食/主食</span> 米面包 / 米碱水 / 贝果 / 恰巴塔 / 三明治</span></div><table class="health-summary-table"><tr><th class="l">城市</th><th class="r">健康产品数</th><th class="r">销售额</th><th class="r">占本城零售产品销售额</th><th class="r">S</th><th class="r">A</th><th class="r">B</th><th class="r">C</th><th class="r">上市成功率（S+A 占比）</th></tr><tr><td class="l">深圳</td><td class="r">114</td><td class="r">¥1,664,998</td><td class="r">14.1%</td><td class="r">5</td><td class="r">17</td><td class="r">14</td><td class="r">78</td><td class="r">19.3%</td></tr><tr><td class="l">上海</td><td class="r">44</td><td class="r">¥1,252,517</td><td class="r">14.9%</td><td class="r">5</td><td class="r">6</td><td class="r">4</td><td class="r">29</td><td class="r">25.0%</td></tr><tr class="total"><td class="l">两地合计</td><td class="r">158</td><td class="r">¥2,917,515</td><td class="r">14.4%</td><td class="r">10</td><td class="r">23</td><td class="r">18</td><td class="r">107</td><td class="r">20.9%</td></tr></table><table class="health-tag-table"><tr><th class="l">城市</th><th class="r">健康标签 款数/销售额/占比</th><th class="r">谷物/有机 款数/销售额/占比</th><th class="r">轻食/主食 款数/销售额/占比</th><th class="r">合计 款数/销售额/占比</th></tr><tr><td class="l">深圳</td><td class="r">25款 / ¥479,169 / 4.1%</td><td class="r">34款 / ¥519,352 / 4.4%</td><td class="r">55款 / ¥666,478 / 5.6%</td><td class="r">114款 / ¥1,664,998 / 14.1%</td></tr><tr><td class="l">上海</td><td class="r">1款 / ¥57,855 / 0.7%</td><td class="r">22款 / ¥446,620 / 5.3%</td><td class="r">21款 / ¥748,042 / 8.9%</td><td class="r">44款 / ¥1,252,517 / 14.9%</td></tr><tr class="total"><td class="l">两地合计</td><td class="r">26款 / ¥537,024 / 2.7%</td><td class="r">56款 / ¥965,972 / 4.8%</td><td class="r">76款 / ¥1,414,520 / 7.0%</td><td class="r">158款 / ¥2,917,515 / 14.4%</td></tr></table><div class="note"> 上市成功率（S+A SKU 占比）：深圳 19.3%（22/114）、上海 25.0%（11/44）（S+A 合计 33 个）。</div><h4>深圳：健康产品销售额 TOP12（含统一 SABC 等级）</h4><table class="health-table"><tr><th class="l">产品</th><th class="l">小类</th><th class="l">健康标签</th><th class="r">销售额</th><th class="r">占比</th><th class="l">SABC</th><th class="r">销量</th><th class="r">单店日均销量</th><th class="r">覆盖店数</th></tr><tr><td class="l">爆汁肠仔杂粮包</td><td class="l">法欧式</td><td class="l">谷物/有机</td><td class="r">¥135,834</td><td class="r">1.15%</td><td class="l">S16</td><td class="r">10,793</td><td class="r">7.7</td><td class="r">6</td></tr><tr><td class="l">猪柳芝士煎蛋三明治</td><td class="l">三明治</td><td class="l">轻食/主食</td><td class="r">¥77,271</td><td class="r">0.65%</td><td class="l">S35</td><td class="r">6,585</td><td class="r">11.3</td><td class="r">5</td></tr><tr><td class="l">姜黄奇亚籽欧包（无糖无油）</td><td class="l">法欧式</td><td class="l">健康标签</td><td class="r">¥75,273</td><td class="r">0.64%</td><td class="l">S37</td><td class="r">5,933</td><td class="r">6.4</td><td class="r">8</td></tr><tr><td class="l">全麦吐司（无糖）</td><td class="l">吐司</td><td class="l">健康标签/谷物/有机</td><td class="r">¥68,677</td><td class="r">0.58%</td><td class="l">S40</td><td class="r">4,823</td><td class="r">7.9</td><td class="r">4</td></tr><tr><td class="l">多汁猪扒杂粮包</td><td class="l">法欧式</td><td class="l">谷物/有机</td><td class="r">¥65,975</td><td class="r">0.56%</td><td class="l">S42</td><td class="r">4,557</td><td class="r">5.3</td><td class="r">4</td></tr><tr><td class="l">黑麦芽软谷物裸麦酸种欧包（无糖无油）</td><td class="l">法欧式</td><td class="l">健康标签</td><td class="r">¥63,647</td><td class="r">0.54%</td><td class="l">A2</td><td class="r">4,635</td><td class="r">3.8</td><td class="r">8</td></tr><tr><td class="l">谷物吐司（无糖）</td><td class="l">吐司</td><td class="l">健康标签</td><td class="r">¥56,871</td><td class="r">0.48%</td><td class="l">A4</td><td class="r">3,954</td><td class="r">6.5</td><td class="r">7</td></tr><tr><td class="l">日式低糖红豆包</td><td class="l">调理面包</td><td class="l">健康标签</td><td class="r">¥53,298</td><td class="r">0.45%</td><td class="l">A7</td><td class="r">6,506</td><td class="r">8.3</td><td class="r">6</td></tr><tr><td class="l">岩烧乳酪肉松三明治（N）</td><td class="l">三明治</td><td class="l">轻食/主食</td><td class="r">¥53,194</td><td class="r">0.45%</td><td class="l">A8</td><td class="r">4,894</td><td class="r">6.6</td><td class="r">7</td></tr><tr><td class="l">猪柳芝士三明治</td><td class="l">三明治</td><td class="l">轻食/主食</td><td class="r">¥52,856</td><td class="r">0.45%</td><td class="l">A9</td><td class="r">5,050</td><td class="r">7.1</td><td class="r">7</td></tr><tr><td class="l">黑芝麻核桃杂粮包</td><td class="l">法欧式</td><td class="l">谷物/有机</td><td class="r">¥50,795</td><td class="r">0.43%</td><td class="l">A19</td><td class="r">5,864</td><td class="r">9.9</td><td class="r">8</td></tr><tr><td class="l">全麦核桃小餐包－4个装</td><td class="l">吐司</td><td class="l">谷物/有机</td><td class="r">¥50,603</td><td class="r">0.43%</td><td class="l">A21</td><td class="r">4,137</td><td class="r">6.8</td><td class="r">6</td></tr></table><h4>上海：健康产品销售额 TOP12（含统一 SABC 等级）</h4><table class="health-table"><tr><th class="l">产品</th><th class="l">小类</th><th class="l">健康标签</th><th class="r">销售额</th><th class="r">占比</th><th class="l">SABC</th><th class="r">销量</th><th class="r">单店日均销量</th><th class="r">覆盖店数</th></tr><tr><td class="l">手打米面包（原味）</td><td class="l">法欧式</td><td class="l">轻食/主食</td><td class="r">¥169,277</td><td class="r">2.01%</td><td class="l">S8</td><td class="r">14,696</td><td class="r">22.4</td><td class="r">2</td></tr><tr><td class="l">厚制肉饼贝果堡</td><td class="l">三明治</td><td class="l">轻食/主食</td><td class="r">¥118,920</td><td class="r">1.41%</td><td class="l">S15</td><td class="r">4,935</td><td class="r">9.0</td><td class="r">2</td></tr><tr><td class="l">全麦核桃吐司（5片装）</td><td class="l">吐司</td><td class="l">谷物/有机</td><td class="r">¥104,613</td><td class="r">1.24%</td><td class="l">S22</td><td class="r">6,394</td><td class="r">9.1</td><td class="r">2</td></tr><tr><td class="l">杂粮核桃(半个)</td><td class="l">法欧式</td><td class="l">谷物/有机</td><td class="r">¥100,027</td><td class="r">1.19%</td><td class="l">S25</td><td class="r">8,179</td><td class="r">13.3</td><td class="r">2</td></tr><tr><td class="l">手打米面包（抹茶红豆味）</td><td class="l">法欧式</td><td class="l">轻食/主食</td><td class="r">¥99,193</td><td class="r">1.18%</td><td class="l">S26</td><td class="r">8,136</td><td class="r">23.7</td><td class="r">2</td></tr><tr><td class="l">猪柳芝士吐司三明治</td><td class="l">三明治</td><td class="l">轻食/主食</td><td class="r">¥75,815</td><td class="r">0.90%</td><td class="l">A8</td><td class="r">5,645</td><td class="r">19.3</td><td class="r">2</td></tr><tr><td class="l">意式肉酱恰巴塔</td><td class="l">法欧式</td><td class="l">轻食/主食</td><td class="r">¥64,681</td><td class="r">0.77%</td><td class="l">A10</td><td class="r">5,242</td><td class="r">9.1</td><td class="r">2</td></tr><tr><td class="l">米大鼓（低糖南瓜）</td><td class="l">法欧式</td><td class="l">健康标签</td><td class="r">¥57,855</td><td class="r">0.69%</td><td class="l">A17</td><td class="r">4,971</td><td class="r">12.2</td><td class="r">2</td></tr><tr><td class="l">芝士贝果圈</td><td class="l">法欧式</td><td class="l">轻食/主食</td><td class="r">¥54,622</td><td class="r">0.65%</td><td class="l">A22</td><td class="r">3,984</td><td class="r">10.9</td><td class="r">2</td></tr><tr><td class="l">杂粮核桃(整个)</td><td class="l">法欧式</td><td class="l">谷物/有机</td><td class="r">¥52,865</td><td class="r">0.63%</td><td class="l">A23</td><td class="r">2,299</td><td class="r">3.7</td><td class="r">2</td></tr><tr><td class="l">蒜香芝士恰巴塔</td><td class="l">法欧式</td><td class="l">轻食/主食</td><td class="r">¥50,348</td><td class="r">0.60%</td><td class="l">A25</td><td class="r">3,941</td><td class="r">7.9</td><td class="r">2</td></tr><tr><td class="l">贝果（原味）</td><td class="l">法欧式</td><td class="l">轻食/主食</td><td class="r">¥29,531</td><td class="r">0.35%</td><td class="l">B18</td><td class="r">2,469</td><td class="r">6.3</td><td class="r">2</td></tr></table><div class="note">SABC 是产品在全城销售中的统一销售等级（按 2026 年累计实收降序：累计占比≤50% 为 S、≤75% 为 A、≤90% 为 B、其余为 C）；与健康分组无关，健康产品在 S/A 档已有分布。健康标签按产品名识别，仅表示产品沟通方向，不等于配方或法规认证；占比分母为各城市零售产品销售额。</div><div class="note mkt-aid" data-mkt-aid="1"><span class="tag lav">月报记录</span>健康概念需配口味、价格、规格：佳庆老字号联名 35 元两盒 7 天售 170 盒，比有机饼干更受欢迎；月报判断单纯“有机/健康/清洁标签”不易激发兴趣，需要有品牌背书与价格理由。深圳 4 寸半糖蛋糕 48 元尝鲜执行 112 次，小规格比 6/8 寸更容易起量；米面包、热食堡、小规格半糖蛋糕都同时具备口味、价格和场景。</div></div><div class="card" style="margin-top:12px">
+<h3>HPP 果蔬汁：第三方健康品合作试验（销售不理想）</h3>
+<div class="grid g4">
+<div class="mini"><b>58 天销量</b>777 瓶；阳光金 418、星光紫 359</div>
+<div class="mini"><b>销售实收</b>¥19,236.96；占两店同期约 1.45%</div>
+<div class="mini"><b>连带表现</b>含新品订单 AC ¥65.74，约为门店 AC 的 1.98 倍，但样本小且活动依赖高</div>
+<div class="mini"><b>毛利警报</b>销售毛利率 42.0%；含试吃后 27.4%，不支持直接复制</div>
+</div>
+<div class="table-scroll"><table style="margin-top:10px"><tr><th class="l">观察</th><th class="l">银豹 POS 证据</th><th class="l">管理动作</th></tr>
+<tr><td class="l">活动是主通路</td><td class="l">活动 498 瓶（64%）；45 元两瓶套餐 405 瓶（52%）</td><td class="l">活动保留为获客工具，但同步追踪活动后 7/14/30 天原价承接</td></tr>
+<tr><td class="l">原价接受度有分化</td><td class="l">非悠饭客户原价 219/435 瓶约 50%；悠饭客户原价仅 16%</td><td class="l">不要用同一折扣覆盖办公团餐与普通零售</td></tr>
+<tr><td class="l">瑞金问题在试吃</td><td class="l">瑞金试吃 95 瓶 / 销售 143 瓶，约 66%；试吃后毛利率约 1.7%</td><td class="l">试吃先收紧到 15% 以内，按日记录试吃转化</td></tr>
+<tr><td class="l">整体销售不理想</td><td class="l">58 天 777 瓶；活动 64%，试吃 25%；瑞金试吃约占该店销量 66%</td><td class="l">作为健康品尝试结案；不进入公司自研新品复制清单</td></tr>
+<tr><td class="l">周末场景未建立</td><td class="l">工作日日均约 15 瓶，周末约 8 瓶；悠饭周末为 0</td><td class="l">若继续合作，必须改成小规模、低试吃、明确退出条件</td></tr>
+</table></div>
+<div class="note">库存出现负数是入库单补录导致的账面问题，10-31 两店盘点账实相符；不要把该现象直接当成真实缺货率。</div>
+</div><div class="card" style="margin-top:12px"><h3>除了健康趋势，还能放进董事会讨论的数据亮点</h3><ul><li><b>新品贡献：</b>2026 年首销新品贡献全司零售产品销售额 <b>20.8%</b>（¥4.203m）；深圳 22.2%、上海 18.7%。新品已占五分之一的基本盘。</li><li><b>爆品家族：</b>迪拜巧克力软曲奇系列（含2粒装/4粒礼盒）两地合计 <b>¥0.66m</b>，占 3.2%（深圳 4.4%/上海 1.6%），是年度最明确的单品级爆发。</li><li>简餐占比从 2025 年 5.7% 升到 2026 年 9.3%（+3.6pp），西点 20.3%→22.4%（+2.0pp），面包 51.3%→47.6%（-3.7pp）；产品结构在从纯烘焙向“餐食+西点”迁移（两年门店池不同，含新店结构影响）。</li><li>上海 TOP10 产品集中度 26.0%，高于深圳 19.8%；上海更依赖经典可颂、热狗和可颂类大单品，深圳新品与长尾更分散。</li><li>时段机会：早餐单数占比 30.2% 但 AC 仅 ¥25.2；午餐 AC ¥37.6 最高；下午茶西点占比 25.0% 最高；晚餐销售占比 26.4% 最高但偏面包带走。不同时段需要不同的产品和排产。</li><li>会员/社区活动 ROAS 5.38，高于平台外卖 1.80；新品推广 ROAS 4.46。会员经营和产品推广比单纯平台让利更值得保留。</li></ul></div></section>
+<section class="section" id="s4"><div class="section-title"><span class="no">04</span><h2>时段、排产与品类联动（分城市）</h2></div><h4>深圳 · 时段关键指标</h4><div class="grid g4"><div class="card kpi"><div class="label">早餐 · 单数占比</div><div class="value">27.7%</div><div class="note">销售占比 21.8% · 客单价 ¥26.8</div></div><div class="card kpi"><div class="label">午餐 · 客单价</div><div class="value">¥40.9</div><div class="note">销售占比 16.7% · 单数占比 13.8%</div></div><div class="card kpi"><div class="label">晚餐 · 销售占比</div><div class="value">24.1%</div><div class="note">客单价 ¥34.0 · 单数占比 24.0%</div></div><div class="card kpi"><div class="label">下午茶 · 西点占比</div><div class="value">29.6%</div><div class="note">下午茶销售占比 24.8% · 客单价 ¥39.3</div></div></div><div class="card" style="margin-top:12px"><h3>深圳 · 时段结构、排产与营销</h3><div class="grid g2"><div><h4>时段销售结构</h4><div class="table-scroll"><table class="slot-table"><tr><th class="l">时段</th><th class="r">销售实收</th><th class="r">销售占比</th><th class="r">单数</th><th class="r">单数占比</th><th class="r">客单价</th></tr><tr><td class="l">早餐（07–10）</td><td class="r">¥2.592m</td><td class="r">21.8%</td><td class="r">96,820</td><td class="r">27.7%</td><td class="r">¥26.8</td></tr><tr><td class="l">午餐（11–13）</td><td class="r">¥1.979m</td><td class="r">16.7%</td><td class="r">48,369</td><td class="r">13.8%</td><td class="r">¥40.9</td></tr><tr><td class="l">下午茶（14–16）</td><td class="r">¥2.941m</td><td class="r">24.8%</td><td class="r">74,781</td><td class="r">21.4%</td><td class="r">¥39.3</td></tr><tr><td class="l">晚餐（17–19）</td><td class="r">¥2.863m</td><td class="r">24.1%</td><td class="r">84,140</td><td class="r">24.0%</td><td class="r">¥34.0</td></tr><tr><td class="l">晚上（20–22）</td><td class="r">¥1.443m</td><td class="r">12.2%</td><td class="r">43,401</td><td class="r">12.4%</td><td class="r">¥33.3</td></tr><tr><td class="l">其他（23–07）</td><td class="r">¥51,943</td><td class="r">0.4%</td><td class="r">2,456</td><td class="r">0.7%</td><td class="r">¥21.1</td></tr><tr class="total"><td class="l">合计</td><td class="r">¥11.871m</td><td class="r">100.0%</td><td class="r">349,967</td><td class="r">100.0%</td><td class="r">¥33.9</td></tr></table></div></div><div><h4>时段 × 大类结构</h4><div class="table-scroll"><table class="slot-cat-table"><tr><th class="l">时段</th><th class="r">面包</th><th class="r">西点</th><th class="r">饮品</th><th class="r">简餐</th><th class="r">中点</th><th class="r">OEM</th><th class="r">其他</th><th class="r">合计</th></tr><tr><td class="l">早餐（07–10）</td><td class="r">46.1%</td><td class="r">19.5%</td><td class="r">10.9%</td><td class="r">13.3%</td><td class="r">6.1%</td><td class="r">3.8%</td><td class="r">0.3%</td><td class="r">100.0%</td></tr><tr><td class="l">午餐（11–13）</td><td class="r">34.8%</td><td class="r">25.5%</td><td class="r">11.9%</td><td class="r">19.3%</td><td class="r">5.2%</td><td class="r">3.1%</td><td class="r">0.2%</td><td class="r">100.0%</td></tr><tr><td class="l">下午茶（14–16）</td><td class="r">41.4%</td><td class="r">29.6%</td><td class="r">11.8%</td><td class="r">7.5%</td><td class="r">6.1%</td><td class="r">3.5%</td><td class="r">0.2%</td><td class="r">100.0%</td></tr><tr><td class="l">晚餐（17–19）</td><td class="r">44.7%</td><td class="r">30.5%</td><td class="r">5.4%</td><td class="r">10.1%</td><td class="r">5.8%</td><td class="r">3.4%</td><td class="r">0.2%</td><td class="r">100.0%</td></tr><tr><td class="l">晚上（20–22）</td><td class="r">48.2%</td><td class="r">32.7%</td><td class="r">4.0%</td><td class="r">6.1%</td><td class="r">5.6%</td><td class="r">3.1%</td><td class="r">0.2%</td><td class="r">100.0%</td></tr><tr><td class="l">其他（23–07）</td><td class="r">53.6%</td><td class="r">20.1%</td><td class="r">2.0%</td><td class="r">13.3%</td><td class="r">8.2%</td><td class="r">2.8%</td><td class="r">0.0%</td><td class="r">100.0%</td></tr><tr class="total"><td class="l">平均</td><td class="r">43.0%</td><td class="r">27.3%</td><td class="r">9.1%</td><td class="r">11.2%</td><td class="r">5.8%</td><td class="r">3.4%</td><td class="r">0.2%</td><td class="r">100.0%</td></tr></table></div></div></div><h4>时段运营建议</h4><div class="table-scroll"><table class="slot-action-table"><tr><th class="l">时段</th><th class="l">提升销售 / 客单价</th><th class="l">营销活动利用</th></tr><tr><td class="l">早餐（07–10）</td><td class="l">早餐单数高但客单最低：设“面包/三明治+咖啡/牛奶”早餐套餐，优先提客单，不宜再用降价。</td><td class="l">保留 16/20 元早餐引流，但限早餐时段；用会员日和社区活动替代全时段折扣。</td></tr><tr><td class="l">午餐（11–13）</td><td class="l">午餐客单最高：主推“简餐+饮品”套餐；扩大三明治、轻食陈列，提高连带。</td><td class="l">午餐套餐已有量：扩大工作日午餐套餐与企业/写字楼预订，不把优惠扩散到全店。</td></tr><tr><td class="l">下午茶（14–16）</td><td class="l">西点占比高、饮品偏弱：做“西点+咖啡/茶”组合，提升客单与连带。</td><td class="l">下午茶活动已有小额测试：继续做甜点+饮品组合，先控制折扣力度再扩量。</td></tr><tr><td class="l">晚餐（17–19）</td><td class="l">晚餐偏带走：推家庭装/组合装提升客单；晚市简餐占比高于上海，可保留轻食陈列。</td><td class="l">晚餐/夜宵活动 ROAS 一般：减少折让，改为正价面包/西点组合销售。</td></tr><tr><td class="l">晚上（20–22）</td><td class="l">晚间以带走和临期组合为主：设晚间组合价、优先清掉报损风险品。</td><td class="l">晚间折扣只覆盖临期风险 SKU，不全店打折；同时记录售罄率和报损率。</td></tr></table><div class="note slot-prod-summary market-report-slot-note"><b>排产小结：</b>早餐前置备货面包/吐司/三明治与饮品；午市集中出简餐、三明治、恰巴塔；下午茶前补西点/小蛋糕；晚餐前补面包/西点并减少简餐备货；晚间停止大炉补烤、按余量清货。具体排产需按当日客流、库存和报损动态调整。 <span class="tag lav">月报记录</span>市场部 11 月月报（深圳 9 店）的日均实收时段占比为：午餐 26.8%、下午茶 23.4%、晚餐 22.0%、早餐 16.1%、晚上 11.4%。与上表 8 店全年口径趋势一致，比例差异来自单月、店数与口径不同；月报侧的动作包括早餐三明治、午餐恰巴塔/三明治和下午茶西点+饮品组合。</div></div><div class="note">时段定义：早餐 07–10 / 午餐 11–13 / 下午茶 14–16 / 晚餐 17–19 / 晚上 20–22 / 其他 23–07；营销活动表无时间字段，营销×时段按活动名称归类，仅作方向参考。</div></div><h4 style="margin-top:24px">上海 · 时段关键指标</h4><div class="grid g4"><div class="card kpi"><div class="label">早餐 · 单数占比</div><div class="value">33.6%</div><div class="note">销售占比 24.6% · 客单价 ¥23.5</div></div><div class="card kpi"><div class="label">午餐 · 客单价</div><div class="value">¥34.3</div><div class="note">销售占比 18.7% · 单数占比 17.5%</div></div><div class="card kpi"><div class="label">晚餐 · 销售占比</div><div class="value">29.6%</div><div class="note">客单价 ¥38.8 · 单数占比 24.5%</div></div><div class="card kpi"><div class="label">下午茶 · 西点占比</div><div class="value">17.1%</div><div class="note">下午茶销售占比 20.1% · 客单价 ¥33.5</div></div></div><div class="card" style="margin-top:12px"><h3>上海 · 时段结构、排产与营销</h3><div class="grid g2"><div><h4>时段销售结构</h4><div class="table-scroll"><table class="slot-table"><tr><th class="l">时段</th><th class="r">销售实收</th><th class="r">销售占比</th><th class="r">单数</th><th class="r">单数占比</th><th class="r">客单价</th></tr><tr><td class="l">早餐（07–10）</td><td class="r">¥2.119m</td><td class="r">24.6%</td><td class="r">90,280</td><td class="r">33.6%</td><td class="r">¥23.5</td></tr><tr><td class="l">午餐（11–13）</td><td class="r">¥1.609m</td><td class="r">18.7%</td><td class="r">46,961</td><td class="r">17.5%</td><td class="r">¥34.3</td></tr><tr><td class="l">下午茶（14–16）</td><td class="r">¥1.733m</td><td class="r">20.1%</td><td class="r">51,797</td><td class="r">19.3%</td><td class="r">¥33.5</td></tr><tr><td class="l">晚餐（17–19）</td><td class="r">¥2.552m</td><td class="r">29.6%</td><td class="r">65,819</td><td class="r">24.5%</td><td class="r">¥38.8</td></tr><tr><td class="l">晚上（20–22）</td><td class="r">¥612,247</td><td class="r">7.1%</td><td class="r">13,767</td><td class="r">5.1%</td><td class="r">¥44.5</td></tr><tr><td class="l">其他（23–07）</td><td class="r">¥282</td><td class="r">0.0%</td><td class="r">14</td><td class="r">0.0%</td><td class="r">¥20.1</td></tr><tr class="total"><td class="l">合计</td><td class="r">¥8.626m</td><td class="r">100.0%</td><td class="r">268,638</td><td class="r">100.0%</td><td class="r">¥32.1</td></tr></table></div></div><div><h4>时段 × 大类结构</h4><div class="table-scroll"><table class="slot-cat-table"><tr><th class="l">时段</th><th class="r">面包</th><th class="r">西点</th><th class="r">饮品</th><th class="r">简餐</th><th class="r">中点</th><th class="r">OEM</th><th class="r">其他</th><th class="r">合计</th></tr><tr><td class="l">早餐（07–10）</td><td class="r">55.0%</td><td class="r">7.7%</td><td class="r">15.3%</td><td class="r">6.4%</td><td class="r">3.6%</td><td class="r">2.3%</td><td class="r">9.8%</td><td class="r">100.0%</td></tr><tr><td class="l">午餐（11–13）</td><td class="r">51.7%</td><td class="r">14.9%</td><td class="r">8.7%</td><td class="r">7.5%</td><td class="r">5.9%</td><td class="r">5.3%</td><td class="r">6.0%</td><td class="r">100.0%</td></tr><tr><td class="l">下午茶（14–16）</td><td class="r">52.8%</td><td class="r">17.1%</td><td class="r">6.8%</td><td class="r">5.1%</td><td class="r">6.7%</td><td class="r">5.3%</td><td class="r">6.1%</td><td class="r">100.0%</td></tr><tr><td class="l">晚餐（17–19）</td><td class="r">48.2%</td><td class="r">18.8%</td><td class="r">2.1%</td><td class="r">7.3%</td><td class="r">8.1%</td><td class="r">10.6%</td><td class="r">4.9%</td><td class="r">100.0%</td></tr><tr><td class="l">晚上（20–22）</td><td class="r">47.4%</td><td class="r">19.3%</td><td class="r">1.7%</td><td class="r">5.2%</td><td class="r">9.3%</td><td class="r">12.4%</td><td class="r">4.7%</td><td class="r">100.0%</td></tr><tr><td class="l">其他（23–07）</td><td class="r">31.0%</td><td class="r">0.0%</td><td class="r">49.0%</td><td class="r">0.0%</td><td class="r">12.4%</td><td class="r">0.0%</td><td class="r">7.6%</td><td class="r">100.0%</td></tr><tr class="total"><td class="l">平均</td><td class="r">51.4%</td><td class="r">15.0%</td><td class="r">7.5%</td><td class="r">6.5%</td><td class="r">6.4%</td><td class="r">6.6%</td><td class="r">6.5%</td><td class="r">100.0%</td></tr></table></div></div></div><h4>时段运营建议</h4><div class="table-scroll"><table class="slot-action-table"><tr><th class="l">时段</th><th class="l">提升销售 / 客单价</th><th class="l">营销活动利用</th></tr><tr><td class="l">早餐（07–10）</td><td class="l">早餐客单偏低：推“面包+饮品”早餐组合，增加饮品和小食连带。</td><td class="l">早餐/早午餐是上海最大活动组：保留早餐套餐，但改为组合升级，减少直接降价。</td></tr><tr><td class="l">午餐（11–13）</td><td class="l">午餐 AC 高于早餐：推“简餐+饮品”套餐；上海可增加三明治/恰巴塔 SKU 与试吃。</td><td class="l">上海午餐套餐活动规模还小、ROAS 较高：先试点工作日午餐套餐与写字楼团餐。</td></tr><tr><td class="l">下午茶（14–16）</td><td class="l">把下午茶从“买面包”转成“甜点+饮品”组合，优先推咖啡/茶与西点搭配。</td><td class="l">银豹活动表未见上海下午茶活动记录；先核对市场部计划，再试点甜点+饮品组合。</td></tr><tr><td class="l">晚餐（17–19）</td><td class="l">晚餐 AC 较高：主推正价面包/西点组合与礼赠装；不要用晚餐时段继续放折扣。</td><td class="l">上海晚餐/夜宵活动 ROAS 偏低：减少折让，改为正价套餐和企业订单。</td></tr><tr><td class="l">晚上（20–22）</td><td class="l">晚间以临期组合与带走装为主，目标降低报损而非追销售额。</td><td class="l">晚间折扣只用于临期风险 SKU；执行前设报损/售罄门槛，避免变成常规低价。</td></tr></table><div class="note slot-prod-summary market-report-slot-note"><b>排产小结：</b>早餐前置备货面包/吐司/三明治与饮品；午市集中出简餐、三明治、恰巴塔；下午茶前补西点/小蛋糕；晚餐前补面包/西点并减少简餐备货；晚间停止大炉补烤、按余量清货。具体排产需按当日客流、库存和报损动态调整。 <span class="tag lav">月报记录</span>市场部月报侧证据：1 月瑞金翻新后下午茶降幅最大；3 月外卖午餐 +29 单、晚餐 +31 单；6–7 月陆家嘴早餐日单量连续提升（+12/+14 单/日）；5–12 月持续推春夏冰饮、Gelato、暖饮和早餐套餐。时段机会在计划侧已有动作，缺的是可追踪的活动键位和产出归因。</div></div><div class="note">时段定义：早餐 07–10 / 午餐 11–13 / 下午茶 14–16 / 晚餐 17–19 / 晚上 20–22 / 其他 23–07；营销活动表无时间字段，营销×时段按活动名称归类，仅作方向参考。</div></div></section><section class="section" id="s5"><div class="section-title"><span class="no">05</span><h2>营销与品牌（分城市）：活动结构和让利强度不一样</h2></div>
+<div class="card"><h3>活动整体（分城市）</h3><div class="table-scroll"><table class="mkt-city-table"><tr><th class="l">城市</th><th class="r">活动名称数</th><th class="r">活动实收</th><th class="r">活动实收占本城零售销售</th><th class="r">折让</th><th class="r">折扣率</th><th class="r">ROAS</th></tr><tr><td class="l">深圳</td><td class="r">245</td><td class="r">¥5.333m</td><td class="r">44.9%</td><td class="r">¥2.892m</td><td class="r">64.8%</td><td class="r">1.84</td></tr><tr><td class="l">上海</td><td class="r">89</td><td class="r">¥1.683m</td><td class="r">19.5%</td><td class="r">¥1.141m</td><td class="r">59.6%</td><td class="r">1.48</td></tr></table></div><div class="note">活动实收 ÷ 零售销售为简化对照；一单可命中多个活动，不能跨活动简单相加；折扣率 = 实收 ÷（实收+折让）；ROAS = 实收 ÷ 折让。</div></div><div class="card" style="margin-top:12px"><h3>全年活动分组（分城市，各自列本城实际活动）</h3><h4>深圳</h4><div class="table-scroll"><table class="mkt-group-city-table"><tr><th class="l">类型</th><th class="l">代表活动（本城）</th><th class="r">活动实收</th><th class="r">实收占比</th><th class="r">ROAS</th><th class="l">经营含义</th></tr><tr><td class="l">平台外卖</td><td class="l">外卖折扣、美团团购券、（美团团购）经典菠萝包套餐</td><td class="r">¥2.793m</td><td class="r">52.4%</td><td class="r">1.85</td><td class="l">贡献最大但让利重；需扣平台佣金和配送后再看贡献。</td></tr><tr><td class="l">其他/常规折扣</td><td class="l">腾讯券、积分抵扣现金、彩针甜甜圈2个装</td><td class="r">¥1.336m</td><td class="r">25.1%</td><td class="r">1.54</td><td class="l">常规促销；与毛利一起看。</td></tr><tr><td class="l">会员/社区</td><td class="l">“面包储蓄卡”周三会员日、（入会有礼）8.8折券、（入会有礼）9折券</td><td class="r">¥487,293</td><td class="r">9.1%</td><td class="r">5.38</td><td class="l">ROAS 高；会员与社区触点值得保留，扩大规模而非加折扣。</td></tr><tr><td class="l">早餐/早午餐</td><td class="l">（顺丰团餐）三星20.4早餐、5元早餐饮品、活力早餐</td><td class="r">¥257,483</td><td class="r">4.8%</td><td class="r">1.23</td><td class="l">早餐是高频入口；适合做套餐提客单，不宜全时段降价。</td></tr><tr><td class="l">午餐/套餐</td><td class="l">超值人气单人餐、轻食能量碗单人餐、超值工作日午餐</td><td class="r">¥175,134</td><td class="r">3.3%</td><td class="r">1.99</td><td class="l">工作日午餐抓手；适合与写字楼/团餐预订结合。</td></tr><tr><td class="l">套餐/组合</td><td class="l">随心选双人套餐、轻食简餐65折套餐、饱腹低脂能量碗套餐</td><td class="r">¥109,701</td><td class="r">2.1%</td><td class="r">2.02</td><td class="l">适合午餐/下午茶承接，提升客单价。</td></tr><tr><td class="l">晚餐/夜宵</td><td class="l">（顺丰团餐）智元12.75宵夜、（顺丰团餐）智元17宵夜、（顺丰团餐）智元4.25元宵夜饮品3选1</td><td class="r">¥72,624</td><td class="r">1.4%</td><td class="r">1.51</td><td class="l">ROAS 偏低；减少折让，改做正价组合。</td></tr><tr><td class="l">新品推广</td><td class="l">云朵舒芙蕾蛋糕（2个装）上新推广价19元、新品4寸蛋糕尝鲜价、（抖音团购）【新品法软】乳酪包2选1</td><td class="r">¥62,685</td><td class="r">1.2%</td><td class="r">4.43</td><td class="l">适合做新品曝光与尝鲜；规模仍小。</td></tr><tr><td class="l">下午茶/茶饮</td><td class="l">茶饮两杯减5元、【新饮促销】元气果茶任选2杯立减5元、（美团团购）有料可颂&amp;冻柠茶</td><td class="r">¥37,669</td><td class="r">0.7%</td><td class="r">2.57</td><td class="l">下午茶场景仍偏弱；可做西点+饮品组合。</td></tr><tr><td class="l">团餐/企业</td><td class="l">智元试餐85折</td><td class="r">¥1,612</td><td class="r">0.0%</td><td class="r">5.67</td><td class="l">规模小但可作大客户样本；需单列净毛利。</td></tr><tr class="total"><td class="l">合计</td><td class="l">—</td><td class="r">¥5.333m</td><td class="r">100.0%</td><td class="r">1.84</td><td class="l">全城活动合计</td></tr></table></div><h4>上海</h4><div class="table-scroll"><table class="mkt-group-city-table"><tr><th class="l">类型</th><th class="l">代表活动（本城）</th><th class="r">活动实收</th><th class="r">实收占比</th><th class="r">ROAS</th><th class="l">经营含义</th></tr><tr><td class="l">早餐/早午餐</td><td class="l">16元早餐、20元早餐、【早餐套餐】任选现烤面包/三明治+饮品5.5折</td><td class="r">¥622,783</td><td class="r">37.0%</td><td class="r">1.38</td><td class="l">早餐是高频入口；适合做套餐提客单，不宜全时段降价。</td></tr><tr><td class="l">其他/常规折扣</td><td class="l">甜甜圈盒、积分抵扣现金、【经典招牌】百吃不厌</td><td class="r">¥485,416</td><td class="r">28.8%</td><td class="r">1.44</td><td class="l">常规促销；与毛利一起看。</td></tr><tr><td class="l">平台外卖</td><td class="l">外卖折扣、美团团购券、（美团团购）迪拜巧克力软曲奇买三增一</td><td class="r">¥317,727</td><td class="r">18.9%</td><td class="r">1.46</td><td class="l">贡献最大但让利重；需扣平台佣金和配送后再看贡献。</td></tr><tr><td class="l">套餐/组合</td><td class="l">【烘焙餐食套餐】三明治+果昔/咖啡、超能法棍堡套餐、能量贝果堡套餐</td><td class="r">¥129,207</td><td class="r">7.7%</td><td class="r">3.89</td><td class="l">适合午餐/下午茶承接，提升客单价。</td></tr><tr><td class="l">晚餐/夜宵</td><td class="l">晚间30元三个面包&amp;酸奶</td><td class="r">¥109,830</td><td class="r">6.5%</td><td class="r">1.14</td><td class="l">ROAS 偏低；减少折让，改做正价组合。</td></tr><tr><td class="l">会员/社区</td><td class="l">会员折扣、会员价、会员日（周日）全场9折、会员日全场8.8折</td><td class="r">¥13,112</td><td class="r">0.8%</td><td class="r">5.60</td><td class="l">ROAS 高；会员与社区触点值得保留，扩大规模而非加折扣。</td></tr><tr><td class="l">午餐/套餐</td><td class="l">[重磅吃堡】堡饱三明治+饮品+花酥塔单人餐、【健康轻食】酸奶果昔4选1单人餐、【独家钜惠】贝果三明治2选1+咖啡单人餐</td><td class="r">¥4,440</td><td class="r">0.3%</td><td class="r">2.97</td><td class="l">工作日午餐抓手；适合与写字楼/团餐预订结合。</td></tr><tr><td class="l">新品推广</td><td class="l">新品饮料限时尝鲜价</td><td class="r">¥837</td><td class="r">0.0%</td><td class="r">7.33</td><td class="l">适合做新品曝光与尝鲜；规模仍小。</td></tr><tr><td class="l">下午茶/茶饮</td><td class="l">银豹活动表无记录</td><td class="r">—</td><td class="r">—</td><td class="r">—</td><td class="l">不能据此判断未设置活动；是否设置/参与需与市场部活动计划核对</td></tr><tr><td class="l">团餐/企业</td><td class="l">银豹活动表无记录</td><td class="r">—</td><td class="r">—</td><td class="r">—</td><td class="l">不能据此判断未设置活动；是否设置/参与需与市场部活动计划核对</td></tr><tr class="total"><td class="l">合计</td><td class="l">—</td><td class="r">¥1.683m</td><td class="r">100.0%</td><td class="r">1.48</td><td class="l">全城活动合计</td></tr></table></div><div class="note">活动分组按活动名称归类；代表活动取该城该组活动实收前3名（串名为该活动实收）；部分活动同时带有平台、套餐或会员属性；金额使用营销活动表口径，不与渠道表直接相加。 银豹活动表是后置结果：某组无实收只代表活动表/核销无记录，不能据此判断未设置活动，前置计划需与市场部核对。 实收占比 = 该组活动实收 ÷ 本城活动实收合计；与「活动实收占本城零售销售」的分母不同。</div></div><div class="grid g2" style="margin-top:12px"><div class="card"><h3>深圳：值得保留和需要核验</h3><ul><li>活动实收 ¥5.333m，占本城零售销售 44.9%（上海 19.5%），ROAS 1.84；看本城占比，绝对规模受城市体量与店数影响，深圳对活动的依赖度更高。</li><li>会员/社区 ROAS 5.38，新品推广 ROAS 4.43，午餐/套餐 ROAS 1.99；这些比平台外卖 ROAS 1.85 更值得保留。</li><li>平台外卖实收 ¥2.793m，是最大单项，但需扣佣金/配送后再判断贡献；早餐/早午餐实收 ¥257k、ROAS 1.23。</li><li>下午茶/茶饮活动实收 ¥37.7k、ROAS 2.57，渗透仍低，有组合空间。</li></ul></div><div class="card"><h3>上海：值得保留和需要核验</h3><ul><li>活动实收 ¥1.683m，占本城零售销售 19.5%（深圳 44.9%），ROAS 1.48；活动依赖度低于深圳，但早餐/早午餐是该城最大活动组。</li><li>早餐/早午餐实收 ¥623k（该城第一大组）、ROAS 1.38；早餐活动是上海的主要活动抓手。</li><li>套餐/组合 ROAS 3.89、会员/社区 ROAS 5.60；但会员/社区实收仅 ¥13.1k，规模还小。</li><li><b>市场部月报核对：</b>上海有饮品/下午茶动作，月报记录了春夏冰饮 8.8 折、陆家嘴 Gelato 组合 27.9 元、瑞金满 49 赠饮料、8 月全场饮品第二杯半价、10–11 月满 39 赠暖饮等；但银豹活动表几乎未记录对应活动实收，需核对活动键位与核销口径，不能把“无记录”理解为“无活动”。另：8 月瑞金阶梯折扣覆盖 TC 42%，但 TC 仅 +100 多单、AC -6.6%，纯折扣对客流拉动有限（详见下方月报核对卡）。</li></ul></div></div><div class="card" style="margin-top:12px">
+<h3>市场部月报 × 银豹：核对后的 5 条结论</h3>
+<ul>
+<li><b>上海下午茶/饮品活动有记录，但未落到银豹活动表。</b>月报记录或计划了春夏冰饮尝鲜 8.8 折（5 月）、陆家嘴 Gelato 组合 27.9 元（6–7 月）、瑞金满 49 赠饮料、8 月全场饮品第二杯半价、10–11 月满 39 赠暖饮等；但银豹活动表几乎没有对应活动实收。这说明活动键位/核销规则没有落到营销活动表，或实收被并入其他折扣。2027 年应统一活动键位与核算口径，不能把“POS 无记录”写成“没有活动”。</li>
+<li><b>纯折扣的拉动边界已经很清楚。</b>上海瑞金 8 月阶梯折扣 7.5–9 折覆盖 2,035 单、占 TC 42%，但 TC 环比仅 +100 多单、AC 反降 6.6%；11 月满 39 赠暖饮覆盖 794 单（占单量 2.8%），陆家嘴 AC +7.5%、瑞金 +2.0%。与银豹上海 ROAS 1.48 相互印证：2027 年减少全场深折，改用满赠、套餐、会员复购券和场景组合。</li>
+<li><b>上海的两条有效产品线：米面包 + 热食三明治。</b>米面包原味与抹茶红豆进入 S 类，雪菜毛豆 4 月停售；热食堡系列（低温鸡胸肉、厚制肉饼、帕斯雀、牛舌、泡菜肥牛、小龙虾等）为 La Barra 联合开发；该系列从 1 月瑞金试卖到 4 月陆家嘴加入、5 月两款进 S Top10，11 月六款合计 1,681 份 / ¥45,726（占两店销售 6.1%）。但单品分化大（低温鸡胸肉炒蛋堡最稳、厚制肉饼贝果两店齐跌、牛舌堡和小龙虾堡偏弱），2027 年要按单品淘汰，不盲目扩 SKU。</li>
+<li><b>深圳的可复制公式：爆品 × 规格 × 新店场景。</b>迪拜巧克力软曲奇 7 月全店上市当月 3,628 个 / ¥57,828、直接 S1；9 月扩 2 粒装 / 4 粒礼盒；11 月上海累计 5,672 个、日均 70 个，月报称毛利约 82%。新店侧，睿印里 11 月会员实收占比 49.4%、活动占比 36.8%，三场生日会利润率 72.1%。这套组合可复制，但新店活动占比偏高，2027 年需逐步收窄折扣、提高自然销售。</li>
+<li><b>深圳团餐是稳定器，会员储值是现金流峰值。</b>团餐贡献约全店营业额 19.5%（10 月）至 19.4%（11 月），11 月占 O2O 49.0%，大疆、腾讯、丰食多点位支撑；会员储值 5 月 15.28 万元为年内峰值（蔚蓝开业 + 3 家老店亲邻回馈），6–9 月回落到 7–8 万元。2027 年要把团餐按长期合同业务管理，把会员经营从“储值活动”转为按标签的精准营销。</li>
+</ul>
+<div class="note"><span class="tag lav">证据等级</span>本卡左列计划/结果来自市场部月报；活动实收、ROAS、时段、销售等仍以银豹 POS 和市场部活动表为准。月报中的“营业额”和毛利为市场部口径，未与财务 P&amp;L 对账，不作为本报告 KPI。</div>
+</div><div class="card" style="margin-top:12px">
+<h3>深圳 · 市场部月报主线（2026 年 1–11 月）</h3>
+<div class="hl sand"><b>内部底稿提示：</b>下方提到储值/充值，仅用于理解会员拉新、复购和开业活动强度；最终给大老板/董事会的 PPT 不出现“储值”“储值卡”，改用会员新增、会员单数、客单、复购和活动占比等表述。</div>
+<div class="table-scroll"><table class="mkt-month-table">
+<tr><th class="l">月份</th><th class="l">关键动作 / 计划</th><th class="l">月报记录的结果</th><th class="l">对 2027 的启示</th></tr>
+<tr><td class="l"><b>1月</b></td><td class="l">元旦会员大促；3款轻养欧包上市；云朵舒芙蕾19元常规推广；接入腾讯企鹅岛团餐</td><td class="l">会员新增648人、储值10.94万（元旦储值+18%）；轻养欧包10天967个/¥14,989，断货导致仅书城达成；云朵舒芙蕾1,720盒</td><td class="l">储值+新品尝鲜有效；主推品断货会让活动失真</td></tr><tr><td class="l"><b>2月</b></td><td class="l">春节；3款轻养吐司、红豆薏仁衍生品等7个新品；新年/曲奇礼盒</td><td class="l">8个新品销售2,585个/¥42,495（4.27%），3款进S；轻养欧包2,374个/¥34,985（3.51%），3款均进S</td><td class="l">健康化欧包/吐司能形成S类资产；春节闭店对外卖/团购冲击大</td></tr><tr><td class="l"><b>3月</b></td><td class="l">38节换购；轻养生活家储值送早餐+会员升级；周三会员日；14个新品</td><td class="l">新品14个/¥114,784（8.56%），5款S/3款A；新会员827、储值9.52万；O2O占36%、环比+50.3%</td><td class="l">会员升级+早餐储值带动复购；团餐（大疆/腾讯/丰食）多点位分散</td></tr><tr><td class="l"><b>4月</b></td><td class="l">日式面团/盐可颂面团导入；牛奶吐司/全麦无糖吐司换代；会员活动延续</td><td class="l">新品3个/¥39,722（3.11%），醇香牛奶吐司S14、全麦无糖吐司S16；新会员1,113、储值10.27万</td><td class="l">健康吐司升级有小幅增量；新品要留足换配方后的稳定供应</td></tr><tr><td class="l"><b>5月</b></td><td class="l">蔚蓝迁店开业储值活动；3家老店“亲邻相伴 充值礼赠”；夏日饮品上市</td><td class="l">蔚蓝销售15.50万（+12.3%）、法欧占比17.2%→20.8%；会员储值15.28万（+48.7%）为年内峰值；新品7个/¥48,272</td><td class="l">开业+老店亲邻活动是储值峰值；社区老客占比高，下一步要拉新客</td></tr><tr><td class="l"><b>6月</b></td><td class="l">迪拜巧克力软曲奇中城店上市；高价值三明治（猪肉饼+芝士+煎蛋）；618满28赠曲奇</td><td class="l">新品6个；三明治销售额+7.61%、占比+0.53pp；O2O占41%、+26.5%；会员新增848、储值9.42万</td><td class="l">三明治结构升级带来量价双增；爆品先在单店试，再全店复制</td></tr><tr><td class="l"><b>7月</b></td><td class="l">迪拜软曲奇全店上线；美团投流；三明治继续升级；周三会员日</td><td class="l">迪拜7月3,628个/¥57,828（3.71%），直接S1；7月新品4,991个/¥71,978（4.61%）；O2O占45%、+23.3%</td><td class="l">“爆品+平台投流”是深圳最强增长组合；团餐同步创月内新高</td></tr><tr><td class="l"><b>8月</b></td><td class="l">新店筹备；半糖4寸蛋糕48元尝鲜；菠萝香肠恰巴塔三明治；8月上新23个</td><td class="l">菠萝香肠恰巴塔三明治221个/¥5,227进A类；半糖4寸蛋糕执行112次；O2O占45.6%、-3.3%</td><td class="l">小规格/半糖蛋糕与恰巴塔三明治验证成功；新品首月要控SKU数量</td></tr><tr><td class="l"><b>9月</b></td><td class="l">迪拜2粒/4粒礼盒9/6全线上新；乐淘里、音乐厅闭店；新店开业筹备</td><td class="l">新品7个/¥69,073（5.56%），4款进S/A；O2O占52%、-6.2%（外卖-19.6%、团餐+8.6%）；会员新增653、储值7.85万</td><td class="l">规格梯度把迪拜从单品变系列；闭店拉低团购/外卖，团餐续约对冲</td></tr><tr><td class="l"><b>10月</b></td><td class="l">10/15安荟邻、10/17睿印里开业；轻养产品矩阵；新店外卖/团购上线；万圣节</td><td class="l">10月营业额130.4万（+13.8%）；新店首月合计25.4万，睿印里168.9%、安荟邻100.1%；新店35款新品；迪拜2粒/4粒4.45万</td><td class="l">新店型“烘焙轻养餐厅”初步验证；新店报损3.3–4.5%、折扣偏深，11月起必须收窄</td></tr><tr><td class="l"><b>11月</b></td><td class="l">新店收窄折扣、会员/生日会；印城市开业准备；圣诞季与新年活动筹备</td><td class="l">实收147.6万（环比+7.2%、同比-12.2%），预算86.8%；新店达成122.6%、贡献23.1%，老店79.8%；O2O占39.6%；营销活动104个/76.5万占51.2%；睿印里会员占比49.4%</td><td class="l">新店靠会员+活动拉动；老店仍靠产品结构/渠道优化；活动占比偏高需降折扣依赖</td></tr>
+</table></div>
+<div class="note">来源：钉盘「团队文件 &gt; MKT 两地 月报 &gt; 2026Y 两地」市场部月报 1–11 月。月报数字为市场部口径，未与银豹逐项对账，只用于说明计划、动作与运营判断，不替代本报告 KPI。</div>
+</div><div class="card" style="margin-top:12px">
+<h3>上海 · 市场部月报主线（2026 年 1–11 月）</h3>
+<div class="table-scroll"><table class="mkt-month-table">
+<tr><th class="l">月份</th><th class="l">关键动作 / 计划</th><th class="l">月报记录的结果</th><th class="l">对 2027 的启示</th></tr>
+<tr><td class="l"><b>1月</b></td><td class="l">瑞金翻新重开；16/20元早餐、烘焙餐食套餐；1/19大米系列3款上市；热食三明治瑞金试卖</td><td class="l">O2O占19.4%；早餐活动均进TOP10；瑞金翻新后环比-26%，下午茶降幅最大；大米系列原味点击最高</td><td class="l">早餐套餐是上海最强入口；翻新后需靠套餐/满减恢复客流</td></tr><tr><td class="l"><b>2月</b></td><td class="l">春节；新年礼盒；继续早餐/会员活动；跟踪米面包/三明治</td><td class="l">O2O占16%；手打米面包A→S、南瓜B→A、雪菜毛豆B；低温鸡胸肉B→三明治第一；新年礼盒两店仅70盒</td><td class="l">礼盒价值感不足；单品在淡季仍可升级SABC，节令礼盒需重做</td></tr><tr><td class="l"><b>3月</b></td><td class="l">抹茶红豆米面包、海盐卷上市；雪菜毛豆停采；会员日改周二/周日；陆家嘴5折机动折扣</td><td class="l">抹茶红豆上市不足月进A；热食三明治3月销量超前两月之和；陆家嘴5折日均21单；蛋糕活动因开裂15天提前结束</td><td class="l">口味延展有效；品质不稳会直接毁活动；会员日需持续培养</td></tr><tr><td class="l"><b>4月</b></td><td class="l">陆家嘴4/24上热食三明治；米面包促销；点评收藏+打卡；会员日优化</td><td class="l">抹茶红豆进S类；米面包占法欧式约1/3、占上海销售5.8%；新开卡会员+41%；点评收藏打卡252浏览/69参与</td><td class="l">米面包成系列资产；会员拉新回升；点评互动仍在早期</td></tr><tr><td class="l"><b>5月</b></td><td class="l">两款热食三明治进S类；3款春夏冰饮上市；7/1计划小涨价；6月饮品赠品活动</td><td class="l">热食三明治S4/S10，厚制肉饼增速快于低温鸡胸肉；米面包低糖南瓜A→B；O2O占19%</td><td class="l">主食类首次进S，验证“烘焙+正餐”；饮品/套餐是提AC下一步</td></tr><tr><td class="l"><b>6月</b></td><td class="l">外卖6/20涨价并优化满减；瑞金满49赠饮料；陆家嘴Gelato组合27.9元；鲜肉月饼6/25上市</td><td class="l">涨价后外卖单数下降但实收+2,000、AC+4；热食三明治两店均未达目标；鲜肉月饼6天日均40粒；O2O占24%</td><td class="l">提价+优化活动可增收；目标要按门店能力设，不搞一刀切</td></tr><tr><td class="l"><b>7月</b></td><td class="l">7月上市23款；鲜肉月饼；LJZ Gelato组合/RJ满49赠饮；8月瑞金阶梯折扣+饮品第二杯半价</td><td class="l">鲜肉月饼7月3,624粒、同比-30%；热食三明治未达标（室温高、热压炉老化）；LJZ组合参与差；优饭7月近16W峰值</td><td class="l">天气/设备直接影响出货；组合活动要匹配场景；团餐是上海O2O峰值来源</td></tr><tr><td class="l"><b>8月</b></td><td class="l">主体变更8/24外卖闭店；瑞金阶梯折扣7.5–9折；佳庆老字号联名35元两盒；迪拜软曲奇9/14上市计划</td><td class="l">瑞金阶梯折扣2,035单占TC42%，TC仅+100多单、AC-6.6%；佳庆联名7天170盒（24盒/天），首批288盒可加单；鲜肉月饼3,922粒、+8%</td><td class="l">纯折扣拉TC有限且损AC；老字号联名的“背书”比单纯“有机”概念更有效</td></tr><tr><td class="l"><b>9月</b></td><td class="l">迪拜软曲奇9/12上市（20元/个、外卖23元、无折扣）；小龙虾堡/米大鼓新口味；有机饼干/佳庆两盒活动；10/15满39赠暖饮</td><td class="l">迪拜17天1,172个、S3，瑞金外卖美团第2/饿了么第1；有机饼干C→B但接受度仍低；佳庆B1/B4较稳；鲜肉月饼4,370粒、+11%</td><td class="l">网红新品+老字号联名是上海两大增长点；健康概念要有背书+口味+价格</td></tr><tr><td class="l"><b>10月</b></td><td class="l">陆家嘴外卖资质恢复；迪拜点评买三赠一；满39赠暖饮；佛卡恰/糖水/圣诞研发</td><td class="l">营业额71.69万（+10.2%）；预算 陆80.8%/瑞108.1%；O2O占20.2%；外卖+40%主要靠迪拜；迪拜50天3,359个、S1；热食三明治 瑞161%/陆81%</td><td class="l">大单品可拉外卖，但上海O2O仍高度依赖悠饭；陆家嘴需解决午餐/下午茶场景</td></tr><tr><td class="l"><b>11月</b></td><td class="l">11/19满39赠暖饮；外卖平台折扣；HPP试饮/两瓶装；12月圣诞5项活动计划</td><td class="l">营业额76.13万（+6.2%）；预算 陆89.1%/瑞105.3%；客流同比-24.5%；O2O占26.2%；迪拜80天5,672个、S1、毛利82%；热食三明治6款1,681份/¥45,726；满39赠暖饮794单，陆AC+7.5%/瑞+2.0%</td><td class="l">满赠提AC优于直接折扣；圣诞集中满赠/礼盒/抽奖；但陆家嘴客流下滑是结构问题</td></tr>
+</table></div>
+<div class="note">来源：钉盘「团队文件 &gt; MKT 两地 月报 &gt; 2026Y 两地」市场部月报 1–11 月。月报数字为市场部口径，未与银豹逐项对账，只用于说明计划、动作与运营判断，不替代本报告 KPI。</div>
+</div><div class="card" id="mkt-text-insights" style="margin-top:12px">
+<h3>市场部月报文字洞察：6 个 2027 年可沿用的管理动作</h3>
+<div class="grid g2">
+<div class="mini"><b>1. 老品配方升级也能做出增量</b>深圳 3–5 月把调理面包/吐司换日式面团、加烫种、减糖 3%：5 月调理面包销量环比 +27.54%、销售 +25.22%；牛奶/全麦吐司销量 +13.82%、销售 +10.60%。三明治加猪肉饼+芝士+煎蛋后，6 月销售额 +7.61%、7 月 +32.2%。<br/><span class="muted">2027：把“老品升级”单列年度计划，按销量/毛利/复购验收，不把增长全押在新品数量。</span></div>
+<div class="mini"><b>2. SKU 纪律：试销 → 按月淘汰 → 尾部治理</b>上海雪菜毛豆 4 月停售、法式金枪鱼 4/27 下市；10–11 月牛舌/泡菜肥牛连续靠后，月报列入下市评估。深圳 10 月 11 款连续滞销品（月销 ¥26,199、占深圳烘焙 0.8%）做键位整合+库存下市，预计尾部 SKU 减少约 15%；11 月尾部 15 款约 ¥10,901、占 0.8%。<br/><span class="muted">2027：新品立项卡加“退出条件”，尾部 SKU 每季清理，别让长尾吃掉陈列和产能。</span></div>
+<div class="mini"><b>3. 价格与活动：可以涨价，少做全场深折</b>上海 6 月外卖 6/20 涨价 + 菜单/满减优化：单数下降但实收 +2,000 元、AC +4 元；8 月瑞金阶梯折扣 7.5–9 折覆盖 2,035 单（占 TC 42%），TC 仅 +100 多单、AC -6.6%；11 月满 39 赠暖饮，陆家嘴 AC +7.5%、瑞金 +2.0%。<br/><span class="muted">2027：活动预算从“折扣深度”转成“满赠/套餐/加价购/会员券”，先算毛利再放活动。</span></div>
+<div class="mini"><b>4. 会员：从储值大促转向标签化经营</b>深圳周三会员日 6 月 422 人次/拉新 66 单、7 月 424 人次/75 单、8 月 291 人次/76 单，月报判断“活动惯性已形成，但增长曲线趋平”；6–9 月新增会员 653–848 人、储值 7.56–9.42 万，较 5 月峰值 15.28 万回落，7 月起转按单店/标签精准营销。上海 3 月把会员日从每月 12 日 8.8 折改为周二/周日，4 月新开卡会员 +41%，但直接参与仍低。<br/><span class="muted">2027：会员 KPI 从储值额转成复购频次/会员客单/新客首单，分店分层运营。</span></div>
+<div class="mini"><b>5. 渠道连续性：平台、证照、团餐客户都要有备选方案</b>上海 8/24 主体变更导致外卖闭店；陆家嘴证照问题到 9/30 才恢复；7 月饿了么活动意外掉线，曝光降近 10%。深圳团餐靠大疆、腾讯、丰食等多点位滚动，包含续约、新品打样、食安抽检、对账。<br/><span class="muted">2027：建平台/证照/合同日历与备选联系人；团餐按客户、点位单独看毛利和依赖度。</span></div>
+<div class="mini"><b>6. 活动执行：先过品质、设备、话术、场景四关</b>上海 3 月蛋糕因开裂提前 15 天结束活动、互动活动仅 3–5 名顾客主动交流（员工话术待提升）；7 月热压炉老化 + 室温高影响三明治出货；10–11 月陆家嘴客流同比 -21.8%→-24.5%，工作日日均 ¥21,303 已达标，但 9 个节假日缺口约 ¥7.5 万；月报判断传统面包店缺午餐/下午茶环境。<br/><span class="muted">2027：活动上线前先过“品质、供应、设备、话术、时段场景”五道检查；陆家嘴按门店转型项目单独立项。</span></div>
+</div>
+<div class="note"><span class="tag lav">来源</span>市场部月报 2026 年 1–11 月文字记录；数字均为月报口径，未与银豹/财务逐项对账，作为管理动作与运营机制参考，不替代本报告 KPI。</div>
+</div></section>
+<section class="section" id="s6">
+<div class="section-title"><span class="no">06</span><h2>财务与现金：经营亏损、固定成本与投资回收</h2></div>
+<div><div class="grid g2"><div class="card"><h3>深圳 P&amp;L（财务口径，至 11 月）</h3><div class="table-scroll"><table class="fin-city-table"><tr><th class="l">指标</th><th class="r">2026</th><th class="r">2025</th><th class="r">同比</th></tr><tr><td class="l">净销售额 Net Sales</td><td class="r">¥13.139m</td><td class="r">¥16.245m</td><td class="r">-19.1%</td></tr><tr><td class="l">毛利 Gross Profit</td><td class="r">¥8.479m</td><td class="r">¥10.326m</td><td class="r">-17.9%</td></tr><tr><td class="l">EBITDA</td><td class="r">¥-1.047m</td><td class="r">¥-1.236m</td><td class="r">减亏 ¥188,531</td></tr><tr><td class="l">税前利润 PBT</td><td class="r">¥-2.206m</td><td class="r">¥-2.420m</td><td class="r">减亏 ¥214,708</td></tr></table></div></div><div class="card"><h3>上海 P&amp;L（财务口径，至 11 月）</h3><div class="table-scroll"><table class="fin-city-table"><tr><th class="l">指标</th><th class="r">2026</th><th class="r">2025</th><th class="r">同比</th></tr><tr><td class="l">净销售额 Net Sales</td><td class="r">¥7.448m</td><td class="r">¥9.987m</td><td class="r">-25.4%</td></tr><tr><td class="l">毛利 Gross Profit</td><td class="r">¥5.060m</td><td class="r">¥6.661m</td><td class="r">-24.0%</td></tr><tr><td class="l">EBITDA</td><td class="r">¥-561,176</td><td class="r">¥510,817</td><td class="r">转亏 ¥1.072m</td></tr><tr><td class="l">税前利润 PBT</td><td class="r">¥-925,720</td><td class="r">¥183,830</td><td class="r">转亏 ¥1.110m</td></tr></table></div></div></div><div class="grid g2" style="margin-top:12px"><div class="card"><h3>深圳费用结构</h3><div class="table-scroll"><table class="exp-city-table"><tr><th class="l">费用项</th><th class="r">2026</th><th class="r">2025</th><th class="r">同比</th><th class="r">占 2026 Net Sales</th></tr><tr><td class="l">Personnel Costs</td><td class="r">¥4.229m</td><td class="r">¥5.101m</td><td class="r">-17.1%</td><td class="r">32.2%</td></tr><tr><td class="l">Rent</td><td class="r">¥3.574m</td><td class="r">¥4.442m</td><td class="r">-19.5%</td><td class="r">27.2%</td></tr><tr><td class="l">Utilities</td><td class="r">¥726,630</td><td class="r">¥776,489</td><td class="r">-6.4%</td><td class="r">5.5%</td></tr><tr><td class="l">Delivery</td><td class="r">¥538,364</td><td class="r">¥633,188</td><td class="r">-15.0%</td><td class="r">4.1%</td></tr><tr><td class="l">Others</td><td class="r">¥457,777</td><td class="r">¥609,492</td><td class="r">-24.9%</td><td class="r">3.5%</td></tr><tr class="total"><td class="l">合计</td><td class="r">¥9.526m</td><td class="r">¥11.562m</td><td class="r">-17.6%</td><td class="r">72.5%</td></tr></table></div></div><div class="card"><h3>上海费用结构</h3><div class="table-scroll"><table class="exp-city-table"><tr><th class="l">费用项</th><th class="r">2026</th><th class="r">2025</th><th class="r">同比</th><th class="r">占 2026 Net Sales</th></tr><tr><td class="l">Personnel Costs</td><td class="r">¥2.663m</td><td class="r">¥3.040m</td><td class="r">-12.4%</td><td class="r">35.8%</td></tr><tr><td class="l">Rent</td><td class="r">¥2.134m</td><td class="r">¥2.331m</td><td class="r">-8.4%</td><td class="r">28.7%</td></tr><tr><td class="l">Utilities</td><td class="r">¥237,444</td><td class="r">¥271,569</td><td class="r">-12.6%</td><td class="r">3.2%</td></tr><tr><td class="l">Delivery</td><td class="r">¥213,508</td><td class="r">¥181,137</td><td class="r">+17.9%</td><td class="r">2.9%</td></tr><tr><td class="l">Others</td><td class="r">¥372,832</td><td class="r">¥326,146</td><td class="r">+14.3%</td><td class="r">5.0%</td></tr><tr class="total"><td class="l">合计</td><td class="r">¥5.621m</td><td class="r">¥6.150m</td><td class="r">-8.6%</td><td class="r">75.5%</td></tr></table></div></div></div><div class="note" style="margin-top:10px">财务 P&amp;L 为 12 店口径（含西丽 CK 与已关店音乐厅/乐淘里）；与零售 Gross 预算不可直接对账；12 月财务尚未出。同比：金额、毛利用相对变化；负值利润用减亏、增亏、转亏表示。</div><div class="hl sand"><b>管理含义：</b>深圳人事 32.2%+租金 27.2%=59.4%，上海人事 35.8%+租金 28.7%=64.4%；上海固定成本占比更高，销售恢复对盈亏的杠杆更明显。</div></div>
+<div class="card" style="margin-top:12px">
+<h3>门店 P&amp;L 亮点与警报</h3>
+<div class="table-scroll"><table><tr><th class="l">门店</th><th class="r">Net Sales</th><th class="r">Gross Profit</th><th class="r">EBITDA</th><th class="r">PBT</th><th class="l">董事会解读</th></tr>
+<tr><td class="l"><b>西丽 CK</b><span class="tag sage">正向</span></td><td class="r">¥1.919m</td><td class="r">¥1.366m</td><td class="r up">¥0.620m</td><td class="r up">¥0.573m</td><td class="l">唯一显著正 EBITDA 样本；需继续拆团餐/出货客户结构</td></tr>
+<tr><td class="l"><b>陆家嘴</b><span class="tag rose">警报</span></td><td class="r">¥5.663m</td><td class="r">¥3.843m</td><td class="r down">-¥0.548m</td><td class="r down">-¥0.765m</td><td class="l">销售大但盈利弱；产品、时段、座位和服务模型需一起改</td></tr>
+<tr><td class="l"><b>书城</b><span class="tag rose">已确定退出</span></td><td class="r">¥2.815m</td><td class="r">¥1.800m</td><td class="r down">-¥0.395m</td><td class="r down">-¥0.462m</td><td class="l">月底退出；后续重点是人员、设备、库存和销售承接</td></tr>
+<tr><td class="l"><b>瑞金</b><span class="tag blue">样本</span></td><td class="r">¥1.785m</td><td class="r">¥1.217m</td><td class="r down">-¥0.013m</td><td class="r down">-¥0.161m</td><td class="l">销售接近预算，但应继续看健康线毛利与试吃成本</td></tr>
+</table></div>
+<div class="note mkt-aid" data-mkt-aid="1"><span class="tag lav">月报记录</span>影响销售与毛利的运营事项：上海 8/24 主体变更导致外卖闭店、陆家嘴证照问题到 9/30 才恢复；7 月热压炉老化+室温高影响三明治出货；3 月蛋糕开裂提前 15 天结束活动；深圳新店开业活动单折扣低至 3.6 折，整店 7.2/8.1 折低于老店 7.9 折，新店报损 3.3–4.5%。这些应进入活动/门店投资的费用与回收测算。</div></div>
+<div class="card" style="margin-top:12px">
+<h3>历史董事会报告留下的资金议题（需用 12/31 财务重算，不作为本版最终数）</h3>
+<div class="hl blue"><ul>
+<li><b>历史材料：</b>深圳新店装修/品牌升级投入超预算；年末约 ¥0.880m 资金需求；同时明确“回报标准不降低、回收期不变”。</li>
+<li><b>本版处理：</b>仅保留决策背景，历史预算值不作为 2026 最终现金流。</li>
+<li><b>12 月后补：</b>实际 Capex、现金浮存、门店 EBITDA、回收期和资金缺口。</li>
+</ul></div>
+</div>
+</section>
+<section class="section" id="s7">
+<div class="section-title"><span class="no">07</span><h2>门店经营模型：哪些经验可以复制，哪些必须单独处理</h2></div>
+<div class="card">
+<h3>五类门店经营模型：已验证证据、复制条件与风险</h3>
+<div class="table-scroll"><table class="model-table"><tr><th class="l">模型</th><th class="l">代表门店</th><th class="l">已验证证据</th><th class="l">复制/改造条件</th><th class="l">不能忽略的风险</th></tr>
+<tr><td class="l"><b>社区健康烘焙</b></td><td class="l">瑞金、安荟邻</td><td class="l">瑞金 99.4% 达成；安荟邻 114.0%；米面包、低糖、健康蛋糕形成产品组。</td><td class="l">稳定健康线、控制 SKU、保持早餐/下午茶覆盖。</td><td class="l">活动和试吃过多会侵蚀毛利；需看复购而非单月首购。</td></tr>
+<tr><td class="l"><b>新店升级格式</b></td><td class="l">睿印里、印城市</td><td class="l">睿印里 129.1%，印城市开业 18 天 105.5%；新店专属产品组合。</td><td class="l">复制陈列、产品、动线和开业 30/60/90 天追踪。</td><td class="l">不能把位置红利、开业活动和门店格式混为一谈。</td></tr>
+<tr><td class="l"><b>中央厨房/团餐</b></td><td class="l">西丽 CK</td><td class="l">销售 ¥2.168m，109.6% 达成；财务 EBITDA ¥0.620m。</td><td class="l">继续深挖大客户、供给稳定性和生产利用率。</td><td class="l">团购占比会抬高全司 O2O，必须拆客户和毛利。</td></tr>
+<tr><td class="l"><b>烘焙餐厅</b></td><td class="l">中城</td><td class="l">中城 AC ¥51.9；历史董事会曾记录外卖与轻食拉动。</td><td class="l">用时段套餐、热食、座位和写字楼团餐构成完整模型。</td><td class="l">外卖销售必须扣平台佣金、配送、折扣后再看净毛利。</td></tr>
+<tr><td class="l"><b>已确定退出</b></td><td class="l">书城</td><td class="l">销售仍有规模，但财务 EBITDA -¥0.395m；租金与销售不匹配。</td><td class="l">月底完成有序退出，并把人员、设备、库存和客户销售承接列入结项表。</td><td class="l">退出成本、设备处置、人员安置及销售转移要在 12 月财务中单列。</td></tr>
+</table></div><div class="note">口径：销售、达成率、AC 与门店数为银豹 POS（零售门店口径，西丽 CK 单列）；财务 EBITDA 为财务 P&amp;L（截至 11 月）。新店（安荟邻/睿印里/印城市）的预算与达成口径见第 02 节说明。</div><div class="note mkt-aid" data-mkt-aid="1"><span class="tag lav">月报记录</span>新店模型：10 月开业首月睿印里日均 ¥7,464、会员占比 52.7%，安荟邻日均 ¥4,773、O2O 37.3%；11 月睿印里会员实收占比 49.4%、活动占比 36.8%，安荟邻客单 ¥59.0、O2O 60.0%；三场生日会利润率 72.1%。复制时保留“轻养产品 + 会员 + 生日会/团餐场景”，同时把新店报损 3.3–4.5% 和折扣偏深纳入 30/60/90 天闸门。</div></div><div class="grid g2" style="margin-top:12px">
+<div class="card"><h3>陆家嘴：不应只写“销售下滑”，要写成转型课题</h3><ul><li>银豹零售销售 ¥6.562m，但预算达成 78.8%；财务 EBITDA -¥0.548m。</li><li>历史董事会诊断：客单价相对稳定，核心问题更接近进店人数、午餐/下午茶场景和门店“即买即走”的形态。</li><li>转型方向：健康轻食、开放三明治、贝果汉堡、谷物碗/沙拉、早餐/午餐/下午茶时段套餐，空间、服务和产品一起改。</li><li>正式投资决策前要补：预计客流、座位数、时段销售桥、毛利、装修金额、停业损失和回收期。</li></ul><div class="note mkt-aid" data-mkt-aid="1"><span class="tag lav">月报记录</span>11 月月报：工作日日均 ¥21,303 已达标，但 9 个节假日目标缺口约 ¥7.5 万；客流同比 10 月 -21.8%、11 月 -24.5%；月报判断传统面包店在午餐/下午茶用餐环境和产品上有欠缺。改造要围绕非工作日客流与餐食场景，不能只靠促销。</div></div>
+<div class="card"><h3>书城：月底确定退出，重点转为退出质量</h3><ul><li>银豹零售销售 ¥3.311m、达成 86.8%；财务 EBITDA -¥0.395m。</li><li>退出结论已经确定，不再把“租金降到 ¥30,000/月是否续租”作为待决策事项。</li><li>12 月及 2027 年初应追踪：退出成本、设备/库存处置、人员安排、客户与订单转移、对周边门店的销售承接。</li></ul></div>
+</div>
+</section>
+<section class="section" id="s8">
+<div class="section-title"><span class="no">08</span><h2>风险与机会：2027 年优先管理的四类风险与四个机会</h2></div>
+<div class="grid g2">
+<div class="card">
+<h3>风险清单</h3>
+<div class="decision"><div class="owner">供应链</div><div><b>可颂/丹麦对单一供应商依赖。</b>市场部文字记录 Vesta 产能受限、曾出现缺货；新配方与 Baxun 桥接仍需质量和成本验收。</div><div class="status">高优先级</div></div>
+<div class="decision"><div class="owner">毛利</div><div><b>活动和试吃把销售变成低质量增长。</b>HPP 的试吃后毛利率仅约 27.4%，瑞金试吃后约 1.7%。</div><div class="status">高优先级</div></div>
+<div class="decision"><div class="owner">门店</div><div><b>陆家嘴与书城占用大量固定成本。</b>一个需要一次性改造，一个已确定月底退出，不能只靠促销续命。</div><div class="status">高优先级</div></div>
+<div class="decision"><div class="owner">数据</div><div><b>Gross/Net、团餐/零售、新店/老店口径混用。</b>正式 PPT 必须把口径卡片放在每张图表下方。</div><div class="status">持续治理</div></div>
+<div class="note mkt-aid" data-mkt-aid="1"><span class="tag lav">月报记录</span>月报记录的执行风险：轻养欧包 1 月断货；6 月蓝莓桑葚、无花果乳酪欧包、爆汁肠法棍断货下市；7 月热压炉老化；3 月蛋糕开裂；8 月主体变更与 9 月陆家嘴证照；7 月饿了么活动掉线曝光 -10%。建议把“供应稳定、品质、设备、证照、活动键位”写进新品立项与活动上线前的检查表。</div></div>
+<div class="card">
+<h3>机会清单</h3>
+<div class="decision"><div class="owner">产品</div><div><b>健康线已经跨城市出现。</b>米面包、低糖/半糖/生酮、碱水和轻食可组成“健康烘焙”产品平台。</div><div class="status">可复制</div></div>
+<div class="decision"><div class="owner">场景</div><div><b>工作日午餐与企业团餐仍有空间。</b>西丽 CK 和陆家嘴办公场景提供了不同的验证样本。</div><div class="status">需拆毛利</div></div>
+<div class="decision"><div class="owner">营销</div><div><b>跨品牌合作可快速试错，复制前需过规模、毛利和复购门槛。</b>HPP 有连带样本，却销售不理想、活动和试吃依赖高；应以小规模试验和退出条件管理。</div><div class="status">试验复盘</div></div>
+<div class="decision"><div class="owner">组合</div><div><b>新店先验证模型，再决定扩张。</b>睿印里和安荟邻的超预算表现可作为 2027 新店投资门槛的样本。</div><div class="status">设 30/60/90 天闸门</div></div>
+<div class="note mkt-aid" data-mkt-aid="1"><span class="tag lav">月报记录</span>月报文字里的低风险试点：老品升级（深圳调理面包/吐司/三明治）、老字号联名（佳庆 35 元两盒 7 天 170 盒）、小规格半糖蛋糕（4 寸 48 元执行 112 次）投入较小、验证较快，可列入 2027 年优先试点。</div></div>
+</div>
+</section>
+<section class="section" id="s9">
+<div class="section-title"><span class="no">09</span><h2>12/31 回刷与交接清单</h2></div>
+<div class="card">
+<h3>同事在 12 月结束后按这张表更新即可</h3>
+<div class="table-scroll"><table><tr><th class="l">模块</th><th class="l">本版截至</th><th class="l">12/31 必须更新</th><th class="l">更新后要保留的对照</th></tr>
+<tr><td class="l"><b>零售经营</b></td><td class="l">12-23</td><td class="l">12 月 24–31 日销售、单数、AC、报损；全年销售与 Gross 达成率</td><td class="l">12 月 MTD、全年累计、预算差额、同店同比</td></tr>
+<tr><td class="l"><b>新店</b></td><td class="l">印城市 18 天</td><td class="l">首月/完整开业期销售、报损、产品结构、活动与自然销售</td><td class="l">安荟邻/睿印里/印城市 30/60/90 天表现</td></tr>
+<tr><td class="l"><b>产品与合作试验</b></td><td class="l">新品至 12-23</td><td class="l">圣诞/新年产品、健康线、La Barra 联合开发热食堡系列，以及 HPP 第三方合作试验的全年/上市后销售与毛利</td><td class="l">原价占比、活动占比、试吃成本、毛利、门店覆盖</td></tr>
+<tr><td class="l"><b>营销</b></td><td class="l">活动至 12-23</td><td class="l">全年活动最终汇总；按活动拆新客/老客/团餐；补活动后 7/14/30 天；补 12 月市场部月报并核对圣诞/新年活动</td><td class="l">实收、折让、净贡献、复购/原价承接</td></tr>
+<tr><td class="l"><b>财务</b></td><td class="l">P&amp;L 至 11 月</td><td class="l">12 月 P&amp;L、全年 EBITDA/PBT、现金流、Capex、资金缺口</td><td class="l">实际 vs 预算、门店级桥接、2027 预算基线</td></tr>
+<tr><td class="l"><b>决策事项</b></td><td class="l">书城退出已确定</td><td class="l">书城退出结项、陆家嘴改造金额/回收期、可颂供应商最终方案</td><td class="l">负责人、时间点、退出成本与验收指标</td></tr>
+</table></div>
+<div class="hl blue"><b>交接原则：</b>同事电脑上只需要拿这份 HTML 和后续更新数据；产物中的定量数据源统一写“银豹 POS”或“财务 P&amp;L”，市场部月报/半月报/历史董事会报告只作为经营背景和文字证据，不把内部文件名或脚本名写进董事会材料。</div>
+</div>
+<div class="card" style="margin-top:12px">
+<h3>本次相对原 Command Code 版补上的内容</h3>
+<div class="grid g3">
+<div class="mini"><b>产品研发</b>新品销售证据、研发项目状态、HPP 深度复盘、供应商研发风险。</div>
+<div class="mini"><b>营销文字</b> 已接入钉盘 1–11 月市场部月报（计划/结果核对），并合并半月报的产品故事、开店营销、联名、品牌升级与市场环境。</div>
+<div class="mini"><b>经营模型</b>新店、社区健康烘焙、中央厨房、烘焙餐厅、租金重压店的复制边界。</div>
+<div class="mini"><b>财务议题</b>固定成本占比、门店 P&amp;L 亮点、历史资金需求的待核边界。</div>
+<div class="mini"><b>风险与机会</b>供应链、让利、试吃、口径和门店投资的董事会问题。</div>
+<div class="mini"><b>12/31 接口</b>把最终更新拆成可执行的模块，不需要重新从头搜资料。</div>
+</div>
+</div>
+</section>
+<div class="footer">可颂坊 Croissanterie · 两地 2026 Business Review 整合优化版 · 定量截止 2026-12-23 · 12/31 后更新 · 数据源：银豹 POS、财务 P&amp;L、市场部文字报告、半月报、历史董事会报告<br/>更新底座：本地自动聚合数据与生成脚本已保留在同一工作目录；12/31 后需先刷新银豹/财务数据，再重新生成，不直接手改最终 HTML。</div>
+</main>
+</body>
+</html>
