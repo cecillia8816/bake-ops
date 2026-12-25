@@ -226,6 +226,9 @@ td .tag{margin:0}
 .kv:last-child{border-bottom:none}
 .kv .k{color:var(--muted);text-align:left}
 .kv .v{font-weight:800;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;margin-top:6px}
+.stat-grid .sg-k{font-size:11px;color:var(--muted);line-height:1.5}
+.stat-grid .sg-v{font-size:13px;font-weight:800;color:var(--ink);line-height:1.5;font-variant-numeric:tabular-nums}
 .mini-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin-top:10px}
 .mini-item{border-top:1px solid var(--line);padding-top:9px}
 .mini-item .m-name{font-weight:800;font-size:13px}
@@ -953,34 +956,36 @@ footer{padding:28px 0 40px;color:var(--soft);font-size:11px;border-top:1px solid
     </div>
   </div>
 
-  <div class="grid-1" style="margin-top:var(--gap)">
+  <div class="grid-3" style="margin-top:var(--gap)">
     <div class="card tight">
       <h3>榴莲千层：山姆 / 盒马“价格战”</h3>
       <p>2026 年 3 月，盒马与山姆的榴莲千层“你来我往”打价格战，不少地区上市即售罄，消费者甚至在闲鱼加价购买。</p>
       <div class="callout" style="margin-top:8px">启示：高价值感单品 + 渠道竞争 = 流量；价格战会压缩利润，需用供应链和差异化配料守住毛利。</div>
-      <div class="src">来源：<a href="https://36kr.com/p/3025602349131266" target="_blank" rel="noopener">36氪 2026-03-09</a></div>
+      <div class="src" style="margin-top:auto">来源：<a href="https://36kr.com/p/3025602349131266" target="_blank" rel="noopener">36氪 2026-03-09</a></div>
     </div>
     <div class="card tight">
       <h3>泸溪河：新中式烘焙的“幸存者”</h3>
-      <div class="kv-list">
-        <div class="kv"><span class="k">门店数</span><span class="v">约 690 家（2026-03）→ 700+（2026-09）</span></div>
-        <div class="kv"><span class="k">2025 营收</span><span class="v">接近 30 亿元</span></div>
-        <div class="kv"><span class="k">A+ 轮融资</span><span class="v">超 1 亿元（2026-04）</span></div>
-        <div class="kv"><span class="k">产品价格带</span><span class="v">约 20-40 元 / 件</span></div>
+      <div class="stat-grid">
+        <div><div class="sg-k">门店数</div><div class="sg-v">约 690 家（2026-03）→ 700+（2026-09）</div></div>
+        <div><div class="sg-k">2025 营收</div><div class="sg-v">接近 30 亿元</div></div>
+        <div><div class="sg-k">A+ 轮融资</div><div class="sg-v">超 1 亿元（2026-04）</div></div>
+        <div><div class="sg-k">产品价格带</div><div class="sg-v">约 20-40 元 / 件</div></div>
       </div>
       <p style="margin-top:8px">2026 年 2 月南京首家双层集合店（烘焙 + 茶饮咖啡 + 堂食）；7 月推出西式子品牌“单麦机长”（恰巴塔 17.9-19.9 元）；9 月门店升级为预包装 + 礼盒 + “泸家水铺”。</p>
-      <div class="src">来源：<a href="https://food.cnr.cn/gstj/20260919/t20260919_527818311.shtml" target="_blank" rel="noopener">界面 / 央广网 2026-09-19</a>；<a href="https://www.21jingji.com/article/20260715/herald/bcdeb61a8758de534fefbc0480f326e3.html" target="_blank" rel="noopener">21财经 2026-07-15</a></div>
+      <div class="callout" style="margin-top:10px">启示：用“主品牌 + 子品牌 + 集合店 + 预包装”寻找第二曲线；预包装化要守住“新鲜”与“专业”的心智。</div>
+      <div class="src" style="margin-top:auto">来源：<a href="https://food.cnr.cn/gstj/20260919/t20260919_527818311.shtml" target="_blank" rel="noopener">界面 / 央广网 2026-09-19</a>；<a href="https://www.21jingji.com/article/20260715/herald/bcdeb61a8758de534fefbc0480f326e3.html" target="_blank" rel="noopener">21财经 2026-07-15</a></div>
     </div>
     <div class="card tight">
       <h3>奈雪“暖暖现烤”：茶饮门店的烘焙化</h3>
-      <div class="kv-list">
-        <div class="kv"><span class="k">全国门店</span><span class="v">1,685 家（2026-06-30）</span></div>
-        <div class="kv"><span class="k">2026H1 收入</span><span class="v">18.93 亿元（-13.1%）</span></div>
-        <div class="kv"><span class="k">经调整净亏损</span><span class="v">9,670 万元（收窄 18%）</span></div>
-        <div class="kv"><span class="k">爆款单店日销</span><span class="v">红颜草莓初雪 600 杯</span></div>
+      <div class="stat-grid">
+        <div><div class="sg-k">全国门店</div><div class="sg-v">1,685 家（2026-06-30）</div></div>
+        <div><div class="sg-k">2026H1 收入</div><div class="sg-v">18.93 亿元（-13.1%）</div></div>
+        <div><div class="sg-k">经调整净亏损</div><div class="sg-v">9,670 万元（收窄 18%）</div></div>
+        <div><div class="sg-k">爆款单店日销</div><div class="sg-v">红颜草莓初雪 600 杯</div></div>
       </div>
       <p style="margin-top:8px">2026 秋冬“暖暖现烤”系列：首发烤布蕾红苹果，随后上线烤香蕉巴斯克（门店火枪现烤焦糖脆壳、约 460 次现打厚布蕾、香蕉果奶三层，“先挖后喝”一茶两吃）；并联动法国 IP 卡斯波和丽莎、网易《世界之外》。</p>
-      <div class="src">来源：<a href="https://finance.sina.com.cn/stock/aigc/hkgg/2026-08-26/doc-iniprytn5633884.shtml" target="_blank" rel="noopener">新浪财经 2026-08-26</a>；<a href="https://news.qq.com/rain/a/20260403A05YMF00" target="_blank" rel="noopener">腾讯新闻 2026-04-03</a></div>
+      <div class="callout" style="margin-top:10px">启示：茶饮门店“烘焙化”用现烤 / 一茶两吃提升客单与内容；但 2026H1 烘焙收入 -32.4%，跨界仍是增量试验。</div>
+      <div class="src" style="margin-top:auto">来源：<a href="https://finance.sina.com.cn/stock/aigc/hkgg/2026-08-26/doc-iniprytn5633884.shtml" target="_blank" rel="noopener">新浪财经 2026-08-26</a>；<a href="https://news.qq.com/rain/a/20260403A05YMF00" target="_blank" rel="noopener">腾讯新闻 2026-04-03</a></div>
     </div>
   </div>
 
