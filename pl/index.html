@@ -667,6 +667,7 @@ DATA.rows.forEach(r=>{
 });
 // mseq 语义同聚合：正=单月；0=全年任一月有数据即算；负=1..k 月任一
 function storeActive(store, year, mseq){
+  if(storeYearExcluded(store, year)) return false;
   const ym = ymStores[year]; if(!ym) return false;
   if(mseq===0) return Object.keys(ym).some(m=> ym[m].has(store));
   if(mseq<0)  return Object.keys(ym).some(m=> +m <= -mseq && ym[m].has(store));
@@ -697,8 +698,8 @@ function mseqHit(rM, req){ if(req===0) return true; if(req<0) return rM <= -req;
 function storeOk(s){ return state.stores.has(s); }
 function cityOk(c){ return state.city==='ALL' || state.city==='NONE' || c===state.city; }
 
-function storeYearExcluded(st){
-  const x = (DATA.yearExclude||{})[String(state.year)];
+function storeYearExcluded(st, yr){
+  const x = (DATA.yearExclude||{})[String(yr==null? state.year : yr)];
   return !!(x && x.indexOf(st) >= 0);
 }
 function aggFor(year, mseq, noFilter){
@@ -709,7 +710,8 @@ function aggFor(year, mseq, noFilter){
   DATA.rows.forEach(r=>{
     if(r.year!==year) return;
     if(!mseqHit(r.mseq, mseq)) return;
-    if(!noFilter && (!storeOk(r.store) || !cityOk(r.city) || storeYearExcluded(r.store))) return;
+    if(storeYearExcluded(r.store)) return;   // 整年剔除（如 2024 中城）：不受 noFilter 影响，保证各视图同口径
+    if(!noFilter && (!storeOk(r.store) || !cityOk(r.city))) return;
     if(!o.byCat[r.category]) o.byCat[r.category]={};
     const b = o.byCat[r.category];
     b[r.subItem] = (b[r.subItem]||0) + r.amount;
@@ -732,6 +734,7 @@ function aggFor(year, mseq, noFilter){
 function aggStore(year, mseq, store){
   const o = {netSales:0, cogs:0, gp:0, opex:0, ebitda:0, depr:0, pbt:0, ac:0, tc:0, acW:0,
              byCat:{}};
+  if(storeYearExcluded(store, year)) return o;
   DATA.rows.forEach(r=>{
     if(r.year!==year) return;
     if(!mseqHit(r.mseq, mseq)) return;
@@ -762,6 +765,7 @@ function aggCity(city, noFilter){
     if(r.year!==state.year) return;
     if(!mseqHit(r.mseq, state.mseq)) return;
     if(r.city!==city || (!noFilter && !storeOk(r.store))) return;
+    if(storeYearExcluded(r.store)) return;
     if(!o.byCat[r.category]) o.byCat[r.category]={};
     const b = o.byCat[r.category];
     b[r.subItem] = (b[r.subItem]||0) + r.amount;
@@ -827,9 +831,9 @@ function budgetFields(store, year, mo){
   for(let i=1;i<=endM;i++){ bep+=(b.bep&&b.bep[i-1])||0; budget+=(b.budget&&b.budget[i-1])||0; days+=(DATA.budget.days&&DATA.budget.days[i-1])||0; }
   return { bep, budget, days };
 }
-function budgetTotal(year, mo, field){
+function budgetTotal(year, mo, field, noFilter){
   let s=0;
-  stores.forEach(st=>{ if(!state.stores.has(st.store)) return; const f=budgetFields(st.store, year, mo); if(f) s+=f[field]; });
+  stores.forEach(st=>{ if(!noFilter && !state.stores.has(st.store)) return; const f=budgetFields(st.store, year, mo); if(f) s+=f[field]; });
   return s;
 }
 function budgetHas(year){ const S=budgetSet(year); return !!(S && S.stores && Object.keys(S.stores).length); }
@@ -960,6 +964,7 @@ function sameStoreNet(year, mseq, baseYear, baseMseq){
   DATA.rows.forEach(r=>{
     if(r.category!=='Net Sales') return;
     if(!storeOk(r.store) || !cityOk(r.city)) return;
+    if(storeYearExcluded(r.store)) return;
     if(r.year===year && mseqHit(r.mseq, mseq)) curBy[r.store] = (curBy[r.store]||0) + r.amount;
     if(r.year===baseYear && mseqHit(r.mseq, baseMseq)) baseBy[r.store] = (baseBy[r.store]||0) + r.amount;
   });
@@ -1009,7 +1014,7 @@ function renderKpis(){
       const curB = budgetFieldsAgg(state.year, state.mseq);
       const bd = curB? curB[field] : null;
       if(state.mseq!==0){   // 全年只有一期，无上期（用户 08-25）
-        if(pr && pr.year===2026){
+        if(pr && pr.year!=null){
           const pb = budgetFieldsAgg(pr.year, pr.mseq);
           const pbd = pb? pb[field] : null;
           const dd = (bd!=null && pbd!=null)? del(pct(bd,pbd)) : null;
@@ -1230,12 +1235,12 @@ function renderStmt(){
       ['budget'].forEach(field=>{   // 保本销售已按用户 08-24 隐藏，仅保留预算销售
         const lab = (state.lang==='zh'?'预算销售':'Budget');
         const rateLab = field==='bep'? (state.lang==='zh'?'保本达成率':'Break-even rate') : (state.lang==='zh'?'预算达成率':'Budget rate');
-        // 城市小计列（sub:SZ / sub:SH）与合计同口径：取该城市内当前选中门店的预算/净销售额之和，
-        // 保证 深圳小计 + 上海小计 = 合计（12-08 卷卷：全年/单月门店视图小计列原为空）
+        // 城市小计列（sub:SZ / sub:SH）与合计同口径：门店视图不受门店筛选影响，取该城市全部门店的预算/净销售额之和，
+        // 保证 深圳小计 + 上海小计 = 合计（12-08 卷卷：全年/单月门店视图小计列原为空；12-29 修复预算销售小计随门店筛选变化）
         const cityBudget = (city)=>{
           let s=0;
           stores.forEach(st=>{
-            if(st.city!==city || !state.stores.has(st.store)) return;
+            if(st.city!==city) return;
             const f = budgetFields(st.store, state.year, state.mseq);
             if(f) s += f[field]||0;
           });
@@ -1244,7 +1249,7 @@ function renderStmt(){
         const cityNetSales = (city)=>{
           let s=0;
           stores.forEach(st=>{
-            if(st.city!==city || !state.stores.has(st.store)) return;
+            if(st.city!==city) return;
             s += aggStore(state.year, state.mseq, st.store).netSales||0;
           });
           return s;
@@ -1257,7 +1262,7 @@ function renderStmt(){
           return val||null;
         });
         let tot;
-        if(totAgg) tot = budgetTotal(state.year, state.mseq, field);
+        if(totAgg) tot = budgetTotal(state.year, state.mseq, field, true);
         else tot = cells.reduce((a,b)=>a+(b||0),0);
         // 达成率 = 各列净销售额 ÷ 预算；保本达成率 = 净销售额 ÷ 保本
         const rateCells = dims.map(d=>{
@@ -1277,7 +1282,7 @@ function renderStmt(){
         let rateTot;
         if(totAgg){
           const nsT = totAgg.netSales||0;
-          const bT = budgetTotal(state.year, state.mseq, field);
+          const bT = budgetTotal(state.year, state.mseq, field, true);
           rateTot = (nsT && bT>0)? nsT/bT : null;
         } else {
           let nsSum=0, bSum=0;
@@ -1489,9 +1494,11 @@ function comboSvg(months, data){
       {v:(ob['Rent']||0)+(ob['Utilities']||0), c:C_RENT},
       {v:(ob['Royalty']||0)+(ob['Delivery']||0)+(ob['Others']||0), c:C_OTH},
     ];
-    let ssum=0; gs.forEach(g=>{ ssum+=g.v; });
-    const resid=(d.cost||0)-ssum;
+    let ssum=0; gs.forEach(g=>{ if(g.v<0) g.v=0; ssum+=g.v; });
+    const costV=Math.max(0, d.cost||0);
+    const resid=costV-ssum;
     if(resid>1) gs[3].v+=resid;             // 兜底：分类未覆盖的成本并入「其他费用」，保证柱顶 = 总成本
+    else if(resid<-0.5 && ssum>0){ const k=costV/ssum; gs.forEach(g=>{ g.v*=k; }); }   // 负值冲减费用：四段等比缩，柱顶仍 = 总成本
     let acc=0;
     gs.forEach(g=>{
       if(g.v<=0) return;
@@ -1747,10 +1754,10 @@ function renderCatPie(){
   const a = aggFor(state.year, state.mseq);
   const by = a.byCat['Net Sales']||{};
   const gpBy = a.byCat['Gross Profit']||{};
-  const slices = (SUB_ORDER['Net Sales']||[]).filter(s=>(by[s]||0)>0)
+  const slices = (SUB_ORDER['Net Sales']||[]).filter(s=> (by[s]||0)!==0)
     .map(s=>({key:s, label:NM(s), value:by[s], gpPct: by[s]? fmtPct((gpBy[s]||0)/by[s],1) : '—', color:PIE_COLORS[SUB_ORDER['Net Sales'].indexOf(s)%PIE_COLORS.length]}));
   const el=document.getElementById('catPie');
-  el.innerHTML = slices.length? pieSvg(slices, {centerLabel:L('salesTot')}) : '<div style="padding:30px;text-align:center;color:var(--sub)">'+L('noData')+'</div>';
+  el.innerHTML = slices.some(s=>s.value>0)? pieSvg(slices, {centerLabel:L('salesTot'), total: sum(slices.map(s=>s.value))}) : '<div style="padding:30px;text-align:center;color:var(--sub)">'+L('noData')+'</div>';
   document.getElementById('catLegend').innerHTML = legendHtml(slices, {header:L('gpPct'), key:'gpPct', totalExtra: a.netSales? fmtPct(a.gp/a.netSales,1) : '—'});
   bindPie(el, slices, 'Net Sales');
 }
@@ -1758,10 +1765,10 @@ function renderExpPie(){
   const a = aggFor(state.year, state.mseq);
   const by = a.byCat['Operating Expenses']||{};
   const order = SUB_ORDER['Operating Expenses']||[];
-  const slices = order.filter(s=>(by[s]||0)>0)
+  const slices = order.filter(s=> (by[s]||0)!==0)
     .map(s=>({key:s, label:s==='Others'? (state.lang==='zh'?'其他费用':'Other Expenses') : NM(s), value:by[s], nsPct: a.netSales? fmtPct(by[s]/a.netSales,1) : '—', color:PIE_COLORS[order.indexOf(s)%PIE_COLORS.length]}));
   const el=document.getElementById('expPie');
-  el.innerHTML = slices.length? pieSvg(slices, {centerLabel:L('expTot')}) : '<div style="padding:30px;text-align:center;color:var(--sub)">'+L('noData')+'</div>';
+  el.innerHTML = slices.some(s=>s.value>0)? pieSvg(slices, {centerLabel:L('expTot'), total: sum(slices.map(s=>s.value))}) : '<div style="padding:30px;text-align:center;color:var(--sub)">'+L('noData')+'</div>';
   document.getElementById('expLegend').innerHTML = legendHtml(slices, {header:L('pctNs'), key:'nsPct', totalExtra: a.netSales? fmtPct(a.opex/a.netSales,1) : '—'});
   bindPie(el, slices, 'Operating Expenses');
 }
@@ -1769,16 +1776,19 @@ function pieSvg(slices, opts){
   // 英文长标签 + 标签碰撞避让推远 → viewBox 加宽容纳（用户 08-20「英文下两圆环标签溢出」）
   const W = state.lang==='en'? 480 : 380, H=280, cx = W/2, cy=140, R=80, r=52;
   const total = sum(slices.map(s=>s.value));
+  const posTotal = sum(slices.map(s=> s.value>0? s.value : 0));   // 画弧用正值口径；负值（冲减）只在图例呈现，不画弧
+  const labelTotal = (opts && opts.total!=null)? opts.total : total;
   let svg='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" style="max-width:100%;height:auto;margin:0 auto;flex-shrink:0">';
   // 1) 画扇区 + 记录需标签的切片
   const specs=[]; let ang=-Math.PI/2;
   slices.forEach((s,i)=>{
-    const frac = total? s.value/total : 0; if(frac<=0) return;
+    if(!(s.value>0)) return;
+    const frac = posTotal? s.value/posTotal : 0; if(frac<=0) return;
     const a1=ang+frac*2*Math.PI, large=frac>0.5?1:0;
     const c0=Math.cos(ang), s0=Math.sin(ang), c1=Math.cos(a1), s1=Math.sin(a1);
     const d='M'+(cx+R*c0).toFixed(2)+' '+(cy+R*s0).toFixed(2)+' A'+R+' '+R+' 0 '+large+' 1 '+(cx+R*c1).toFixed(2)+' '+(cy+R*s1).toFixed(2)+' L'+(cx+r*c1).toFixed(2)+' '+(cy+r*s1).toFixed(2)+' A'+r+' '+r+' 0 '+large+' 0 '+(cx+r*c0).toFixed(2)+' '+(cy+r*s0).toFixed(2)+' Z';
     svg+='<path d="'+d+'" fill="'+s.color+'" stroke="#fff" stroke-width="1.5" data-idx="'+i+'" style="cursor:pointer"/>';
-    if(frac>=0.0005) specs.push({i:i, mid:ang+frac*Math.PI, frac:frac, label:s.label});
+    if(frac>=0.0005) specs.push({i:i, mid:ang+frac*Math.PI, frac: labelTotal? s.value/labelTotal : 0, label:s.label});
     ang=a1;
   });
   // 2) 计算各标签文本/宽度/理想位置
@@ -2054,6 +2064,19 @@ function renderCmp(){
     }
     return metVal(aggStore(year,mseq,r.key), metric);
   };
+  // 预算销售（门店对比卡固定全部门店口径、不受门店筛选影响）：按行类型取合计/城市/单店，与卡面数值同源
+  const budAt = (year, mseq, r)=>{
+    if(r.tot || r.sub){
+      let s=0, n=0;
+      selStores.forEach(x=>{
+        if(!r.tot && x.city!==r.key) return;
+        const bd = budgetFields(x.store, year, mseq);
+        if(bd){ s+=bd.budget; n++; }
+      });
+      return n? {budget:s} : null;
+    }
+    return budgetFields(r.key, year, mseq);
+  };
   METRICS.forEach(metric=>{
     const rows = rowsBy(metric);
     rows.forEach(r=>{
@@ -2065,7 +2088,7 @@ function renderCmp(){
       const mainLab = metric==='Net Sales'? NM(metric) : '';
       const secCur = [[mainLab, numFmt(cur), null, null]];
       if(metric==='Net Sales'){
-        const bd = r.tot ? budgetFieldsAgg(state.year, state.mseq) : budgetFields(r.key, state.year, state.mseq);
+        const bd = budAt(state.year, state.mseq, r);
         if(bd && bd.budget>0){ secCur[0][2]=fmtPct(cur/bd.budget,1); secCur[0][3]='rate'; }   // 净销售额右侧 = 预算达成率（用户 08-24）
         if(bd){ secCur.push([state.lang==='zh'?'预算销售':'Budget', fmt(bd.budget,0), null, null]); }
       }
@@ -2074,8 +2097,8 @@ function renderCmp(){
       if(state.mseq!==0){
         const dp = del(pct(cur,pv));
         const secPrev = [[mainLab, pv!=null?numFmt(pv):'—', dp?dp.val:null, dp?dp.cls:null]];
-        if(metric==='Net Sales' && pr && pr.year===2026){
-          const pb = r.tot? budgetFieldsAgg(pr.year, pr.mseq) : budgetFields(r.key, pr.year, pr.mseq);
+        if(metric==='Net Sales' && pr && pr.year!=null){
+          const pb = budAt(pr.year, pr.mseq, r);
           if(pb){ secPrev.push([state.lang==='zh'?'预算销售':'Budget', fmt(pb.budget,0), null, null]); }
         }
         secs.push({lab:L('opsPrev'), rows:secPrev});
