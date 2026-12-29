@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>可颂坊 Croissanterie · 两地 2026 年度 Business Review（整合优化版）</title>
+<title>可颂坊 Croissanterie · 两地 2026 经营复盘 &amp; 2027 重要规划</title>
 <style>
 :root{
   --bg:#F5F7F9;--card:#FFFFFF;--ink:#35404B;--muted:#758399;--line:#DEE5EC;
@@ -442,14 +442,29 @@ section[id]{scroll-margin-top:78px}
 .s1-adaptive{grid-template-columns:minmax(0,1fr) minmax(0,1.55fr) minmax(0,1fr);align-items:stretch}
 .s1-adaptive > .card{height:100%}
 @media(max-width:980px){.s1-adaptive{grid-template-columns:1fr}}
+
+.part-divider{margin:36px 0 8px;padding:18px 22px;background:#2F3A4B;color:#fff;border-radius:14px;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.part-divider .part-no{font-size:12px;letter-spacing:2px;color:#B8C7DA;font-weight:700}
+.part-divider h2{font-size:24px;margin:0;color:#fff;line-height:1.25}
+.part-divider .part-desc{flex-basis:100%;font-size:12.5px;color:#C9D6E4;line-height:1.6;margin-top:4px}
+.part-divider.second{background:#4A5A6E}
+.part-divider .part-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#A7BEE0;margin-right:8px;vertical-align:middle}
+@media(max-width:650px){.part-divider{padding:14px 16px}.part-divider h2{font-size:20px}}
+
+.prod-table{width:100%;table-layout:fixed;font-size:11.5px}
+.prod-table th:nth-child(1),.prod-table td:nth-child(1){width:15%;text-align:left;white-space:normal}
+.prod-table th:nth-child(2),.prod-table td:nth-child(2){width:27%;text-align:left;white-space:normal}
+.prod-table th:nth-child(3),.prod-table td:nth-child(3){width:28%;text-align:left;white-space:normal}
+.prod-table th:nth-child(4),.prod-table td:nth-child(4){width:30%;text-align:left;white-space:normal}
+.prod-table th{text-align:left;white-space:normal}
 </style>
 </head>
-<body><header class="topbar"><div class="topbar-inner"><a class="topbar-brand" href="#s1"><span class="brand-dot"></span>2026 两地经营复盘</a><nav class="topbar-links"><a href="#read-guide">口径速查</a><a href="#s1">董事会先看</a><a href="#s2">经营成绩</a><a href="#s3">产品与新品研发</a><a href="#s4">时段与排产</a><a href="#s5">营销与品牌</a><a href="#s6">财务与现金</a><a href="#s7">门店经营模型</a><a href="#expansion-2027">2027 拓店</a><a href="#s8">风险与机会</a></nav></div></header>
+<body><header class="topbar"><div class="topbar-inner"><a class="topbar-brand" href="#s1"><span class="brand-dot"></span>2026 经营复盘 · 2027 重要规划</a><nav class="topbar-links"><a href="#read-guide">口径速查</a><a href="#s1">董事会先看</a><a href="#s2">经营成绩</a><a href="#s3">产品与新品研发</a><a href="#s4">时段与排产</a><a href="#s5">营销与品牌</a><a href="#s6">财务与现金</a><a href="#s7">门店经营模型</a><a href="#s10">2027 重要规划</a><a href="#s8">风险与机会</a></nav></div></header>
 <main class="wrap">
 <header class="hero">
-<div class="eyebrow">2026 年度经营复盘 · 董事会 PPT 前期资料库</div>
-<h1>可颂坊 Croissanterie · 两地 Business Review</h1>
-<div class="sub">深圳 · 上海 · 经营结果、产品研发、营销、财务与 2027 决策线索</div>
+<div class="eyebrow">2026 经营复盘 · 2027 重要规划 · 董事会 PPT 前期资料库</div>
+<h1>可颂坊 Croissanterie · 两地 2026 经营复盘 &amp; 2027 重要规划</h1>
+<div class="sub">深圳 · 上海 · 第一部分 2026 经营复盘（01–08）；第二部分 2027 重要规划（拓店、产品、Smart Marketing、供应、门店与财务）</div>
 <div class="meta">定量数据截至 <b>2026-12-23</b>；财务 P&amp;L 截至 <b>2026-11</b>。12 月完结后数据由原经手人统一更新。定量以 <b>银豹 POS</b> 和财务 P&amp;L 为准；市场部月报、半月报和历史董事会报告主要用于补充经营背景与文字洞察。 市场部月报 2026 年 1–11 月已接入，用于计划/动作核对。</div>
 </header><div class="card" id="read-guide" style="margin-top:16px">
 <h3>阅读说明与口径速查（给同事做 PPT 用）</h3>
@@ -464,11 +479,11 @@ section[id]{scroll-margin-top:78px}
 <tr><td class="l"><b>2027 拓店假设</b></td><td class="l">预算假设新增 <b>6 家（深圳 5 + 上海 1）</b>：深圳建议分两批（2 + 3），先复制社区轻养店；上海 1 家做“全日段烘焙餐吧”跨界试点。详见第 07 节 <a href="#expansion-2027">2027 拓店方案</a>。</td><td class="l">外部依据看配套 <a href="https://cecillia8816.github.io/bake-ops/bakery-report-2026/" target="_blank">《2026 烘焙行业调研报告》</a> 第 07–08 章；内部租金/投资/销售假设待预算填写，行业样本数字不能直接当本店预测。</td></tr></table></div>
 <div class="grid g2" style="margin-top:10px">
 <div class="mini"><b>本报告专用简称</b><br/><b>西丽 CK</b> = 中央厨房；<b>HPP</b> = 高压冷杀菌果汁（第三方合作试验）；<b>SABC</b> = 全城累计销售等级；<b>零售 10 店</b> = 深圳 8 店 + 上海 2 店；<b>老 7 店</b> = 不含 2026 三家新店的同店池；<b>AC</b> = 客单价、<b>TC</b> = 单数。</div>
-<div class="mini"><b>和看板 / AI 一起用</b><br/>① 银豹/财务数字直接查日常看板；与本文不一致时，先核门店池、日期、Gross/Net 和是否含团餐。② 可直接把本 HTML 交给 AI，让它按 01–08 节引用；每节标题带编号。③ 月报文字引用保留“月报记录”标签；④ 所有数据由原经手人统一拉取更新，最终 PPT 不手改数字。</div>
+<div class="mini"><b>和看板 / AI 一起用</b><br/>① 银豹/财务数字直接查日常看板；与本文不一致时，先核门店池、日期、Gross/Net 和是否含团餐。② 可直接把本 HTML 交给 AI，让它按 01–08 节（第一部分）与第 09 节（第二部分）引用；每节标题带编号。③ 月报文字引用保留“月报记录”标签；④ 所有数据由原经手人统一拉取更新，最终 PPT 不手改数字。</div>
 </div>
 <div class="note"><span class="tag lav">阅读路径</span>01 董事会先看（结论）→ 02 经营成绩（城市、门店、渠道）→ 03 产品与新品研发 → 04 时段 → 05 营销与品牌 → 06 财务与现金 → 07 门店经营模型 → 08 风险与机会。</div>
 </div>
-<section class="section" id="s1">
+<div class="part-divider first"><span class="part-dot"></span><span class="part-no">PART 01</span><h2>2026 年经营复盘</h2><div class="part-desc">回答“2026 年发生了什么、为什么”：经营结果、产品与研发、时段、营销、财务、门店模型、风险与机会。数据截至 2026-12-23；财务 P&amp;L 截至 11 月。</div></div><section class="section" id="s1">
 <div class="section-title"><div class="sec-top"><span class="no">01</span><h2>董事会先看：2026 年大盘承压，增长只在三条线上成立</h2></div><div class="sec-desc">收入下滑与门店结构调整同时发生：零售 10 店实收 ¥20.497m，老 7 店同店 -17.3%；新店和西丽 CK、团餐/企业订单、健康与轻食产品是仅有的三条已验证增长线。</div></div>
 <div class="grid g3 s1-adaptive">
 <div class="card"><h3>收入下滑叠加门店结构调整</h3><div class="hl blue"><b>收入下滑与门店结构调整同时发生。</b>
@@ -933,7 +948,33 @@ section[id]{scroll-margin-top:78px}
 <li><b>目标模型：</b>月销从 550 千元到 700 千元——早餐 +20 千、午餐 +60 千、下午茶 +40 千、节假日 +30 千；简餐占比从 6.4%→20%、主菜占比 25%、午餐占比升至 25%、下午茶升至 22%；月销 700 千元下 EBITDA 约 60 千元/月、年化约 720 千元。</li>
 <li><b>验收与边界：</b>月销 700 千元、简餐占比 20%、主菜占比 25%、节假日日均 2 万元；该区位盈利能力曾被验证（2024 年 EBITDA 1,800 千元以上），转型优于退出。正式投资前仍需补客流、座位数、时段销售桥、毛利、装修金额、停业损失与回收期。</li>
 </ul>
-</div><div class="note mkt-aid" data-mkt-aid="1"><span class="tag lav">月报记录</span>11 月月报：工作日日均 ¥21,303 已达标，但 9 个节假日目标缺口约 ¥7.5 万；客流同比 10 月 -21.8%、11 月 -24.5%；月报判断传统面包店在午餐/下午茶用餐环境和产品上有欠缺。改造要围绕非工作日客流与餐食场景，不能只靠促销。</div></div><div class="card" style="margin-top:12px"><h3>书城：月底确定退出，重点转为退出质量</h3><ul><li>银豹零售销售 ¥3.311m、达成 86.8%；财务 EBITDA -¥0.395m。</li><li>退出结论已经确定，不再把“租金降到 ¥30,000/月是否续租”作为待决策事项。</li><li>12 月及 2027 年初应追踪：退出成本、设备/库存处置、人员安排、客户与订单转移、对周边门店的销售承接；需确认剩余客户、账期与交接，避免把承接的大客户订单误读为门店自然增长。</li></ul></div><div class="card" id="expansion-2027" style="margin-top:12px">
+</div><div class="note mkt-aid" data-mkt-aid="1"><span class="tag lav">月报记录</span>11 月月报：工作日日均 ¥21,303 已达标，但 9 个节假日目标缺口约 ¥7.5 万；客流同比 10 月 -21.8%、11 月 -24.5%；月报判断传统面包店在午餐/下午茶用餐环境和产品上有欠缺。改造要围绕非工作日客流与餐食场景，不能只靠促销。</div></div><div class="card" style="margin-top:12px"><h3>书城：月底确定退出，重点转为退出质量</h3><ul><li>银豹零售销售 ¥3.311m、达成 86.8%；财务 EBITDA -¥0.395m。</li><li>退出结论已经确定，不再把“租金降到 ¥30,000/月是否续租”作为待决策事项。</li><li>12 月及 2027 年初应追踪：退出成本、设备/库存处置、人员安排、客户与订单转移、对周边门店的销售承接；需确认剩余客户、账期与交接，避免把承接的大客户订单误读为门店自然增长。</li></ul></div>
+</section>
+<section class="section" id="s8">
+<div class="section-title"><div class="sec-top"><span class="no">08</span><h2>风险与机会：五个风险要设阈值，五个机会要按验证节奏推进</h2></div><div class="sec-desc">风险集中在供应单点、西丽单客户、高固定成本门店、新店达成质量与促销毛利；机会在健康线、生日会/亲子场景、新店分型复制、分城市供应优化与陆家嘴改造。</div></div>
+<div class="grid g2">
+<div class="card">
+<h3>风险清单</h3>
+<div class="decision"><div class="owner">供应</div><div><b>供应单点集中：</b>上海 Vesta 占该城烘焙 62.1%，深圳豪麦 43.0% + 门店自制 22.6% + Vesta 19.9%；Vesta 产能受限、曾缺货，2027 新增 6 家店前必须先锁产能、交期与价格，再评估替代供应。</div><div class="status">高优先级</div></div>
+<div class="decision"><div class="owner">单客</div><div><b>西丽 CK 高度依赖单一客户：</b>2026 销售 ¥2.168m、EBITDA ¥0.620m，但 100% 来自团购/应收账款（大疆团餐）；续约、账期、食安与产能都集中在一个客户上，必须拆客户与毛利。</div><div class="status">高优先级</div></div>
+<div class="decision"><div class="owner">门店</div><div><b>高固定成本门店集中：</b>陆家嘴销售全司第一（¥6.562m）但达成 78.8%、EBITDA -¥0.548m，需定改造/保留/退出；书城 EBITDA -¥0.395m，退出已确定，重点转退出结算与订单承接。</div><div class="status">高优先级</div></div>
+<div class="decision"><div class="owner">新店</div><div><b>新店达成要看质量结构：</b>三家合计 119.7%（¥914,067）、占深圳零售 8 店 7.7%，报损 3.5%–8.7% 偏高；内部留有纯零售口径预警（94.7%，安荟邻 63.4%、印城市 82.9%、睿印里 129.1%），用来识别大单对店型判断的影响。</div><div class="status">需复核</div></div>
+<div class="decision"><div class="owner">毛利</div><div><b>促销与试吃把销售变成低质量增长：</b>全年 331 个活动、实收 ¥7.021m 但折让 ¥4.040m、ROAS 1.74；HPP 试吃后毛利率约 27.4%；折扣与试吃依赖必须设边界。</div><div class="status">高优先级</div></div>
+<div class="decision"><div class="owner">数据</div><div><b>口径混用风险：</b>Gross/Net、团餐/零售、新店/老店、内部/对外口径；正式 PPT 的每张图表下方都要放口径注释，新店对外只引用全量口径与产品/场景亮点，内部预警表不上会。</div><div class="status">持续治理</div></div>
+<div class="note mkt-aid"><span class="tag lav">月报记录</span>月报记录的执行风险：轻养欧包 1 月断货；6 月蓝莓桑葚、无花果乳酪欧包、爆汁肠法棍断货下市；7 月热压炉老化；3 月蛋糕开裂；8 月主体变更与 9 月陆家嘴证照；7 月饿了么活动掉线曝光 -10%。建议把“供应稳定、品质、设备、证照、活动键位”写进新品立项与活动上线前的检查表。</div>
+</div>
+<div class="card">
+<h3>机会清单</h3>
+<div class="decision"><div class="owner">产品</div><div><b>健康线已经跨城市跑通：</b>烘焙产品上市成功率深圳 15.4%（24/156）、上海 15.3%（9/59）；米面包、低糖/半糖/生酮、碱水与轻食可组成“健康烘焙”产品平台，继续当 2027 主线。</div><div class="status">可复制</div></div>
+<div class="decision"><div class="owner">场景</div><div><b>生日会 / 亲子派对是可单独产品化的高毛利场景：</b>睿印里 11 月三场生日会消费 ¥3,064、利润 ¥2,211、利润率 72.1%；配合新店产品结构（面包 44.8%、西点 25.7%、简餐 15.4%、饮品 6.1%）和下午茶/亲子客群做小范围试点。</div><div class="status">小范围试点</div></div>
+<div class="decision"><div class="owner">新店</div><div><b>新店模型先验证再复制：</b>三家新店全部超预算（119.7%）、占深圳零售 8 店 7.7%；2027 深圳 5 家分两批（2+3），讲产品与场景亮点，内部另看纯零售 30/60/90 天闸门（睿印里 129.1% 较干净）。</div><div class="status">30/60/90 天闸门</div></div>
+<div class="decision"><div class="owner">供应</div><div><b>分城市供应结构已经看清，可做定向优化：</b>深圳豪麦+自制+Vesta 三条线相对均衡；上海 Vesta 62.1% 单点，奥昆 9.5%、门店自制 14.4% 是可补充的第二梯队；2027 按城市分别锁产能和评估替代供应。</div><div class="status">分城市管理</div></div>
+<div class="decision"><div class="owner">陆家嘴</div><div><b>陆家嘴有明确改造路径：</b>健康轻养烘焙餐厅（产品/卖法/空间三件事，约 1,500 千元列入 2027 预算）；目标月销 550→700 千元、简餐占比 6.4%→20%、节假日日均 2 万元；需按最新报价、客流、时段销售桥与回收期复核后再决策。</div><div class="status">待投资决策</div></div>
+<div class="note mkt-aid"><span class="tag lav">月报记录</span>月报文字里的低风险试点：老品升级（深圳调理面包/吐司/三明治）、老字号联名（佳庆 35 元两盒 7 天 170 盒）、小规格半糖蛋糕（4 寸 48 元执行 112 次）投入较小、验证较快，可列入 2027 年优先试点。</div>
+</div>
+</div>
+</section>
+<section class="section" id="s10"><div class="part-divider second"><span class="part-dot"></span><span class="part-no">PART 02</span><h2>2027 年重要规划</h2><div class="part-desc">回答“2027 年重点做什么、按什么顺序和门槛做”：拓店方案、产品与研发、Smart Marketing、供应与产能、门店改造与退出、财务与资金，以及风险/机会对应动作。</div></div><div class="section-title"><div class="sec-top"><span class="no">09</span><h2>2027 重要规划：拓店、产品、Smart Marketing、供应、门店与财务</h2></div><div class="sec-desc">先把 2027 的增量来源和投入顺序定下来，再按 30/60/90 天闸门和财务门槛逐项放量；所有数字口径沿用第一部分，不另起一套。</div></div><div class="card" id="expansion-2027" style="margin-top:12px">
 <h3>2027 拓店方案：新增 6 家（深圳 5 家 + 上海 1 家）</h3>
 <div class="grid g4" style="margin:10px 0 12px">
 <div class="mini"><b>2027 新增门店</b>6 家<br/><span class="muted">深圳 5 家 + 上海 1 家（预算假设）</span></div>
@@ -968,33 +1009,153 @@ section[id]{scroll-margin-top:78px}
 </ul></div>
 </div>
 <div class="note"><span class="tag lav">口径</span>2027 新增 6 家（深圳 5 + 上海 1）为预算假设，具体点位与投资额尚未锁定。内部基线来自本报告 2026 经营数据（银豹 POS / 财务 P&amp;L，截至 12-23）；行业依据见配套 <a href="https://cecillia8816.github.io/bake-ops/bakery-report-2026/" target="_blank">《2026 烘焙行业调研报告》</a> 第 07–08 章；两份报告都发给同一同事制作预算 PPT，需保持 6 家总盘与分批节奏一致。</div>
+</div><div class="card" id="smart-marketing-2027" style="margin-top:12px">
+<h3>Smart Marketing 规划：从“活动数量”转向“分层、时段、场景、净贡献”</h3>
+<div class="hl blue"><b>定位：</b>Smart Marketing 不建新系统，用银豹 POS 现有数据把“卖给谁、什么时间卖、卖什么、给什么力度”固化成规则，再用净贡献、原价承接和复购验收；2026 年 331 个活动、活动实收 ¥7.021m、折让 ¥4.040m、ROAS 1.74 是起点。</div>
+<h4>一、银豹 POS 现阶段能支持什么（结果口径）</h4>
+<div class="grid g3">
+<div class="mini"><b>客群分层</b>客群拆分（会员/散客 × 活动/自然，含团餐大单）：2026 年分布：散客自然 52.3%、散客活动 25.4%、会员自然 3.4%、会员活动 5.0%、团餐大单 14.0%。<span class="muted">→ 大部分销售靠“散客+活动”，会员自然占比偏低。</span></div>
+<div class="mini"><b>会员复购</b>会员月度到店天数：2026 年 12,580 张会员卡有消费，当月 ≥2 天到店 5,492 张（43.7%），≥5 天 2,743 张；深圳 10,762 张、上海 1,818 张。<span class="muted">→ 可按常客/半熟/沉睡分层。</span></div>
+<div class="mini"><b>篮子与连带</b>全单篮子结构：2026 年 695,056 单中 239,709 单只买 1 件（34.5%）；高频同单搭配：草莓巧巧+黑巧彩针 6,024 次、白巧彩珠+黑巧彩针 5,031 次、经典可颂+酥皮菠萝包 2,757 次、热狗+招牌咖啡 1,532 次。<span class="muted">→ 单品单是加购与组合的直接空间。</span></div>
+<div class="mini"><b>活动效果</b>营销活动明细：512 个活动名，含实收、折让、单数、SKU 数、团餐分列。深圳会员/社区 ROAS 5.38、新品推广 4.43、午餐/套餐 1.99，平台外卖 1.85；上海套餐 3.89、会员/社区 5.60、早餐/早午餐 1.38（最大组）。<span class="muted">→ 按 ROAS/折扣率筛选活动。</span></div>
+<div class="mini"><b>时段与产品</b>银豹 POS 时段表 + 时段商品明细：每个时段卖什么、AC 多少、品类占比；可直接定时段排产与陈列。</div>
+<div class="mini"><b>渠道与支付</b>银豹支付方式与渠道明细：线下、外卖、团购、卡券、预付费；可看平台依赖和让利结构。</div>
 </div>
-</section>
-<section class="section" id="s8">
-<div class="section-title"><div class="sec-top"><span class="no">08</span><h2>风险与机会：五个风险要设阈值，五个机会要按验证节奏推进</h2></div><div class="sec-desc">风险集中在供应单点、西丽单客户、高固定成本门店、新店达成质量与促销毛利；机会在健康线、生日会/亲子场景、新店分型复制、分城市供应优化与陆家嘴改造。</div></div>
+<div class="note"><span class="tag lav">现在做不到</span>没有顾客画像标签（年龄/性别/职业/偏好）；POS 不能把活动拆成新客/老客；活动名靠人工归类（满赠实收记 0、折让才记金额，容易误判）；没有触达执行记录（短信/企微/券发放）；没有竞品/商圈客流。这些要靠活动计划表、触达记录和外部数据补。</div>
+<h4>二、前置引导：用“结果→规则→领先指标→阈值触发”四步</h4>
 <div class="grid g2">
-<div class="card">
-<h3>风险清单</h3>
-<div class="decision"><div class="owner">供应</div><div><b>供应单点集中：</b>上海 Vesta 占该城烘焙 62.1%，深圳豪麦 43.0% + 门店自制 22.6% + Vesta 19.9%；Vesta 产能受限、曾缺货，2027 新增 6 家店前必须先锁产能、交期与价格，再评估替代供应。</div><div class="status">高优先级</div></div>
-<div class="decision"><div class="owner">单客</div><div><b>西丽 CK 高度依赖单一客户：</b>2026 销售 ¥2.168m、EBITDA ¥0.620m，但 100% 来自团购/应收账款（大疆团餐）；续约、账期、食安与产能都集中在一个客户上，必须拆客户与毛利。</div><div class="status">高优先级</div></div>
-<div class="decision"><div class="owner">门店</div><div><b>高固定成本门店集中：</b>陆家嘴销售全司第一（¥6.562m）但达成 78.8%、EBITDA -¥0.548m，需定改造/保留/退出；书城 EBITDA -¥0.395m，退出已确定，重点转退出结算与订单承接。</div><div class="status">高优先级</div></div>
-<div class="decision"><div class="owner">新店</div><div><b>新店达成要看质量结构：</b>三家合计 119.7%（¥914,067）、占深圳零售 8 店 7.7%，报损 3.5%–8.7% 偏高；内部留有纯零售口径预警（94.7%，安荟邻 63.4%、印城市 82.9%、睿印里 129.1%），用来识别大单对店型判断的影响。</div><div class="status">需复核</div></div>
-<div class="decision"><div class="owner">毛利</div><div><b>促销与试吃把销售变成低质量增长：</b>全年 331 个活动、实收 ¥7.021m 但折让 ¥4.040m、ROAS 1.74；HPP 试吃后毛利率约 27.4%；折扣与试吃依赖必须设边界。</div><div class="status">高优先级</div></div>
-<div class="decision"><div class="owner">数据</div><div><b>口径混用风险：</b>Gross/Net、团餐/零售、新店/老店、内部/对外口径；正式 PPT 的每张图表下方都要放口径注释，新店对外只引用全量口径与产品/场景亮点，内部预警表不上会。</div><div class="status">持续治理</div></div>
-<div class="note mkt-aid"><span class="tag lav">月报记录</span>月报记录的执行风险：轻养欧包 1 月断货；6 月蓝莓桑葚、无花果乳酪欧包、爆汁肠法棍断货下市；7 月热压炉老化；3 月蛋糕开裂；8 月主体变更与 9 月陆家嘴证照；7 月饿了么活动掉线曝光 -10%。建议把“供应稳定、品质、设备、证照、活动键位”写进新品立项与活动上线前的检查表。</div>
+<div class="mini"><b>1. 领先信号</b>
+<ul>
+<li><b>会员：</b>上月复购天数、到店频次分层（≥5 天/2–4 天/1 天）；新客首单、沉睡召回。</li>
+<li><b>连带：</b>单品单占比（34.5%）、高频同单搭配次数。</li>
+<li><b>时段：</b>各时段 AC、某品类时段占比、售罄/断货。</li>
+<li><b>活动：</b>参与单数、折让率、原价占比、7 天参与节奏（<span class="muted">营销活动表只看结果，参与节奏可以提前看</span>）。</li>
+<li><b>报损/库存：</b>日均销量、售罄率、报损率。</li>
+</ul></div>
+<div class="mini"><b>2. 固化事前规则（把 2026 复盘的有效做法写成规则）</b>
+<ul>
+<li><b>选品：</b>新品只给 S/A 候选（烘焙上市成功率深圳 15.4%、上海 15.3%）；先单店试再全店，失败即退出。</li>
+<li><b>组合：</b>按高频同单搭配固定套餐（甜甜圈双拼、可颂+菠萝包、热狗+咖啡），目标压降单品单占比。</li>
+<li><b>时段/排产：</b>按银豹时段表 × 时段商品明细定时段品类配比与出炉。</li>
+<li><b>活动：</b>会员/社区（ROAS 5.38）、新品推广（4.43）、套餐（3.89）优先；平台外卖（1.85）扣佣金后再看；满赠替代直接折扣。</li>
+<li><b>会员：</b>月初按会员月度到店天数分层：常客复购权益、沉睡召回、新客首单；周三会员日不改，按层给内容。</li>
+<li><b>退出：</b>每档活动提前设预算上限、周期、毛利底线，达标留、不达标停（HPP 试验是反例）。</li>
+</ul></div>
 </div>
-<div class="card">
-<h3>机会清单</h3>
-<div class="decision"><div class="owner">产品</div><div><b>健康线已经跨城市跑通：</b>烘焙产品上市成功率深圳 15.4%（24/156）、上海 15.3%（9/59）；米面包、低糖/半糖/生酮、碱水与轻食可组成“健康烘焙”产品平台，继续当 2027 主线。</div><div class="status">可复制</div></div>
-<div class="decision"><div class="owner">场景</div><div><b>生日会 / 亲子派对是可单独产品化的高毛利场景：</b>睿印里 11 月三场生日会消费 ¥3,064、利润 ¥2,211、利润率 72.1%；配合新店产品结构（面包 44.8%、西点 25.7%、简餐 15.4%、饮品 6.1%）和下午茶/亲子客群做小范围试点。</div><div class="status">小范围试点</div></div>
-<div class="decision"><div class="owner">新店</div><div><b>新店模型先验证再复制：</b>三家新店全部超预算（119.7%）、占深圳零售 8 店 7.7%；2027 深圳 5 家分两批（2+3），讲产品与场景亮点，内部另看纯零售 30/60/90 天闸门（睿印里 129.1% 较干净）。</div><div class="status">30/60/90 天闸门</div></div>
-<div class="decision"><div class="owner">供应</div><div><b>分城市供应结构已经看清，可做定向优化：</b>深圳豪麦+自制+Vesta 三条线相对均衡；上海 Vesta 62.1% 单点，奥昆 9.5%、门店自制 14.4% 是可补充的第二梯队；2027 按城市分别锁产能和评估替代供应。</div><div class="status">分城市管理</div></div>
-<div class="decision"><div class="owner">陆家嘴</div><div><b>陆家嘴有明确改造路径：</b>健康轻养烘焙餐厅（产品/卖法/空间三件事，约 1,500 千元列入 2027 预算）；目标月销 550→700 千元、简餐占比 6.4%→20%、节假日日均 2 万元；需按最新报价、客流、时段销售桥与回收期复核后再决策。</div><div class="status">待投资决策</div></div>
-<div class="note mkt-aid"><span class="tag lav">月报记录</span>月报文字里的低风险试点：老品升级（深圳调理面包/吐司/三明治）、老字号联名（佳庆 35 元两盒 7 天 170 盒）、小规格半糖蛋糕（4 寸 48 元执行 112 次）投入较小、验证较快，可列入 2027 年优先试点。</div>
+<div class="mini" style="margin-top:10px"><b>3. 事中盯领先指标（日/周）＋ 4. 阈值触发</b>
+<ul>
+<li><b>会员：</b>本周到店会员人数、会员单数、会员 AC → 低于阈值追加触达或调权益。</li>
+<li><b>连带：</b>单品单占比、连带件数 → 恶化则调陈列/组合。</li>
+<li><b>活动：</b>参与单数、折让率、原价占比 → 7 天不达标降档或停。</li>
+<li><b>排产：</b>时段 AC、缺货/售罄 → 次日调排产。</li>
+</ul></div>
+<h4>三、2027 四条 Smart Marketing 动作（都建立在现有数据上）</h4>
+<div class="grid g2">
+<div class="mini"><b>① 会员分层经营（深圳重点）</b>
+<ul>
+<li>深圳会员自然占比仅 3.4%、会员实收 15.3%、会员 AC ¥36.6；上海会员实收 2.8%、1,818 张卡。</li>
+<li>动作：用会员月度到店天数分层（≥5 天常客、2–4 天、1 天新客/沉睡），按层给权益；周三会员日不改；上海先补会员基数。</li>
+<li>指标：会员实收占比、会员 AC、复购频次、新客首单。</li>
+</ul></div>
+<div class="mini"><b>② 连带与组合（全城）</b>
+<ul>
+<li>2026 单品单 34.5%；高频搭配已有清单。</li>
+<li>动作：把高频搭配做成固定组合（早餐面包+饮品、甜甜圈双拼、热狗+咖啡），在结账动线和陈列上推。</li>
+<li>指标：单品单占比下降、连带件数、AC。</li>
+</ul></div>
+<div class="mini"><b>③ 活动按净贡献筛选</b>
+<ul>
+<li>2026 活动 331 个、折让 ¥4.040m、ROAS 1.74。</li>
+<li>动作：保留会员/社区、新品推广、套餐；压缩泛折扣与平台低效让利；平台外卖按扣佣后净贡献考核；满赠替代直接折扣并设预算上限。</li>
+<li>指标：活动 ROAS、净贡献、原价承接、参与单数。</li>
+</ul></div>
+<div class="mini"><b>④ 时段与场景</b>
+<ul>
+<li>动作：按时段定产品组合（早餐组合、午餐简餐+饮品、下午茶甜点+饮品）；生日会/亲子派对（睿印里 3 场利润率 72.1%）作为可复制场景产品，按场次/毛利核算。</li>
+<li>指标：时段 AC、套餐占比、场景单场利润/复购。</li>
+</ul></div>
 </div>
+</div><div class="card" id="product-plan-2027" style="margin-top:12px">
+<h3>产品与研发规划：面包做底盘、西点做利润、简餐做增量、健康线品牌化、爆品管线化</h3>
+<div class="hl blue"><b>2027 产品总判断（内外对照）：</b>外部趋势是“健康化 + 餐食化 + 质价比 + 爆品寿命变短”；内部 2026 年验证出三件事——简餐是唯一抗跌且高成长的品类、8–20 元质价比小件是基本盘、健康款有销售但散落在各 SKU。2027 不再押单个爆品，而是把产品结构按“底盘—增量—利润—品牌—管线”五条线管理，并用银豹数据每季复盘。</div>
+<h4>一、2026 内部结构：底盘、增量与短板</h4>
+<div class="table-scroll"><table class="prod-table">
+<tr><th class="l">维度</th><th class="l">2026 实际（银豹 POS）</th><th class="l">外部/行业对照</th><th class="l">2027 动作与目标</th></tr>
+<tr><td class="l"><b>品类结构</b></td><td class="l">零售 10 店产品口径：面包 47.6%、西点 22.4%、饮品 9.8%、简餐 9.3%、中点 6.1%、OEM 4.8%；2025→2026 面包 51.3%→47.6%（-3.7pp）、简餐 5.7%→9.3%（+3.6pp）、西点 20.3%→22.4%（+2.0pp）。</td><td class="l">行业：面包从零食变一餐，料理面包/烘焙+餐+堂食是方向；中点收缩、烘焙主食化。</td><td class="l">面包做底盘（保基本盘，不再靠面包单品类拉动）；西点做利润；简餐占比从 9.3% 提到 <b>15%+</b>；中点继续收缩或精选少数款。</td></tr>
+<tr><td class="l"><b>健康线</b></td><td class="l">烘焙产品上市成功率深圳 15.4%（24/156）、上海 15.3%（9/59）；健康款已跑出（姜黄奇亚籽欧包、全麦无糖吐司、黑麦芽酸种欧包、米面包等），但散落在各 SKU，没有独立产品线、主推位与标签话术。</td><td class="l">艾媒：营养 59.7%、配料表 54.8% 排在价格前；盒马“清洁标签蛋挞” 5 天销量涨 5 倍；品牌清洁标签先行合规（2027-03-16 新标签法规）。</td><td class="l"><b>健康线品牌化：</b>把无糖/低糖/全麦/黑裸麦/生酮/无麸质归整为“轻养/清洁标签”线，独立陈列、主推位、标签话术；2027-03 前完成合规标签切换。</td></tr>
+<tr><td class="l"><b>价格带</b></td><td class="l">烘焙供应商看板/行业报告口径：8–20 元占深圳约 69%、上海约 74%；30 元以上仅深圳约 10.6%、上海约 4.1%；50 元以上深圳约 4.7%、上海约 0.3%。现有客单价深圳 ¥33.6、上海 ¥32.1。</td><td class="l">山姆/盒马/幸福西饼的质价比小件是强势区；山姆 59.9 元瑞士卷/千层类分享装是分享型高价值模型。</td><td class="l"><b>补高价值感一档：</b>守住 8–20 元质价比底盘；新增 55–70 元档（6 寸千层、分享装蛋糕、礼盒），把 30 元以上占比从约 6%–10% 提到 <b>15%</b>，打破 33 元客单天花板。</td></tr>
+<tr><td class="l"><b>餐食/简餐</b></td><td class="l">简餐是唯一抗跌品类（行业报告同店口径：深圳 -1.4%、上海 +143.5%）；2026 简餐 9.3%、2025 5.7%；热狗、贝果堡、鸡胸肉堡 20–24 元单品已有量；La Barra 6 款热食堡 ¥336,022、13,463 份、占上海零售产品 4.0%。</td><td class="l">料理面包 19–25 元饭点排队、Tims 咖啡+暖食；上海对 20 元以上餐类接受度已建立。</td><td class="l"><b>简餐做增量：</b>深圳守住肠仔/三明治/恰巴塔，上探 20 元档；上海把热食堡、三明治、塔可、晚间轻食组合成“烘焙正餐化”；简餐占比 9.3%→<b>15%+</b>，上海再高。</td></tr>
+<tr><td class="l"><b>爆品与新品</b></td><td class="l">新品占零售 20.8%（深圳 22.2%、上海 18.7%）；迪拜软曲奇从 5 月首销到单粒/2 粒/4 粒梯级、占深圳零售 4.4%；La Barra 热食堡成上海大单品；HPP 试吃后毛利率约 27.4%、瑞金试吃占销量 66%，只算试验。</td><td class="l">迪拜巧克力 2026 全球外溢，但“超长蛋挞”一个月下架——<b>爆品寿命在缩短</b>。</td><td class="l"><b>爆品管线化：</b>季度 1 主题（时令/联名/健康/质价比）；新品只给 S/A 候选，先单店试再全店；新品贡献维持 <b>20%+</b>；失败即退出（HPP 设退出线）。</td></tr>
+<tr><td class="l"><b>饮品与时段</b></td><td class="l">饮品占两地约 9%–10%，客单偏低；新店饮品做到 7.6%–13.3%；没有日咖夜酒、没有拿得出手的特调；新店早餐 15%–16%、下午茶 18%–34%，时段组合有基础。</td><td class="l">日咖夜酒把固定成本降 30%–40%、坪效 2–3 倍；微醺经济千亿级。</td><td class="l">深圳先做“咖啡+烘焙套餐”提连带，饮品占比向 12%–15% 走；上海 1 家跨界店试点日咖啡+夜低度酒；新增烘焙门店不把酒饮当主线。</td></tr>
+<tr><td class="l"><b>报损</b></td><td class="l">2026 面包报损率深圳 3.8%、上海 2.7%，西点 1.5%；新店安荟邻/睿印里 3.5%–3.7%，印城市 8.7% 偏高。</td><td class="l">行业常态 15%–20%，标杆约 3%；每降 1pp 对月流水 27 万元的店约增利润 2,700 元。</td><td class="l">把“少量多批+晚间折扣+订货管理”写成开业标准流程；新店报损上限设 ≤4%（印城市需压降）。</td></tr>
+</table></div>
+<div class="note"><span class="tag lav">口径</span>内部品类与新品：本报告零售 10 店、2026-01-01~12-23；外部趋势与价格带：配套《2026 烘焙行业调研报告》；行业报告口径为现役 10 店、2026-01-01~12-22，同店同比剔除新店。两者时间差 1 天，金额不逐分对账。</div>
+<h4>二、2027 五条产品战略（结论）</h4>
+<div class="grid g2">
+<div class="mini"><b>① 面包做底盘：守基本盘</b>
+<ul>
+<li>面包 47.6% 仍是最大品类，但 2025→2026 占比 -3.7pp；不再靠面包单品类拉动增长。</li>
+<li>动作：保留经典可颂、菠萝包、肠仔丹麦等质价比爆款；精简长尾，把资源给高周转+高复购款。</li>
+<li>指标：面包占比、核心 SKU 复购、报损≤3.5%。</li>
+</ul></div>
+<div class="mini"><b>② 西点做利润：小规格 + 分享装</b>
+<ul>
+<li>西点 22.4%（+2.0pp）；小规格健康西点两地都成立；高价值感一档仍空白。</li>
+<li>动作：4 寸小规格、半糖/生酮/无麸质西点继续做；新增 55–70 元千层/分享装/礼盒；30 元以上占比拉到 15%。</li>
+<li>指标：西点占比、30 元以上占比、西点毛利率。</li>
+</ul></div>
+<div class="mini"><b>③ 简餐做增量：烘焙正餐化</b>
+<ul>
+<li>简餐 5.7%→9.3%，是唯一抗跌且高成长品类；上海 +143.5%（行业报告口径）。</li>
+<li>动作：深圳守住肠仔/三明治/恰巴塔并上探 20 元档；上海热食堡+三明治+塔可+晚间轻食；La Barra 6 款继续延展。</li>
+<li>指标：简餐占比 15%+、午餐/晚餐时段销售占比、简餐毛利率。</li>
+</ul></div>
+<div class="mini"><b>④ 健康线品牌化：合规先行</b>
+<ul>
+<li>健康款有销售但散落，缺独立产品线、主推位、标签话术。</li>
+<li>动作：把无糖/低糖/全麦/黑裸麦/生酮/无麸质归整为“轻养/清洁标签”线；2027-03-16 新标签法规前完成标签切换；配料表透明化，对标盒马“配料表干净”打法。</li>
+<li>指标：健康线占比、S+A 率（深圳 15.4%、上海 15.3%）、原价占比。</li>
+</ul></div>
 </div>
-</section>
-<div class="footer">可颂坊 Croissanterie · 两地 2026 Business Review 整合优化版 · 定量截止 2026-12-23 · 12/31 后更新 · 数据源：银豹 POS、财务 P&amp;L、市场部文字报告、半月报、历史董事会报告<br/>更新底座：本地自动聚合数据与生成脚本已保留在同一工作目录；12/31 后需先刷新银豹/财务数据，再重新生成，不直接手改最终 HTML。</div>
+<div class="mini" style="margin-top:10px"><b>⑤ 爆品管线化：季度主题 + 数据复盘</b>
+<ul>
+<li>2026 新品贡献 20.8%、迪拜软曲奇与 La Barra 证明“供应链速度可以做出爆品”，但爆品寿命在缩短（超长蛋挞一个月下架）。</li>
+<li>机制：每季 1 个主题（时令/联名/健康/质价比）+ 小批量测试 → 银豹数据复盘 → 放大或淘汰；新品只给 S/A 候选资源，先单店试再全店。</li>
+<li>指标：新品贡献保持 20%+、新品 S+A 率、单店试销→全店复制的比例；HPP 类外部合作设退出线。</li>
+</ul></div>
+<h4>三、深沪差异化产品配置</h4>
+<div class="grid g2">
+<div class="mini"><b>深圳</b>
+<ul>
+<li><b>定位：</b>小件质价比 + 健康线（8–20 元，社区/商场）。</li>
+<li><b>重点：</b>轻养面包/吐司、三明治/恰巴塔、半糖/生酮小规格西点、迪拜软曲奇规格梯度。</li>
+<li><b>目标：</b>简餐占比提升、健康线品牌化、新品贡献 20%+、饮品向 12%–15% 走。</li>
+</ul></div>
+<div class="mini"><b>上海</b>
+<ul>
+<li><b>定位：</b>可颂家族 + 热食堡/三明治正餐化 + 晚间轻食（20–30 元带，已有接受度）。</li>
+<li><b>重点：</b>La Barra 热食堡系列延展、米面包、主食三明治/恰巴塔；1 家跨界店试点日咖啡+夜低度酒。</li>
+<li><b>目标：</b>简餐占比更高、套餐/组合提客单、把 30 元以上占比从约 4% 提到两位数。</li>
+</ul></div>
+</div>
+<div class="note"><span class="tag lav">外部依据</span>《2026 烘焙行业调研报告》第 09 章、第 07–08 章（深圳扩张评估、上海扩张评估）；本报告第 02、03、07 节内部数据。行业样本数字不作单店预测，2027 预算再定具体金额与资源。</div>
+</div><div class="card" id="supply-plan-2027" style="margin-top:12px">
+<h3>供应与产能规划：分城市锁产能，再谈替代</h3>
+<div class="grid g2">
+<div class="mini"><b>深圳</b>豪麦 43.0% + 门店自制 22.6% + Vesta 19.9%，三条线相对均衡；新店 5 家前保豪麦产能、精简自制 SKU（158 个、S+A 14.6%）。</div>
+<div class="mini"><b>上海</b>Vesta 62.1% 单点，门店自制 14.4%、奥昆 9.5%；2027 先锁 Vesta 产能/交期/价格，再评估第二供应（奥昆/门店自制/引入豪麦）。</div>
+</div>
+<div class="note"><span class="tag lav">2027 动作</span>按城市每月看产能、交期、起订量、缺货/交付、S+A 率；生鲜/半成品供应与中央工厂（西丽 CK）产能按 6 家新店 + 团餐订单重算。</div>
+</div><div class="card" id="store-finance-plan-2027" style="margin-top:12px">
+<h3>门店与财务规划：新店分型、陆家嘴改造、书城退出与资金</h3>
+<div class="grid g2">
+<div class="mini"><b>新店：</b>2027 新增 6 家（深圳 5 + 上海 1），分两批 2+3；第一批以睿印里/安荟邻客群分型验证，内部用纯零售 30/60/90 天闸门；第二批 3 家含 1 家轻模型试点。</div>
+<div class="mini"><b>陆家嘴：</b>按“健康轻养烘焙餐厅”改造方案，约 1,500 千元列入 2027 预算；目标月销 550→700 千元、简餐 6.4%→20%、节假日日均 2 万元；待按最新报价/客流/回收期复核。</div>
+<div class="mini"><b>书城：</b>退出已确定，2027 初跟进退出结算、设备/库存处置、人员与订单承接。</div>
+<div class="mini"><b>财务与资金：</b>12 店 P&amp;L 至 11 月 EBITDA -¥1.608m；历史 880 千元资金需求仅作背景；2027 预算按新店 Capex、改造投入、供应产能与现金流重算。</div>
+</div>
+<div class="note"><span class="tag lav">财务门槛</span>新店/改造投资先设回收期、EBITDA、报损与关店阈值；达不到不扩。</div>
+</div></section><div class="footer">可颂坊 Croissanterie · 两地 2026 经营复盘 &amp; 2027 重要规划 整合优化版 · 定量截止 2026-12-23 · 12/31 后更新 · 数据源：银豹 POS、财务 P&amp;L、市场部文字报告、半月报、历史董事会报告<br/>更新底座：本地自动聚合数据与生成脚本已保留在同一工作目录；12/31 后需先刷新银豹/财务数据，再重新生成，不直接手改最终 HTML。</div>
 </main>
 </body>
 </html>
